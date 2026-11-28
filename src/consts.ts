@@ -47,9 +47,10 @@ export const NAV_LINKS = [
 export const SERVICE_LINKS = [
   { href: '/services/office-fit-out', label: 'Office Fit Out' },
   { href: '/services/office-refurbishment', label: 'Office Refurbishment' },
-  { href: '/services/retail-fit-out', label: 'Retail Fit Out' },
+  { href: '/services/landlord-refurbishment', label: 'Landlord & Cat A Refurbishment' },
+  { href: '/services/retail-fit-out', label: 'Retail & Shop Fit Out' },
   { href: '/services/healthcare-fit-out', label: 'Healthcare Fit Out' },
-  { href: '/services/landlord-refurbishment', label: 'Landlord Refurbishment' },
+  { href: '/services/industrial-fit-out', label: 'Industrial Fit Out' },
   { href: '/services/higher-education-fit-out', label: 'Higher Education Fit Out' },
 ];
 
