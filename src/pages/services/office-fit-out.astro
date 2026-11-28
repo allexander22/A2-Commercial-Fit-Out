@@ -3,30 +3,151 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceSchema from '../../components/schema/Service.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
 import { Picture } from 'astro:assets';
 import officeFitOutImg from '../../assets/images/office-fit-out.jpg';
+import onSiteImg from '../../assets/images/hero.jpg';
+
+// Landing-page layout: centred hero, Ink proof band, bento "what's
+// included" grid, sticky process column, Ink "why A2" cards, centred FAQ
+// and an inline quote form. Colours, type and copy follow Brand Kit Rev 2.0.
+
+const onThisPage = [
+  { href: '#included', label: "What's included" },
+  { href: '#process', label: 'Process' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+const proof = [
+  { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+  { title: 'In-House', body: 'Dry lining, ceilings, tape & jointing and tiling teams' },
+  { title: 'Out-of-Hours', body: 'Phased works around live offices' },
+  { title: 'CDM 2015', body: 'Compliant, signed-off delivery' },
+];
+
+const included = [
+  {
+    title: 'Partitioning, Ceilings and Flooring',
+    body: 'The core build: stud and glazed partitions, suspended ceilings, raised and finished floors, delivered by our own dry lining and ceiling teams.',
+    variant: 'wide',
+  },
+  {
+    title: 'M&E First and Second Fix',
+    body: 'Power, data, lighting and HVAC, coordinated with our M&E partners.',
+  },
+  {
+    title: 'Kitchens, Breakout and Meeting Rooms',
+    body: 'The spaces your team actually uses, built and finished to spec.',
+  },
+  {
+    title: 'Fire Safety, Compliance and Accessibility',
+    body: 'Building Regulations, fire safety and CDM 2015 handled throughout.',
+  },
+  {
+    title: 'Decoration and Finishes',
+    body: 'Decoration, tiling and final finishes, then coordination with your furniture and IT suppliers so handover is genuinely move-in ready.',
+    variant: 'accent',
+  },
+];
+
+const steps = [
+  { title: 'Brief and Specification', body: 'We review your design pack, drawings or brief and confirm the full scope of works.' },
+  { title: 'Fixed-Price Quote', body: "One clear, itemised price before any work begins, not an estimate that grows once we're on site." },
+  { title: 'Programme and Scheduling', body: 'An agreed delivery programme, including any out-of-hours or phased working needed to keep your business running.' },
+  { title: 'In-House Trades on Site', body: 'Our own dry lining, ceilings, tape & jointing and tiling teams deliver the build, backed by our M&E partners.' },
+  { title: 'Compliance and Sign-Off', body: 'All works are delivered in line with Building Regulations, fire safety requirements and CDM 2015.' },
+  { title: 'Handover', body: 'A completed, snag-free office ready for your team to move into, on the date we quoted.' },
+];
+
+// USP copy is word for word from the Brand Kit (Sec 07, Key Messages).
+const reasons = [
+  {
+    title: 'Fixed-Price Quotes',
+    body: 'Cost certainty from day one: the price you agree is the price you pay, with no hidden variations.',
+  },
+  {
+    title: 'In-House Trades',
+    body: 'Dry lining, suspended ceilings, tape & jointing and tiling delivered by our own tradespeople, not subcontractors, for direct control of quality and programme.',
+  },
+  {
+    title: 'Out-of-Hours Working',
+    body: 'Evening and weekend delivery so your operations, staff or tenants keep running throughout the works.',
+  },
+];
 
 const faqs = [
   {
+    question: 'What Is the Difference Between Cat A and Cat B?',
+    answer: 'Cat A takes a shell to a basic, usable standard: raised floors, suspended ceilings, lighting, HVAC and finished walls. Cat B builds on that for the people who will use the space, adding partitions, meeting rooms, kitchens, breakout areas and finishes. We deliver either, or both in one programme. Our <a href="/insights/cat-a-vs-cat-b-fit-out">Cat A vs. Cat B guide</a> covers the detail.',
+  },
+  {
     question: 'What Is an Office Fit Out?',
-    answer: 'An office fit out is the process of designing, building and finishing a commercial office space so it\'s ready for occupation. It typically covers partitioning, ceilings, flooring, M&E works, decoration and furniture coordination, and can apply to Cat A shells or existing offices being fully reconfigured from scratch by our in-house team.',
+    answer: 'An office fit out is the process of building and finishing a commercial office space so it\'s ready for occupation. It typically covers partitioning, ceilings, flooring, M&E works, decoration and furniture coordination, and can apply to Cat A shells or existing offices being fully reconfigured by our in-house team.',
   },
   {
     question: 'How Much Does an Office Fit Out Cost?',
-    answer: 'Costs depend on floor area, specification, and the condition of the existing space. A2 provides a fixed-price quote after reviewing your brief or drawings, so you know the full cost before work starts, with no surprises once the build is underway, whatever the scope of your project.',
+    answer: 'Costs depend on floor area, specification and the condition of the existing space. A2 provides a fixed-price quote after reviewing your brief or drawings, so you know the full cost before work starts, with no surprises once the build is underway, whatever the scope of your project.',
+  },
+  {
+    question: 'Is the Price Really Fixed?',
+    answer: 'Yes. Once the scope is agreed, the price you agree is the price you pay. The only thing that changes it is a change you ask for, and we price any change in writing before that work goes ahead, so there are no hidden variations.',
   },
   {
     question: 'How Long Does an Office Fit Out Take?',
     answer: 'Timescales vary with scope and floor area, but our in-house trades and out-of-hours working let us compress programmes wherever possible without compromising quality or compliance. Smaller offices can be turned around in a matter of weeks, while larger, multi-floor fit outs typically take several months to complete.',
   },
   {
-    question: 'Do You Offer Office Fit Out Design Services?',
-    answer: 'A2 is a delivery contractor: we build to a design you already have, whether it\'s your own, your architect\'s, or a designer\'s. We don\'t operate as a design consultancy, but we work closely with your design team throughout the project to make sure what\'s drawn is exactly what gets built on site.',
+    question: 'Do You Design the Space as Well?',
+    answer: 'A2 is a delivery contractor: we build to a design you already have, whether it\'s your own, your architect\'s or a designer\'s. We don\'t operate as a design consultancy, but we work closely with your design team throughout the project to make sure what\'s drawn is exactly what gets built on site.',
   },
   {
-    question: 'Do You Work Around Occupied Offices?',
-    answer: 'Yes. Out-of-hours and phased working are core to how we operate, so occupied buildings and live tenancies can continue running while the fit out takes place. We plan every programme around your operating hours from the outset, so disruption to staff, clients and day-to-day business is kept to an absolute minimum.',
+    question: 'Can You Work While We Stay in the Building?',
+    answer: 'Yes. Out-of-hours and phased working are core to how we operate, so occupied buildings and live tenancies can keep running while the fit out takes place. We plan every programme around your operating hours from the outset, so disruption to staff, clients and day-to-day business is kept to a minimum.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: 'We\'re based in Maidstone, Kent, and deliver office fit outs across London, Kent, Essex and the South East as standard, with further UK regions available on request. There\'s no minimum project size: a single suite gets the same treatment as a multi-floor fit out.',
+  },
+];
+
+const projectTypes = [
+  'Cat A fit out',
+  'Cat B fit out',
+  'Cat A and Cat B fit out',
+  'Office refurbishment',
+  'Not sure yet',
+];
+
+// "One working day" matches the promise on /thank-you.
+const quotePoints = [
+  {
+    title: 'A reply within one working day',
+    body: "We'll come back on scope, programme and next steps.",
+  },
+  {
+    title: 'An itemised fixed price, not an estimate',
+    body: 'The number you agree is the number you pay.',
+  },
+  {
+    title: 'No minimum project size',
+    body: 'One suite or several floors, same fixed-price approach.',
+  },
+];
+
+// Hand-drawn loop that ends pointing right, at the form's submit button.
+// Drawn in a 260 x 110 box; the tip is at (246, 90).
+const trailPath = 'M6 18 C 50 8, 96 14, 112 46 C 126 74, 96 92, 84 70 C 70 46, 120 30, 150 54 C 178 78, 200 92, 244 90';
+
+const related = [
+  {
+    href: '/services/office-refurbishment',
+    title: 'Office Refurbishment',
+    body: 'Fixed-price refurbishment of existing offices, with in-house trades and out-of-hours working.',
+  },
+  {
+    href: '/services/landlord-refurbishment',
+    title: 'Landlord Refurbishment',
+    body: 'Cat A, Cat B and common-area refurbishment for landlords, delivered to a fixed price.',
   },
 ];
 ---
@@ -34,64 +155,730 @@ const faqs = [
   title="Office Fit Out Company | Fixed-Price Office Fit Outs"
   description="Office fit out contractors delivering Cat A & Cat B fit outs across London & the South East. Fixed-price quotes, in-house trades, fast turnaround."
 >
-  <div class="container">
+  <div class="container topbar">
     <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Office Fit Out' }]} />
+    <nav class="page-nav" aria-label="On this page">
+      <ul>
+        {onThisPage.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+      <a class="btn btn--primary page-nav-cta" href="#quote">Get a quote</a>
+    </nav>
   </div>
 
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Office Fit Out Companies Trust for On-Time, On-Budget Delivery</h1>
-      <p>A2 Commercial Fit Out is an <strong>office fit out contractor</strong> delivering Cat A and Cat B office fit outs across London, Kent and Essex. We build to your specification, whether that's come from your own team, an appointed designer, or an architect: our job is to deliver it accurately, on budget, and on time.</p>
-      <p>As a delivery contractor rather than a design consultancy, we don't add a design mark-up to every fit out. You get a fixed-price quote for the build, in-house trades on site, and a project manager who keeps the programme on track from strip-out to handover.</p>
-
-      <Picture src={officeFitOutImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <h2>What's Included in an Office Fit Out</h2>
-      <p>Office fit out work covers everything needed to turn a shell, Cat A shell, or existing office into a finished, functioning workspace. Typical scope includes:</p>
-      <ul>
-        <li>Partitioning, ceilings and flooring</li>
-        <li>Mechanical and electrical first and second fix</li>
-        <li>Decoration and finishes</li>
-        <li>Kitchen, breakout and meeting room construction</li>
-        <li>Fire safety, compliance and accessibility works</li>
-        <li>Coordination with your furniture and IT suppliers for final fit out</li>
-      </ul>
-      <p>Whether you need a full commercial office fitout across several floors or a smaller office space fit out for a single suite, the process and the fixed-price approach stay the same.</p>
-
-      <h2>Our Office Fit Out Process</h2>
-      <ol>
-        <li><strong>Brief and specification.</strong> We review your design pack, drawings or brief and confirm the full scope of works.</li>
-        <li><strong>Fixed-price quote.</strong> You receive one clear, itemised price before any work begins, not an estimate that grows once we're on site.</li>
-        <li><strong>Programme and scheduling.</strong> We agree a delivery programme, including any out-of-hours or phased working needed to keep your business running.</li>
-        <li><strong>In-house trades on site.</strong> Our own dry lining, ceilings, tape & jointing and tiling teams deliver the build, backed by our M&E and fit out partners.</li>
-        <li><strong>Compliance and sign-off.</strong> All works are delivered in line with Building Regulations, fire safety requirements and CDM 2015.</li>
-        <li><strong>Handover.</strong> A completed, snag-free office ready for your team to move into, delivered on the date we quoted.</li>
-      </ol>
-
-      <h2>Why Choose A2 As Your Office Fit Out Contractor</h2>
-      <ul>
-        <li><strong>Fixed-price quotes</strong> remove the risk of costs creeping once the fit out is underway.</li>
-        <li><strong>In-house trades</strong> mean one team accountable for quality and programme, not a chain of subcontractors.</li>
-        <li><strong>Out-of-hours working</strong> lets fit out work continue around occupied buildings or live tenancies.</li>
-        <li><strong>Fast turnaround</strong>, without shortcuts on finish or compliance.</li>
-      </ul>
-      <p>We work directly with businesses commissioning their own office fitout and design, as well as architects, designers and main contractors who need a reliable delivery partner to build the specification as drawn.</p>
-
-      <h2>Office Fit Out Specialists for Every Project Size</h2>
-      <p>From a single-floor commercial office fit out to a multi-site turnkey office fit out, our in-house model scales to the size of the project without changing the fundamentals: one fixed price, one accountable team, one programme.</p>
-
-      <FaqAccordion items={faqs} />
-
-      <p class="related-links">Related: <a href="/services/office-refurbishment">Office Refurbishment</a> · <a href="/services/landlord-refurbishment">Landlord Refurbishment</a></p>
+  <!-- Hero -->
+  <section class="lp-hero">
+    <div class="container lp-hero-inner">
+      <p class="pill">Office fit out · London &amp; the South East</p>
+      <h1 class="lp-hero-title">Office Fit Outs, <span class="accent">Built on Time.</span> Priced Upfront.</h1>
+      <p class="lp-hero-lead">A2 Commercial Fit Out is an office fit out contractor delivering Cat A and Cat B office fit outs across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and a project manager from strip-out to handover.</p>
+      <div class="lp-hero-actions">
+        <a class="btn btn--primary" href="#quote">Get a fixed-price quote</a>
+        <a class="btn btn--outline-light" href="#process">See how it works</a>
+      </div>
+    </div>
+    <div class="container lp-hero-media">
+      <Picture
+        src={officeFitOutImg}
+        alt="Finished office workstation with desk screens beside floor-to-ceiling glazing"
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 72rem) 69rem, 94vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        loading="eager"
+        class="lp-hero-img"
+      />
     </div>
   </section>
 
-  <CtaBanner heading="Ready To Quote Your Office Fit Out?" body="Send us your design pack or brief and we'll come back with a fixed-price quote and realistic programme." />
+  <!-- Proof band -->
+  <section class="proof bg-ink" aria-label="At a glance">
+    <div class="container">
+      <ul class="proof-grid">
+        {proof.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.body}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section id="included" class="section bg-steel anchor">
+    <div class="container">
+      <p class="eyebrow">What's included</p>
+      <h2 class="section-title">Everything To Turn a Shell Into a Working Office.</h2>
+      <p class="section-lead">Whether you need a full commercial office fitout across several floors or a smaller office space fit out for a single suite, the scope and the fixed-price approach stay the same.</p>
+      <div class="bento">
+        {included.map((item) => (
+          <article class:list={['bento-card', item.variant && `bento-card--${item.variant}`]}>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="section bg-white anchor">
+    <div class="container process">
+      <div class="process-intro">
+        <p class="eyebrow">Our process</p>
+        <h2 class="section-title">Six Steps From Brief to Handover.</h2>
+        <p class="muted">We build to your specification, whether it comes from your own team, a designer or an architect. As a delivery contractor rather than a design consultancy, we don't add a design mark-up to your fit out.</p>
+        <a class="btn btn--primary" href="#quote">Get a fixed-price quote</a>
+        <Picture
+          src={onSiteImg}
+          alt="Office fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site"
+          widths={[400, 700]}
+          sizes="(min-width: 56rem) 24rem, 94vw"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          loading="lazy"
+          class="process-img"
+        />
+      </div>
+      <ol class="steps">
+        {steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why A2 -->
+  <section class="section bg-ink">
+    <div class="container">
+      <p class="eyebrow eyebrow--dark">Why A2</p>
+      <h2 class="section-title">One Accountable Team. No Surprises.</h2>
+      <p class="section-lead section-lead--dark">We work directly with businesses commissioning their own office fit out, and with architects, designers and main contractors who need a reliable partner to build the specification as drawn. From a single-floor commercial office fit out to a multi-site turnkey office fit out, the fundamentals don't change: one fixed price, one accountable team, one programme.</p>
+      <div class="reasons">
+        {reasons.map((item) => (
+          <article class="reason-card">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section bg-steel anchor">
+    <div class="container faq-wrap">
+      <FaqAccordion items={faqs} />
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section id="quote" class="section bg-white anchor">
+    <div class="container quote">
+      <div class="quote-intro">
+        <p class="eyebrow">Get a quote</p>
+        <h2 class="section-title">Ready To Quote Your Office Fit Out?</h2>
+        <p class="muted">Send us your drawings or brief and we'll come back with a clear, itemised fixed-price quote and a realistic programme. Covering London, Kent, Essex and the South East.</p>
+        <ul class="quote-points">
+          {quotePoints.map((point) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div>
+                <strong>{point.title}</strong>
+                <span>{point.body}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="quote-trust" aria-label="Accreditations and experience">
+          <li class="accred-badge">CHAS Accredited</li>
+          <li class="accred-badge">SafeContractor Approved</li>
+        </ul>
+
+        <!-- Animated trail that points at the form's submit button (desktop).
+             quote-arrow script lines its tip up with the button and plays it
+             once on scroll into view; without JS it simply shows, drawn. -->
+        <div class="quote-hint js-quote-hint">
+          <div class="quote-hint-text">
+            <p class="quote-hint-lead">Your project, with a reliable partner, starts here.</p>
+          </div>
+          <svg class="quote-trail" viewBox="0 0 260 110" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="quote-trail-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="260" height="110">
+                <path class="trail-reveal" d={trailPath} pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+              </mask>
+            </defs>
+            <path class="trail" d={trailPath} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8" mask="url(#quote-trail-mask)" />
+            <path class="trail-head" d="M230 80 L246 90 L231 101" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+      <div class="quote-form">
+        <QuoteForm projectTypes={projectTypes} subject="New office fit out quote request from commercialfitout.co.uk" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Related services -->
+  <section class="section--tight bg-steel" aria-labelledby="related-heading">
+    <div class="container">
+      <h2 id="related-heading" class="related-title">Related Services</h2>
+      <div class="related-grid">
+        {related.map((item) => (
+          <a class="related-card" href={item.href}>
+            <span class="related-card-title">{item.title}</span>
+            <span class="related-card-body">{item.body}</span>
+            <span class="related-card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <ServiceSchema name="Office Fit Out" description="Cat A and Cat B office fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East." url="/services/office-fit-out" />
 </BaseLayout>
 
 <style>
-  .related-links { font-size: var(--step--1); color: var(--text-on-light-muted); margin-top: var(--space-md); }
+  /* ---------- Shared landing-page pieces ---------- */
+  /* Orange = emphasis, blue = action (Brand Kit Rev 2.1, Sec 02). */
+  section, .topbar {
+    --orange: var(--colour-orange-700);
+    --orange-on-dark: var(--colour-orange-400);
+  }
+  .anchor { scroll-margin-top: 5.5rem; }
+
+  .eyebrow {
+    color: var(--orange);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+  .eyebrow--dark { color: var(--orange-on-dark); }
+
+  .section-title {
+    font-size: var(--step-4);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+  .section-lead {
+    color: var(--text-on-light-muted);
+    max-width: 44rem;
+    margin-bottom: var(--space-lg);
+  }
+  .section-lead--dark { color: var(--text-on-dark-muted); }
+  .muted { color: var(--text-on-light-muted); }
+
+  /* ---------- Breadcrumbs + on-page nav ---------- */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-md);
+    border-bottom: 1px solid var(--colour-steel-200);
+  }
+  .page-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-2xs);
+  }
+  .page-nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+  }
+  .page-nav ul a {
+    color: var(--text-on-light);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .page-nav ul a:hover { color: var(--link-on-light); text-decoration: underline; }
+  .page-nav-cta {
+    padding: 0.45em 1em;
+    font-size: var(--step--1);
+  }
+  @media (max-width: 40rem) {
+    .page-nav ul { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .lp-hero { padding-top: var(--space-xl); }
+  .lp-hero-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pill {
+    display: inline-block;
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 999px;
+    padding: 0.3em 0.9em;
+    font-size: var(--step--1);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+  .lp-hero-title {
+    font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    max-width: 20ch;
+    margin-bottom: var(--space-md);
+  }
+  .accent { color: var(--orange); }
+  .lp-hero-lead {
+    font-size: var(--step-1);
+    color: var(--text-on-light-muted);
+    max-width: 40rem;
+    margin-bottom: var(--space-lg);
+  }
+  .lp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+  .lp-hero-media { margin-top: var(--space-xl); }
+  .lp-hero-media :global(.lp-hero-img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+  }
+  @media (max-width: 40rem) {
+    .lp-hero-media :global(.lp-hero-img) { aspect-ratio: 4 / 3; }
+  }
+
+  /* ---------- Proof band ---------- */
+  .proof { padding-block: var(--space-lg) var(--space-xl); }
+  .proof-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+  .proof-grid li {
+    border-top: 1px solid var(--colour-ink-border);
+    padding-top: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+  .proof-grid strong {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .proof-grid span {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+  }
+
+  /* ---------- What's included (bento) ---------- */
+  .bento {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 44rem) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 62rem) {
+    .bento { grid-template-columns: repeat(3, 1fr); }
+    .bento-card--wide { grid-column: span 2; }
+  }
+  .bento-card {
+    background: var(--colour-white);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 16px;
+    padding: var(--space-lg) var(--space-md);
+    box-shadow: 0 1px 2px rgba(11, 13, 16, 0.04), 0 8px 24px -12px rgba(11, 13, 16, 0.12);
+  }
+  .bento-card h3 {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+  }
+  .bento-card p {
+    color: var(--text-on-light-muted);
+    font-size: var(--step--1);
+    margin: 0;
+    max-width: 40rem;
+  }
+  .bento-card--accent {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--colour-white);
+  }
+  .bento-card--accent p { color: var(--colour-white); }
+
+  /* ---------- Process ---------- */
+  .process {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 56rem) {
+    .process { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .process-intro {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+  .process-intro .btn { margin-top: var(--space-2xs); }
+  .process-intro :global(.process-img) {
+    margin-top: var(--space-lg);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 var(--space-lg) 4.25rem;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  /* Numbered circle */
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.35rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--orange);
+    background: rgba(194, 65, 12, 0.08);
+    border: 1px solid rgba(194, 65, 12, 0.3);
+  }
+  /* Connector line */
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(1.375rem - 0.5px);
+    top: 2.75rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--colour-steel-200);
+  }
+  .steps h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-3xs);
+  }
+  .steps p {
+    color: var(--text-on-light-muted);
+    margin: 0;
+  }
+
+  /* ---------- Why A2 ---------- */
+  .reasons {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .reason-card {
+    background: var(--colour-ink-raised);
+    border: 1px solid var(--colour-ink-border);
+    border-radius: 16px;
+    padding: var(--space-lg) var(--space-md);
+  }
+  .reason-card h3 {
+    font-size: var(--step-2);
+    hyphens: manual;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+  }
+  .reason-card p {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+    margin: 0;
+  }
+
+  /* ---------- FAQ (restyles the shared accordion on this page only) ---------- */
+  .faq-wrap { max-width: 46rem; }
+  .faq-wrap :global(.faq > h2) {
+    text-align: center;
+    font-size: var(--step-4);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-lg);
+  }
+  .faq-wrap :global(.faq-item) {
+    border-bottom-color: #d5d9df;
+    padding-block: var(--space-sm);
+  }
+  .faq-wrap :global(.faq-item > summary) {
+    font-size: var(--step-0);
+  }
+  .faq-wrap :global(.faq-item > summary::after) {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--transition-fast);
+    margin-right: 0.25rem;
+  }
+  .faq-wrap :global(.faq-item[open] > summary::after) {
+    content: '';
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  /* ---------- Quote ---------- */
+  .quote {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 56rem) {
+    /* Both columns stretch to the form's height, so the hint can sit at
+       the bottom of the left column, level with the submit button. */
+    .quote { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  }
+  .quote-intro {
+    display: flex;
+    flex-direction: column;
+  }
+  .quote-points {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-md) 0 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+  .quote-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  .quote-points svg {
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.4rem;
+    border-radius: 50%;
+    color: var(--orange);
+    background: rgba(194, 65, 12, 0.1);
+  }
+  .quote-points div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.2rem;
+  }
+  .quote-points strong { font-size: var(--step-0); line-height: 1.35; }
+  .quote-points span {
+    font-size: var(--step--1);
+    color: var(--text-on-light-muted);
+  }
+  /* On narrower desktops the left column would outgrow the form and push
+     the arrow below the button, so keep just the bold promises there. */
+  @media (min-width: 56rem) and (max-width: 74.99rem) {
+    .quote-points { gap: var(--space-sm); }
+    .quote-points span { display: none; }
+    .quote-points div { padding-top: 0.25rem; }
+  }
+
+  .quote-trust {
+    list-style: none;
+    padding: var(--space-md) 0 0;
+    margin: var(--space-md) 0 0;
+    border-top: 1px solid var(--colour-steel-200);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    color: var(--text-on-light);
+  }
+  .quote-trust .accred-badge {
+    font-size: 0.72rem;
+    border-width: 1px;
+    border-color: var(--colour-steel-400);
+  }
+
+  .quote-hint {
+    margin-top: var(--space-lg);
+  }
+  .quote-hint p { margin: 0; }
+  .quote-hint-lead {
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .quote-trail {
+    display: none;
+    color: var(--orange);
+    overflow: visible;
+  }
+  @media (min-width: 56rem) {
+    .quote-hint {
+      margin-top: auto;
+      padding-top: var(--space-lg);
+      /* --tip-pad (set by the script) lifts the trail so its tip lines up
+         with the centre of the submit button; the fallback fits the
+         default form at full width. */
+      padding-bottom: var(--tip-pad, 40px);
+      /* Text on the left, trail sweeping out of it toward the button. */
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .quote-hint-text { flex: 0 0 15rem; }
+    .quote-trail {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 300px;
+      height: auto;
+      /* Push the tip across the column gap to just short of the form card. */
+      margin: 0.75rem calc(-1 * var(--space-xl) + 6px) 0 auto;
+    }
+  }
+
+  /* Trail animation: the mask path draws on, revealing the dotted line, the
+     arrowhead pops in, then the dots keep drifting toward the button.
+     Without JS (no .is-armed) everything is simply shown. Reduced motion is
+     handled globally and by the script, which never arms the animation. */
+  .trail-reveal { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .is-armed .trail-reveal { stroke-dashoffset: 1; }
+  .is-armed .trail-head { opacity: 0; transform: translate(-10px, 0); }
+  .is-armed.is-go .trail-reveal {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .is-armed.is-go .trail-head {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s ease 1.35s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s;
+  }
+  .is-go .trail { animation: trail-drift 0.9s linear 1.5s infinite; }
+  .is-go .trail-head { animation: head-bob 1.4s ease-in-out 2s infinite alternate; }
+  @keyframes trail-drift { to { stroke-dashoffset: -9; } }
+  @keyframes head-bob { to { transform: translateX(4px); } }
+
+  /* ---------- Related services ---------- */
+  .related-title {
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-md);
+  }
+  .related-grid {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .related-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    padding: var(--space-md) 3.5rem var(--space-md) var(--space-md);
+    background: var(--colour-white);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 16px;
+    color: var(--text-on-light);
+    text-decoration: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .related-card:hover {
+    border-color: var(--colour-steel-400);
+    box-shadow: 0 8px 24px -12px rgba(11, 13, 16, 0.18);
+  }
+  .related-card-title {
+    font-weight: 700;
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+    color: var(--link-on-light);
+  }
+  .related-card:hover .related-card-title { text-decoration: underline; text-underline-offset: 0.15em; }
+  .related-card-body {
+    font-size: var(--step--1);
+    color: var(--text-on-light-muted);
+  }
+  .related-card-arrow {
+    position: absolute;
+    right: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.25rem;
+    color: var(--link-on-light);
+    transition: transform var(--transition-fast);
+  }
+  .related-card:hover .related-card-arrow { transform: translate(4px, -50%); }
 </style>
 
+<script>
+  // Line the trail's tip up with the quote form's submit button, then play
+  // the trail once when it scrolls into view and nudge the button.
+  const hint = document.querySelector<HTMLElement>('.js-quote-hint');
+  const grid = hint?.closest<HTMLElement>('.quote');
+  const button = grid?.querySelector<HTMLElement>('.quote-submit');
+  const trail = hint?.querySelector<SVGSVGElement>('.quote-trail');
+
+  if (hint && grid && button && trail) {
+    // The tip is drawn at y = 90 in a 110-unit-high viewBox.
+    const TIP_Y = 90 / 110;
+    const MAX_PAD = 240;
+    const align = () => {
+      const t = trail.getBoundingClientRect();
+      if (!t.height) return; // trail hidden (mobile)
+      const b = button.getBoundingClientRect();
+      const tipY = t.top + t.height * TIP_Y;
+      const buttonY = b.top + b.height / 2;
+      // Extra bottom padding lifts the bottom-anchored hint, so move it by
+      // however far the tip currently sits below the button's centre.
+      // Clamped, so a left column taller than the form can't run away.
+      const current = parseFloat(getComputedStyle(hint).paddingBottom) || 0;
+      const pad = Math.min(MAX_PAD, Math.max(0, current + (tipY - buttonY)));
+      hint.style.setProperty('--tip-pad', `${Math.round(pad)}px`);
+    };
+    align();
+    window.addEventListener('resize', align);
+    // Watch the form card (not the grid, which this padding resizes):
+    // hCaptcha injects its widget after load, which moves the button down.
+    const card = button.closest('.quote-card');
+    if (card) new ResizeObserver(align).observe(card);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      hint.classList.add('is-armed');
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        hint.classList.add('is-go');
+        window.setTimeout(() => {
+          button.classList.add('is-nudged');
+          window.setTimeout(() => button.classList.remove('is-nudged'), 2400);
+        }, 1700);
+      }, { threshold: 0.6 });
+      io.observe(hint);
+    }
+  }
+</script>

@@ -1,20 +1,10 @@
 ---
-import { EMAIL, SITE_URL } from '../consts';
+import { EMAIL, SITE_URL, WEB3FORMS_ACCESS_KEY, HCAPTCHA_SITE_KEY } from '../consts';
 
-// Submissions are delivered by Web3Forms (https://web3forms.com). Paste the
-// access key Web3Forms emails you into WEB3FORMS_ACCESS_KEY below. The key
-// is designed to sit in public HTML, so committing it is fine. While it is
-// still the placeholder, the form shows a "please email us" note instead of
-// pretending to work.
-const WEB3FORMS_ACCESS_KEY = '447a2db2-0976-4f34-a818-114ab481e704';
+// Web3Forms + hCaptcha keys live in src/consts.ts (shared with QuoteForm).
+// While the access key is still a placeholder, the form shows a "please
+// email us" note instead of pretending to work.
 const formReady = !WEB3FORMS_ACCESS_KEY.startsWith('YOUR_');
-
-// Spam protection: hCaptcha via Web3Forms' free built-in integration. This
-// is Web3Forms' shared free-plan site key, so there's no hCaptcha account
-// to set up. Web3Forms verifies the token server-side once "hCaptcha" is
-// selected as the captcha in the form's settings at app.web3forms.com.
-// (reCAPTCHA is a paid Web3Forms Pro feature, which is why it isn't used.)
-const HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
 
 interface Props {
   compact?: boolean;
@@ -89,23 +79,7 @@ const idPrefix = compact ? 'home-' : '';
 
 <script src="https://js.hcaptcha.com/1/api.js?recaptchacompat=off" async defer></script>
 
-<script>
-  // Stop the form posting to Web3Forms without an hCaptcha answer, which
-  // would otherwise land the visitor on a bare Web3Forms error page.
-  document.querySelectorAll<HTMLFormElement>('.js-contact-form').forEach((form) => {
-    const error = form.querySelector<HTMLElement>('.captcha-error');
-    form.addEventListener('submit', (event) => {
-      const token = form.querySelector<HTMLTextAreaElement>('[name="h-captcha-response"]');
-      if (!token || !token.value) {
-        event.preventDefault();
-        if (error) error.hidden = false;
-        form.querySelector('.h-captcha')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      } else if (error) {
-        error.hidden = true;
-      }
-    });
-  });
-</script>
+<script src="../scripts/captcha-guard.ts"></script>
 
 <style>
   .contact-form-wrapper h2 { margin-top: 0; }
@@ -129,7 +103,7 @@ const idPrefix = compact ? 'home-' : '';
     font-weight: 600;
     font-size: var(--step--1);
   }
-  .required { color: var(--colour-focus); }
+  .required { color: var(--colour-orange-700); }
   .form-row input[type='text'],
   .form-row input[type='email'],
   .form-row input[type='tel'],

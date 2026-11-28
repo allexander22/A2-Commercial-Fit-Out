@@ -20,7 +20,7 @@ Marketing website for **A2 Commercial Fit Out LTD**. It is a static Astro site, 
 | Logo | Real supplied artwork (`src/assets/brand/logo-mark-transparent.png`) in the header and footer. |
 | Photography | Real photos on all service, hub and article pages. The homepage hero is a looping background video (`public/A2 Commercial Fit Out Intro.mp4`, poster `hero.jpg`). |
 | Case studies | **Placeholders.** All 3 carry the "Example project" label (`placeholder: true`). |
-| Contact form | Live on `/contact` and the homepage. Submissions go through Web3Forms to the inbox registered with the access key, with hCaptcha spam protection (see [Contact form](#contact-form)). |
+| Contact form | Live on `/contact` and the homepage, plus a quote form on `/services/office-fit-out`. Submissions go through Web3Forms to the inbox registered with the access key, with hCaptcha spam protection (see [Contact form](#contact-form)). |
 | Phone number | **Not set.** `PHONE` is empty in `src/consts.ts`, so phone links are hidden site-wide. |
 | Location pages | **Disabled.** `/locations` returns 404 (see [Location pages](#location-pages-disabled)). |
 | Cookie banner | Live (necessary / analytics choice, stored in `localStorage`). |
@@ -111,12 +111,12 @@ Put photography in `src/assets/images/` and import it statically in the page (`<
 
 ### Contact form
 
-The form (`src/components/ContactForm.astro`, used on `/contact/` and the homepage) posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the address the access key was registered with.
+There are two forms: `src/components/ContactForm.astro` (used on `/contact` and the homepage) and `src/components/QuoteForm.astro` (the landing-page quote form on `/services/office-fit-out`: full name, work email, phone, project type and project details). Both post to [Web3Forms](https://web3forms.com), which emails each enquiry to the address the access key was registered with.
 
-- **Access key:** `WEB3FORMS_ACCESS_KEY` at the top of the component. It's meant to be public, so committing it is fine. If it's ever reset to a `YOUR_…` placeholder, the form automatically shows a "please email us" note instead.
+- **Access key:** `WEB3FORMS_ACCESS_KEY` in `src/consts.ts`, shared by both forms (as is `HCAPTCHA_SITE_KEY`). It's meant to be public, so committing it is fine. If it's ever reset to a `YOUR_…` placeholder, the form automatically shows a "please email us" note instead.
 - **Change the recipient inbox, subject line or other settings:** sign in at <https://app.web3forms.com> with the registered email.
 - **Spam protection:** hCaptcha, through Web3Forms' free integration, using Web3Forms' shared free-plan site key (`HCAPTCHA_SITE_KEY`). There's no hCaptcha account involved. Web3Forms only checks the hCaptcha answer if **hCaptcha** is selected as the captcha in the form's settings at app.web3forms.com, so keep that setting on. (reCAPTCHA and Turnstile are paid Web3Forms Pro features, which is why they aren't used.)
-- **After sending:** a hidden `redirect` field sends visitors to `/thank-you/` (kept out of the sitemap and search results) instead of Web3Forms' own success page. A small script in the component stops the form from submitting until the hCaptcha box is ticked, and shows a message instead.
+- **After sending:** a hidden `redirect` field sends visitors to `/thank-you/` (kept out of the sitemap and search results) instead of Web3Forms' own success page. A shared script (`src/scripts/captcha-guard.ts`) stops either form from submitting until the hCaptcha box is ticked, and shows a message instead.
 - The CSP in `BaseLayout.astro` allows `hcaptcha.com` / `*.hcaptcha.com`, and lets the form post to `api.web3forms.com` and follow redirects to `web3forms.com`. The privacy policy names Web3Forms and hCaptcha. Update both if the form provider changes.
 
 ### Location pages (disabled)

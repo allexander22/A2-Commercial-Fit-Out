@@ -1,0 +1,733 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 Brand Kit</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens mirror src/styles/global.css on the live site */
+  :root{
+    --ink:#0b0d10;
+    --ink-raised:#14171c;
+    --ink-border:#2a2f37;
+    --steel-100:#f4f5f7;
+    --steel-200:#e4e7eb;
+    --steel-400:#9aa3ad;
+    --steel-600:#5b6470;
+    --white:#ffffff;
+    --blue-400:#57a0ec;
+    --blue-500:#2f7dd1;
+    --blue-700:#1c4f8a;
+    --orange-700:#c2410c;
+    --orange-400:#fb923c;
+    --text-on-dark:#f4f5f7;
+    --text-on-dark-muted:#b7bec7;
+    --text-on-light:#14171c;
+    --text-on-light-muted:#4b525b;
+    --link-on-dark:#7db4ee;
+    --link-on-light:#1c5a9c;
+    --system:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ink:#0b0d10; } }
+  :root[data-theme="dark"]{ --ink:#0b0d10; }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--text-on-dark-muted);
+    font-family:'Barlow',var(--system);
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--link-on-dark)}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--white);border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .h{font-family:'Barlow Condensed',var(--system);text-transform:uppercase}
+
+  /* ---------- title block ---------- */
+  header.top{border-bottom:1px solid var(--ink-border)}
+  .titleblock{display:grid;grid-template-columns:1fr auto;gap:24px;padding:24px 0 20px;align-items:center}
+  .titleblock img{height:60px;width:auto}
+  .tb-meta{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--steel-600);text-align:right;line-height:1.9}
+  .tb-meta b{color:var(--steel-400);font-weight:500}
+
+  .hero{padding:72px 0 80px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--link-on-dark);margin-bottom:18px}
+  .hero h1{
+    font-family:'Barlow Condensed',var(--system);font-weight:700;text-transform:uppercase;
+    font-size:clamp(48px,8.4vw,108px);line-height:.92;letter-spacing:.01em;color:var(--text-on-dark);
+  }
+  .hero h1 span{color:var(--blue-400)}
+  .hero p{max-width:600px;margin-top:26px;font-size:17px}
+  .dim-rule{margin-top:44px;height:1px;background:var(--ink-border);position:relative}
+  .dim-rule::before,.dim-rule::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--steel-600)}
+  .dim-rule::before{left:0}.dim-rule::after{right:0}
+  .dim-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--steel-600);margin-top:10px;display:flex;justify-content:space-between;gap:16px;text-transform:uppercase;flex-wrap:wrap}
+
+  .changes{margin-top:44px;border:1px solid var(--ink-border);border-left:3px solid var(--blue-500);border-radius:8px;background:var(--ink-raised);padding:22px 24px}
+  .changes h2{font-family:'Barlow Condensed',var(--system);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:18px;color:var(--text-on-dark);margin-bottom:10px}
+  .changes ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+  .changes li{font-size:14px;padding-left:16px;position:relative}
+  .changes li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:1px;background:var(--blue-400)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-top:1px solid var(--ink-border)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:12px}
+  .sec-num{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.15em;color:var(--blue-400);flex-shrink:0}
+  .sec-head h2{font-family:'Barlow Condensed',var(--system);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:34px;color:var(--text-on-dark);line-height:1.1}
+  .sec-intro{max-width:660px;margin-bottom:40px}
+  .sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel-400);margin:44px 0 14px}
+  .panel{border:1px solid var(--ink-border);border-radius:8px;background:var(--ink-raised);padding:22px}
+  .panel h4{font-family:'Barlow Condensed',var(--system);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:15px;color:var(--text-on-dark);margin-bottom:8px}
+  .panel p{font-size:14px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .status{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid currentColor}
+  .st-live{color:#6fcf97}
+  .st-interim{color:#e0a95b}
+  .st-pending{color:var(--steel-400)}
+
+  /* ---------- logo ---------- */
+  .logo-card{border:1px solid var(--ink-border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+  .logo-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:260px;padding:40px}
+  .stage-ink{background:radial-gradient(ellipse at 50% 45%,#161a20 0%,var(--ink) 70%)}
+  .stage-light{background:var(--white)}
+  .stage-ink img{width:min(340px,100%)}
+  .logo-caption{border-top:1px solid var(--ink-border);background:var(--ink-raised);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--steel-400);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .light-svg{width:min(360px,100%);height:auto}
+  .fav-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .fav-row svg{border-radius:12px}
+
+  /* ---------- colour ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .swatch{border:1px solid var(--ink-border);border-radius:8px;overflow:hidden;background:var(--ink-raised)}
+  .chip{height:96px}
+  .swatch-info{padding:14px}
+  .swatch-info h4{font-family:'Barlow Condensed',var(--system);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:16px;color:var(--text-on-dark)}
+  .codes{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--steel-400);letter-spacing:.04em;margin:4px 0 6px}
+  .swatch-info p{font-size:13px;line-height:1.5}
+  .rhythm{display:flex;flex-direction:column;border:1px solid var(--ink-border);border-radius:8px;overflow:hidden}
+  .rhythm div{display:flex;justify-content:space-between;padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .rh-ink{background:var(--ink);color:var(--steel-400)}
+  .rh-white{background:var(--white);color:var(--steel-600)}
+  .rh-steel{background:var(--steel-100);color:var(--steel-600)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel-400);padding:12px 14px;border-bottom:1px solid var(--ink-border)}
+  td{padding:13px 14px;border-bottom:1px solid var(--ink-border);vertical-align:top}
+  td:first-child{color:var(--text-on-dark);font-weight:500}
+  .pair{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:6px 12px;border-radius:4px;font-weight:600;font-size:13px}
+  .table-scroll{overflow-x:auto}
+
+  /* ---------- type ---------- */
+  .type-specimen{border:1px solid var(--ink-border);border-radius:8px;background:var(--ink-raised);padding:30px;margin-bottom:16px;display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center}
+  .type-role{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--steel-400);text-transform:uppercase;line-height:2}
+  .type-role b{color:var(--blue-400);font-weight:500;display:block}
+  .sys-h{font-family:var(--system);font-weight:700;font-size:40px;line-height:1.15;color:var(--text-on-dark)}
+  .sys-b{font-family:var(--system);font-size:17px;color:var(--text-on-dark-muted)}
+  .bc-h{font-family:'Barlow Condensed',var(--system);font-weight:700;text-transform:uppercase;font-size:40px;line-height:1.02;color:var(--text-on-dark)}
+  .px-m{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.04em}
+  .scale{display:flex;flex-direction:column;gap:2px;font-family:var(--system);color:var(--text-on-dark)}
+  .scale div{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--ink-border);padding:8px 0}
+  .scale code{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--steel-400);width:150px;flex-shrink:0}
+
+  /* ---------- components (light demo surface) ---------- */
+  .demo{border-radius:8px;padding:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .demo-ink{background:var(--ink);border:1px solid var(--ink-border)}
+  .demo-light{background:var(--steel-100)}
+  .btn{display:inline-flex;align-items:center;padding:.85em 1.5em;border-radius:8px;font-family:var(--system);font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent}
+  .btn-primary{background:var(--blue-700);color:#fff}
+  .btn-od{border-color:#fff;color:var(--text-on-dark)}
+  .btn-ol{border-color:var(--ink);color:var(--text-on-light)}
+  .badge{display:inline-flex;border:1.5px solid currentColor;border-radius:4px;padding:.5rem 1rem;font-family:var(--system);font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .usp-demo{background:#fff;border:1px solid var(--steel-200);border-radius:8px;padding:22px;font-family:var(--system)}
+  .usp-icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(47,125,209,.1);color:var(--blue-500);margin-bottom:14px}
+  .usp-icon svg{width:24px;height:24px}
+  .usp-demo h3{font-size:20px;color:var(--link-on-light);margin-bottom:8px;line-height:1.2}
+  .usp-demo p{font-size:15px;color:var(--text-on-light-muted);line-height:1.55}
+  .example-flag{display:inline-block;background:#fff4e5;color:#8a4b00;font-family:var(--system);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+
+  /* ---------- imagery ---------- */
+  #imagery{overflow:hidden}
+  .photo-hero{position:relative;border-radius:16px}
+  .photo-hero .glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,var(--blue-500) 0%,transparent 70%);opacity:.35;filter:blur(40px)}
+  .photo-hero img{position:relative;border-radius:16px;border:1px solid rgba(255,255,255,.14);aspect-ratio:4/3;object-fit:cover;width:100%}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .photos img{border-radius:8px;aspect-ratio:3/2;object-fit:cover;width:100%}
+  .cap{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--steel-400);text-transform:uppercase;margin-top:10px}
+
+  /* ---------- voice / messages ---------- */
+  .trait h4{font-family:'Barlow Condensed',var(--system);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:17px;color:var(--text-on-dark);margin-bottom:6px}
+  .trait h4::before{content:"";display:block;width:26px;height:2px;background:var(--blue-400);margin-bottom:10px}
+  .trait p{font-size:14px}
+  .voice-card{border:1px solid var(--ink-border);border-radius:8px;padding:24px;background:var(--ink-raised)}
+  .voice-card.yes{border-top:2px solid var(--blue-400)}
+  .voice-card.no{border-top:2px solid var(--steel-600)}
+  .voice-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
+  .yes .voice-tag{color:var(--blue-400)}.no .voice-tag{color:var(--steel-400)}
+  .voice-card p{font-size:15px}
+  .yes p{color:var(--text-on-dark)}
+  .voice-card p + p{margin-top:12px}
+  .lexicon td:first-child{white-space:nowrap}
+  .quote{border-left:3px solid var(--blue-400);padding:6px 0 6px 22px;margin-bottom:26px}
+  .quote .q{font-family:'Barlow Condensed',var(--system);font-weight:700;text-transform:uppercase;font-size:clamp(26px,4vw,40px);line-height:1.05;color:var(--text-on-dark)}
+  .quote .src{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--steel-400);margin-top:8px;text-transform:uppercase}
+  .usp{border:1px solid var(--ink-border);border-radius:8px;padding:26px;background:var(--ink-raised);position:relative}
+  .usp h3{font-family:'Barlow Condensed',var(--system);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:24px;color:var(--text-on-dark);margin-bottom:8px}
+  .usp p{font-size:15px}
+  .usp .tag{position:absolute;top:20px;right:20px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--steel-600)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-t{border:1px solid var(--ink-border);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--text-on-dark);background:var(--ink-raised)}
+  .chip-t.muted{color:var(--steel-400);border-style:dashed}
+
+  .rules-list{list-style:none;counter-reset:rule}
+  .rules-list li{counter-increment:rule;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--ink-border)}
+  .rules-list li::before{content:"R-" counter(rule,decimal-leading-zero);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--blue-400);padding-top:3px}
+  .rules-list b{color:var(--text-on-dark);font-weight:600}
+  .rules-list p{font-size:15px}
+
+  footer{padding:40px 0 64px;border-top:1px solid var(--ink-border)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--steel-600);text-transform:uppercase;line-height:2}
+
+  @media (max-width:860px){
+    .wrap{padding:0 16px}
+    .g2,.g3{grid-template-columns:1fr}
+    .g4,.swatches{grid-template-columns:1fr 1fr}
+    .changes ul{grid-template-columns:1fr}
+    .type-specimen{grid-template-columns:1fr;gap:14px}
+    .titleblock{grid-template-columns:1fr}
+    .tb-meta{text-align:left}
+    .sec-head{flex-direction:column;gap:4px}
+    .lexicon td:first-child{white-space:normal}
+  }
+  @media (max-width:520px){ .g4,.swatches{grid-template-columns:1fr} .scale code{width:96px} }
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1,.hero p,.hero .dim-rule{animation:rise .7s ease both}
+    .hero p{animation-delay:.1s}.hero .dim-rule{animation-delay:.2s}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap titleblock">
+    <img src="img/logo.webp" alt="A2 Commercial Fit Out">
+    <div class="tb-meta">
+      <b>DOC</b> BRAND KIT &nbsp;·&nbsp; <b>REV</b> 2.1<br>
+      <b>ISSUED</b> 28 NOV 2026 &nbsp;·&nbsp; <b>SOURCE</b> LIVE SITE @ d412ef0
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="eyebrow">Commercial Fit Out Contractor</p>
+  <h1>Commercial Fit Out,<br><span>Delivered on a Fixed Price</span></h1>
+  <p>The brand system for A2 Commercial Fit Out LTD, rebuilt from what is live on commercialfitout.co.uk. The tokens, copy and components here match the site's code, so the website and this kit stay in step. If they ever disagree, the live site wins and this kit gets updated.</p>
+  <div class="dim-rule"></div>
+  <div class="dim-label"><span>commercialfitout.co.uk</span><span>Maidstone, Kent · London, Kent, Essex &amp; the South East</span></div>
+
+  <div class="changes">
+    <h2>What Changed in Rev 2.1 (28 Nov 2026)</h2>
+    <ul>
+      <li>Orange joins the palette as a secondary emphasis accent: Orange 700 on light grounds, Orange 400 on Ink</li>
+      <li>Blue stays the action colour. Buttons and links are always blue, never orange</li>
+      <li>The keyboard focus ring is now an Ink and white double ring, so orange is free for decoration</li>
+      <li>The redesigned Office Fit Out page is the first to use it. Other pages follow as they're redesigned</li>
+    </ul>
+  </div>
+
+  <div class="changes">
+    <h2>What Changed in Rev 2.0 (Since Rev 1.0, July 2026)</h2>
+    <ul>
+      <li>The real chrome-and-blue logo artwork replaces the typeset stand-in</li>
+      <li>The palette now uses the site's tokens (Ink, Steel, Blue 400/500/700) with checked contrast pairs</li>
+      <li>Primary buttons use Blue 700, because white text on Blue 500 fails contrast</li>
+      <li>The site sets its text in system fonts. Barlow and Plex Mono are kept for data pages</li>
+      <li>In-house trades now read: dry lining, suspended ceilings, tape &amp; jointing and tiling</li>
+      <li>Services expanded to six, plus five sector pages</li>
+      <li>"Fit out" without the hyphen is the house spelling</li>
+      <li>"Near me" phrasing is out of the copy, and example projects are always labelled</li>
+      <li>New: every heading on the site uses AP title case</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== 01 LOGO ========== -->
+<section id="logo">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 01</span><h2>Logo</h2></div>
+    <p class="sec-intro">The master logo is supplied artwork: an italic brushed-chrome "A", a blue "2" with a building interior in its fill, a chrome swoosh, then COMMERCIAL in chrome with FIT OUT in blue between two rules. It's a chrome render made for dark grounds. On the site it sits on Ink in the header and footer, 3rem tall.</p>
+
+    <div class="g2">
+      <div class="logo-card">
+        <div class="logo-stage stage-ink"><img src="img/logo.webp" alt="A2 Commercial Fit Out master logo on Ink"></div>
+        <div class="logo-caption"><span>Master · on Ink</span><span class="status st-live">Live</span></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage stage-light">
+          <svg class="light-svg" viewBox="0 0 260 48" role="img" aria-label="A2 Commercial Fit Out, light-background stand-in">
+            <defs>
+              <linearGradient id="ls" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b7280"/><stop offset="55%" stop-color="#3f454d"/><stop offset="100%" stop-color="#14171c"/></linearGradient>
+              <linearGradient id="lb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#57a0ec"/><stop offset="100%" stop-color="#1c4f8a"/></linearGradient>
+            </defs>
+            <text x="-1" y="34" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#ls)">A</text>
+            <text x="19" y="34" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#lb)">2</text>
+            <path d="M 3 40 Q 22 45 41 40" fill="none" stroke="url(#lb)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            <text x="50" y="20" font-family="system-ui, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="1.1" fill="#14171c">COMMERCIAL</text>
+            <line x1="50" y1="31" x2="57" y2="31" stroke="url(#lb)" stroke-width="1.5"/>
+            <text x="62" y="35" font-family="system-ui, Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="2.2" fill="url(#lb)">FIT OUT</text>
+            <line x1="129" y1="31" x2="136" y2="31" stroke="url(#lb)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-caption"><span>Light grounds · vector stand-in</span><span class="status st-interim">Interim</span></div>
+      </div>
+    </div>
+
+    <div class="g3" style="margin-top:20px">
+      <div class="panel">
+        <h4>Favicon &amp; Monogram</h4>
+        <div class="fav-row" style="margin:10px 0 12px">
+          <svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="A2 favicon">
+            <defs>
+              <linearGradient id="fs" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f3f5f7"/><stop offset="55%" stop-color="#c6ccd3"/><stop offset="100%" stop-color="#8b929b"/></linearGradient>
+              <linearGradient id="fb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#57a0ec"/><stop offset="100%" stop-color="#1c4f8a"/></linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="12" fill="#0b0d10"/>
+            <text x="10" y="45" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#fs)">A</text>
+            <text x="33" y="45" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#fb)">2</text>
+          </svg>
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0b0d10"/><text x="10" y="45" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#fs)">A</text><text x="33" y="45" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#fb)">2</text></svg>
+        </div>
+        <p>A silver "A" and a blue "2" on an Ink tile with 12px corners. Use it for the favicon, social avatars and the Google Business Profile image.</p>
+      </div>
+      <div class="panel">
+        <h4>Clear Space &amp; Size</h4>
+        <p>Leave a clear margin equal to the height of the "2" on every side. On screen the full logo sits at 3rem (48px) tall in the header and footer and shouldn't go much below that. At smaller sizes, use the monogram.</p>
+      </div>
+      <div class="panel">
+        <h4>Don't</h4>
+        <p>Don't put the chrome master on white or on a busy photo. Don't recolour it, outline it, stretch it, rotate it or add effects. Don't use the vector stand-in where the real artwork fits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 02 COLOUR ========== -->
+<section id="colour">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 02</span><h2>Colour</h2></div>
+    <p class="sec-intro">These are the tokens from the site's <span class="mono">global.css</span>. The brand is near-black and steel with two accents: blue for action and a small amount of orange for emphasis. The page itself isn't all dark: Ink frames the experience, and content sits in sections that alternate between white and Steel 100.</p>
+
+    <p class="sub">Neutrals</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#0b0d10"></div><div class="swatch-info"><h4>Ink</h4><div class="codes">#0B0D10 · --colour-ink</div><p>Header, hero, insights band, CTA banner, footer.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#14171c"></div><div class="swatch-info"><h4>Ink Raised</h4><div class="codes">#14171C · --colour-ink-raised</div><p>Cards and panels on Ink. Also body text on light.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#2a2f37"></div><div class="swatch-info"><h4>Ink Border</h4><div class="codes">#2A2F37 · --colour-ink-border</div><p>Keylines and dividers on dark.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#5b6470"></div><div class="swatch-info"><h4>Steel 600</h4><div class="codes">#5B6470 · --colour-steel-600</div><p>Mid grey on light grounds.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#9aa3ad"></div><div class="swatch-info"><h4>Steel 400</h4><div class="codes">#9AA3AD · --colour-steel-400</div><p>Secondary text and meta on dark.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#e4e7eb"></div><div class="swatch-info"><h4>Steel 200</h4><div class="codes">#E4E7EB · --colour-steel-200</div><p>Card and table borders on light.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#f4f5f7"></div><div class="swatch-info"><h4>Steel 100</h4><div class="codes">#F4F5F7 · --colour-steel-100</div><p>Alternate light section. Also text on dark.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#ffffff"></div><div class="swatch-info"><h4>White</h4><div class="codes">#FFFFFF · --colour-white</div><p>Main content sections and cards.</p></div></div>
+    </div>
+
+    <p class="sub">Accent · action (blue)</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#57a0ec"></div><div class="swatch-info"><h4>Blue 400</h4><div class="codes">#57A0EC · --colour-blue-400</div><p>Accent on dark grounds: hover states and highlights.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#2f7dd1"></div><div class="swatch-info"><h4>Blue 500</h4><div class="codes">#2F7DD1 · --colour-blue-500</div><p>Core brand blue: icons and the hero glow. Never behind white text.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#1c4f8a"></div><div class="swatch-info"><h4>Blue 700</h4><div class="codes">#1C4F8A · --colour-blue-700</div><p>Primary button fill. Hover: #163A63.</p></div></div>
+    </div>
+
+    <p class="sub">Accent · emphasis (orange) <span class="status st-live" style="margin-left:8px">New in 2.1</span></p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#c2410c"></div><div class="swatch-info"><h4>Orange 700</h4><div class="codes">#C2410C · --colour-orange-700</div><p>Emphasis on white and Steel 100: headline accents, eyebrows, step numbers, one highlighted card with white text.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#fb923c"></div><div class="swatch-info"><h4>Orange 400</h4><div class="codes">#FB923C · --colour-orange-400</div><p>Emphasis on Ink and Ink Raised. Orange 700 is too dark to read there.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#f4f5f7;display:grid;place-items:center"><span style="display:block;width:64px;height:28px;border-radius:6px;background:#1c4f8a;outline:3px solid #0b0d10;outline-offset:3px;box-shadow:0 0 0 3px #fff"></span></div><div class="swatch-info"><h4>Focus Ring</h4><div class="codes">Ink 3px outside · white 3px gap</div><p>Keyboard focus only. One of the two rings always shows, on any ground.</p></div></div>
+    </div>
+
+    <div class="g3" style="margin-top:20px">
+      <div class="panel">
+        <h4>Blue Acts, Orange Emphasises</h4>
+        <p>Anything a visitor clicks is blue: buttons, links, the header CTA. Orange only draws the eye. It never fills a button or colours a link, so there's never a doubt about what to press.</p>
+      </div>
+      <div class="panel">
+        <h4>Where Orange Goes</h4>
+        <p>Two or three words of a display headline, eyebrow labels, process step numbers, one highlighted card per section, hand-drawn annotations and required-field asterisks.</p>
+      </div>
+      <div class="panel">
+        <h4>How Much</h4>
+        <p>One or two orange touches per screen at most. It works because it's rare. Never use it for section backgrounds, body text, icons in a set or the logo.</p>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:44px;align-items:start">
+      <div>
+        <p class="sub" style="margin-top:0">Text pairs (all ≥ 4.5:1)</p>
+        <div class="table-scroll">
+        <table>
+          <tr><th>Pair</th><th>Ratio</th></tr>
+          <tr><td><span class="pair" style="background:#0b0d10;color:#f4f5f7;border:1px solid #2a2f37">Text on dark</span></td><td>#F4F5F7 on Ink · ~15.5:1</td></tr>
+          <tr><td><span class="pair" style="background:#0b0d10;color:#b7bec7;border:1px solid #2a2f37">Muted on dark</span></td><td>#B7BEC7 on Ink · ~8.6:1</td></tr>
+          <tr><td><span class="pair" style="background:#0b0d10;color:#7db4ee;border:1px solid #2a2f37">Link on dark</span></td><td>#7DB4EE on Ink · ~7.9:1</td></tr>
+          <tr><td><span class="pair" style="background:#fff;color:#14171c">Text on light</span></td><td>#14171C on white · ~17:1</td></tr>
+          <tr><td><span class="pair" style="background:#fff;color:#4b525b">Muted on light</span></td><td>#4B525B on white · ~7.6:1</td></tr>
+          <tr><td><span class="pair" style="background:#fff;color:#1c5a9c">Link on light</span></td><td>#1C5A9C on white · ~6.7:1</td></tr>
+          <tr><td><span class="pair" style="background:#fff;color:#c2410c">Emphasis on light</span></td><td>#C2410C on white · ~5.2:1 (Steel 100 · ~4.8:1)</td></tr>
+          <tr><td><span class="pair" style="background:#0b0d10;color:#fb923c;border:1px solid #2a2f37">Emphasis on dark</span></td><td>#FB923C on Ink · ~8.6:1</td></tr>
+          <tr><td><span class="pair" style="background:#c2410c;color:#fff">Text on orange</span></td><td>White on #C2410C · ~5.2:1</td></tr>
+        </table>
+        </div>
+      </div>
+      <div>
+        <p class="sub" style="margin-top:0">Homepage section rhythm</p>
+        <div class="rhythm">
+          <div class="rh-ink"><span>Hero + video</span><span>Ink</span></div>
+          <div class="rh-white"><span>Why clients choose A2 · USPs</span><span>White</span></div>
+          <div class="rh-steel"><span>What we do · services</span><span>Steel 100</span></div>
+          <div class="rh-white"><span>Serving London, Kent and Essex</span><span>White</span></div>
+          <div class="rh-steel"><span>Recent project examples</span><span>Steel 100</span></div>
+          <div class="rh-white"><span>Accredited and compliant</span><span>White</span></div>
+          <div class="rh-ink"><span>Latest insights</span><span>Ink</span></div>
+          <div class="rh-steel"><span>Get a fixed-price quote · form</span><span>Steel 100</span></div>
+          <div class="rh-ink"><span>CTA banner → footer</span><span>Ink</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 TYPOGRAPHY ========== -->
+<section id="type">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 03</span><h2>Typography</h2></div>
+    <p class="sec-intro">The site runs on two type systems. Most pages use the system UI stack, which loads instantly and adds no font requests. The statistics page uses a self-hosted "market intelligence" set: Barlow Condensed, Barlow and IBM Plex Mono. This kit is set in that second family.</p>
+
+    <div class="type-specimen">
+      <div class="type-role"><b>Site · headings</b>System UI stack · 700<br>AP title case<br>H1 step 5 → H4 step 1</div>
+      <div class="sys-h">Commercial Fit Out, Delivered on a Fixed Price</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-role"><b>Site · body &amp; UI</b>System UI stack · 400 / 600<br>1.6 line height<br>Nav and buttons at 600</div>
+      <div class="sys-b">Give us the brief and the drawings, and we build to spec, on budget, and on time.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-role"><b>Data &amp; editorial · display</b>Barlow Condensed 600–700<br>Uppercase<br>Statistics page, reports, print</div>
+      <div class="bc-h">UK fit out market, by the numbers</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-role"><b>Data &amp; editorial · utility</b>IBM Plex Mono 400–500<br>Uppercase · tracked<br>Citations, stat IDs, project facts</div>
+      <div class="px-m">SECTOR: OFFICE · LOCATION: MAIDSTONE · SQ FT · WEEKS · CDM 2015</div>
+    </div>
+
+    <p class="sub">Fluid type scale (site)</p>
+    <div class="scale">
+      <div><code>--step-5 · 2.5–3.6rem</code><span style="font-size:clamp(28px,4vw,48px);font-weight:700">H1</span></div>
+      <div><code>--step-3 · 1.73–2.3rem</code><span style="font-size:30px;font-weight:700">H2 section heading</span></div>
+      <div><code>--step-2 · 1.44–1.8rem</code><span style="font-size:24px;font-weight:700">H3 card heading</span></div>
+      <div><code>--step-1 · 1.2–1.4rem</code><span style="font-size:20px">Lead / hero body</span></div>
+      <div><code>--step-0 · 1–1.125rem</code><span style="font-size:17px">Body copy</span></div>
+      <div><code>--step--1 · 0.8–0.9rem</code><span style="font-size:14px">Nav, eyebrows, badges</span></div>
+    </div>
+
+    <p class="sub" id="ap">Heading capitalisation · AP title case</p>
+    <p style="max-width:680px;margin-bottom:22px">Every heading on the site follows Associated Press title case (57th edition, as summarised by <a href="https://capitalizemytitle.com/style/AP/" target="_blank" rel="noopener noreferrer">capitalizemytitle.com</a>). That covers H1–H4, card titles, CTA banner headings, FAQ questions and page meta titles. Body copy, buttons, navigation, form labels and eyebrows keep their current case.</p>
+    <div class="g2">
+      <div class="panel">
+        <h4>Capitalise</h4>
+        <p>The first and last word, whatever they are.<br>Nouns, pronouns, verbs, adjectives, adverbs and subordinate conjunctions (If, As, That, Because).<br>Any word of four or more letters, including prepositions and conjunctions (With, From, Into, About, Through).<br>Both parts of a hyphenated word: Fixed-Price, In-House, Trades-Led.<br>"To" before a verb: Ready To Talk.<br>"Out" in Fit Out, because there it's part of the term, not a preposition.</p>
+      </div>
+      <div class="panel">
+        <h4>Lowercase (unless first or last)</h4>
+        <p>Articles: a, an, the.<br>Coordinating conjunctions: and, but, or, nor, for, so, yet.<br>Prepositions of three letters or fewer: at, by, for, in, of, off, on, per, to, up, via, vs.<br>Short words in the middle of a longer compound: Out-of-Hours.</p>
+        <h4 style="margin-top:16px">House additions</h4>
+        <p>Keep brand terms exactly as written: A2, CHAS, SafeContractor, Cat A, Cat B, CDM 2015, UK. Capitalise the first word after a colon. The AP guide doesn't cover either case.</p>
+      </div>
+    </div>
+    <div class="table-scroll" style="margin-top:20px">
+    <table>
+      <tr><th>Live heading now</th><th>AP title case</th></tr>
+      <tr><td>Why clients choose A2 Commercial Fit Out</td><td>Why Clients Choose A2 Commercial Fit Out</td></tr>
+      <tr><td>Accredited and compliant</td><td>Accredited and Compliant</td></tr>
+      <tr><td>A trades-led approach</td><td>A Trades-Led Approach</td></tr>
+      <tr><td>Ready to talk about your project?</td><td>Ready To Talk About Your Project?</td></tr>
+      <tr><td>Planning a hospital or healthcare fit out?</td><td>Planning a Hospital or Healthcare Fit Out?</td></tr>
+      <tr><td>Out-of-hours working</td><td>Out-of-Hours Working</td></tr>
+      <tr><td>Cat A vs Cat B fit out</td><td>Cat A vs. Cat B Fit Out</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 COMPONENTS ========== -->
+<section id="components">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 04</span><h2>Components</h2></div>
+    <p class="sec-intro">These are the recurring building blocks on the site, reproduced as they render there. Buttons and cards use 8px corners and badges use 4px. The hero media uses 16px.</p>
+
+    <p class="sub">Buttons</p>
+    <div class="g2">
+      <div class="demo demo-ink">
+        <a class="btn btn-primary" href="#components">Get a fixed-price quote</a>
+        <a class="btn btn-od" href="#components">Explore our services</a>
+      </div>
+      <div class="demo demo-light">
+        <a class="btn btn-primary" href="#components">Get a quote</a>
+        <a class="btn btn-ol" href="#components">View all services</a>
+      </div>
+    </div>
+
+    <p class="sub">USP card</p>
+    <div class="demo demo-light" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <div class="usp-demo">
+        <span class="usp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l9 9a2 2 0 0 0 2.82 0l7.17-7.17a2 2 0 0 0 0-2.82zM7 7h.01"/></svg></span>
+        <h3>Fixed-Price Quotes</h3>
+        <p>Cost certainty from day one.</p>
+      </div>
+      <div class="usp-demo">
+        <span class="usp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span>
+        <h3>In-House Trades</h3>
+        <p>Our own tradespeople.</p>
+      </div>
+      <div class="usp-demo">
+        <span class="usp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+        <h3>Out-of-Hours Working</h3>
+        <p>Evenings and weekends.</p>
+      </div>
+      <div class="usp-demo">
+        <span class="usp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
+        <h3>Speed of Delivery</h3>
+        <p>Survey to handover, fast.</p>
+      </div>
+    </div>
+    <p class="cap">Icons: 24px line icons, stroke width 1.75, in Blue 500 on a 48px circle of Blue 500 at 10% opacity</p>
+
+    <p class="sub">Orange emphasis <span class="status st-live" style="margin-left:8px">New in 2.1</span></p>
+    <div class="demo demo-light" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;align-items:center;font-family:var(--system)">
+      <div>
+        <p style="color:#c2410c;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">What's included</p>
+        <p style="color:#14171c;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1">Office Fit Outs, <span style="color:#c2410c">Built on Time.</span></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#c2410c;background:rgba(194,65,12,.08);border:1px solid rgba(194,65,12,.3);flex-shrink:0">1</span>
+        <span style="color:#14171c;font-weight:700">Brief and Specification</span>
+      </div>
+      <div style="background:#c2410c;color:#fff;border-radius:16px;padding:20px">
+        <p style="font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px">Decoration and Finishes</p>
+        <p style="font-size:13px">One highlighted card per section.</p>
+      </div>
+    </div>
+    <p class="cap">Eyebrow label · display-headline accent · process step number · highlighted card. Buttons beside these stay Blue 700.</p>
+
+    <div class="g2" style="margin-top:28px">
+      <div>
+        <p class="sub" style="margin-top:0">Accreditation badges <span class="status st-interim" style="margin-left:8px">Interim</span></p>
+        <div class="demo demo-ink" style="color:var(--text-on-dark)">
+          <span class="badge">CHAS Accredited</span>
+          <span class="badge">SafeContractor Approved</span>
+        </div>
+        <p class="cap">Text outline badges for now. Swap in the official CHAS and SafeContractor artwork when it arrives.</p>
+      </div>
+      <div>
+        <p class="sub" style="margin-top:0">Example-project flag</p>
+        <div class="demo demo-light">
+          <span class="example-flag">Example project</span>
+          <span style="font-family:var(--system);color:var(--text-on-light-muted);font-size:14px">Office · Maidstone · sq ft · weeks</span>
+        </div>
+        <p class="cap">Required on every case study until it's replaced with a real, verified project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05 IMAGERY ========== -->
+<section id="imagery">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 05</span><h2>Imagery</h2></div>
+    <p class="sec-intro">Use real photography of commercial interiors in progress and finished: exposed services, glazed partitions, ceiling grids and clean light. Never use stock-looking people shots. The homepage hero is a looping intro video framed in a hairline border with a soft Blue 500 glow behind it.</p>
+
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="photo-hero"><div class="glow"></div><img src="img/hero.webp" alt="Office fit out in progress with glazed partitions and an exposed ceiling"></div>
+        <p class="cap">Hero · 4:3 frame · 16px radius · 14% white hairline · glow at 35% opacity</p>
+      </div>
+      <div>
+        <div class="photos">
+          <img src="img/office-fit-out.webp" alt="Office fit out">
+          <img src="img/retail-fit-out.webp" alt="Retail fit out">
+          <img src="img/healthcare-fit-out.webp" alt="Healthcare fit out">
+          <img src="img/out-of-hours-refurbishment.webp" alt="Out-of-hours refurbishment">
+        </div>
+        <p class="cap">Cards and articles · 3:2 · 8px radius · page heroes at 16:9</p>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <img src="img/a2-commercial-fit-out-serving-area.webp" alt="A2 serving-area map: London, Kent, Essex, Surrey, East and West Sussex, Berkshire and Buckinghamshire" style="border-radius:8px;width:100%;max-width:720px">
+      <p class="cap">Serving-area graphic · the logo above a dark map with amber location points</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 VOICE ========== -->
+<section id="voice">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 06</span><h2>Tone of Voice</h2></div>
+    <p class="sec-intro">A2 writes like a contractor who has been on site for 15 years: plain-spoken, in the first person plural, and focused on outcomes. Copy talks about cost, programme and keeping the client trading, not about design aspirations.</p>
+
+    <div class="g4" style="margin-bottom:40px">
+      <div class="trait"><h4>Direct</h4><p>Short sentences and plain verbs. Say what happens and what it costs.</p></div>
+      <div class="trait"><h4>Trades-led</h4><p>Name the actual trades and packages. Specifics prove competence.</p></div>
+      <div class="trait"><h4>Assured</h4><p>Confident without superlatives. Fixed prices and own trades do the talking.</p></div>
+      <div class="trait"><h4>Compliant</h4><p>UK English throughout. Name Building Regulations, fire safety and CDM 2015 correctly.</p></div>
+    </div>
+
+    <div class="g2">
+      <div class="voice-card yes">
+        <div class="voice-tag">From the live site</div>
+        <p>"Every quote is fixed before work starts. Every trade on site is our own, not a subcontractor chain we're hoping holds together."</p>
+        <p>"If your business can't stop for scaffolding, we'll work around you: evenings, weekends, whatever it takes to keep you trading."</p>
+        <p>"We're a fit out contractor, not a design house."</p>
+      </div>
+      <div class="voice-card no">
+        <div class="voice-tag">Not like this</div>
+        <p>"We craft inspirational workspace journeys that unlock your organisation's potential."</p>
+        <p>"Award-winning, world-class, best-in-breed fit out solutions."</p>
+        <p>"Looking for an office refurbishment company near me? Look no further!"</p>
+      </div>
+    </div>
+
+    <p class="sub">House style</p>
+    <div class="table-scroll">
+    <table class="lexicon">
+      <tr><th>Use</th><th>Avoid</th><th>Why</th></tr>
+      <tr><td>fit out</td><td>fit-out, fitout</td><td>The site already uses the open form almost everywhere. URL slugs keep their hyphens.</td></tr>
+      <tr><td>fixed-price quote</td><td>competitive pricing, best price</td><td>This is the primary promise and the primary CTA. Keep the wording identical everywhere.</td></tr>
+      <tr><td>our own tradespeople</td><td>our partners, our network</td><td>The in-house trades USP depends on it.</td></tr>
+      <tr><td>London, Kent, Essex and the South East</td><td>"near me", "nationwide"</td><td>Name the real coverage. "Near me" was removed from the homepage on 26 Nov.</td></tr>
+      <tr><td>over 15 years' experience</td><td>any previous company name</td><td>Keep the experience claim generic. The brand stands alone.</td></tr>
+      <tr><td>AP title case in headings</td><td>Sentence case or all-caps source text</td><td>Use one capitalisation rule for every heading. All-caps should come from CSS, never from the typed text.</td></tr>
+      <tr><td>Cat A, Cat B, turnkey</td><td>"bespoke design"</td><td>Use delivery language only. A2 doesn't offer design.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 MESSAGES ========== -->
+<section id="messages">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 07</span><h2>Key Messages</h2></div>
+    <p class="sec-intro">The message hierarchy, in the order it appears on the homepage. The four USPs below are word for word from the site's <span class="mono">UspGrid</span> component, so reuse them as written.</p>
+
+    <div class="quote"><div class="q">Commercial Fit Out, Delivered on a Fixed Price</div><div class="src">Headline · H1</div></div>
+    <div class="quote"><div class="q" style="font-size:clamp(20px,3vw,28px)">Give us the brief and the drawings, and we build to spec, on budget, and on time.</div><div class="src">Positioning line · contractor, not a design house</div></div>
+
+    <div class="g2" style="margin-top:12px">
+      <div class="usp"><span class="tag">USP-01</span><h3>Fixed-Price Quotes</h3><p>Cost certainty from day one: the price you agree is the price you pay, with no hidden variations.</p></div>
+      <div class="usp"><span class="tag">USP-02</span><h3>In-House Trades</h3><p>Dry lining, suspended ceilings, tape &amp; jointing and tiling delivered by our own tradespeople, not subcontractors, for direct control of quality and programme.</p></div>
+      <div class="usp"><span class="tag">USP-03</span><h3>Out-of-Hours Working</h3><p>Evening and weekend delivery so your operations, staff or tenants keep running throughout the works.</p></div>
+      <div class="usp"><span class="tag">USP-04</span><h3>Speed of Delivery</h3><p>Fast turnaround from survey to handover, without compromising on quality or Building Regulations compliance.</p></div>
+    </div>
+
+    <p class="sub">Proof points</p>
+    <div class="chips">
+      <span class="chip-t">Over 15 years' experience</span>
+      <span class="chip-t">CHAS Accredited</span>
+      <span class="chip-t">SafeContractor Approved</span>
+      <span class="chip-t">Building Regulations</span>
+      <span class="chip-t">Fire safety</span>
+      <span class="chip-t">CDM 2015</span>
+      <span class="chip-t">No minimum project value</span>
+    </div>
+
+    <p class="sub">Services</p>
+    <div class="chips">
+      <span class="chip-t">Office Fit Out</span><span class="chip-t">Office Refurbishment</span><span class="chip-t">Retail Fit Out</span><span class="chip-t">Healthcare Fit Out</span><span class="chip-t">Landlord Refurbishment</span><span class="chip-t">Higher Education Fit Out</span>
+    </div>
+    <p class="sub">Sectors</p>
+    <div class="chips">
+      <span class="chip-t">Industrial</span><span class="chip-t">Pubs &amp; Bars</span><span class="chip-t">Shops</span><span class="chip-t">Turnkey</span><span class="chip-t">Bespoke Joinery Fit Out</span>
+    </div>
+    <p class="sub">Coverage</p>
+    <div class="chips">
+      <span class="chip-t">Maidstone (base)</span><span class="chip-t">Kent</span><span class="chip-t">Essex</span><span class="chip-t">Greater London</span><span class="chip-t">South East</span><span class="chip-t muted">Further UK regions on request</span>
+    </div>
+    <p class="sub">CTA labels</p>
+    <div class="chips">
+      <span class="chip-t">Get a fixed-price quote · primary</span><span class="chip-t">Get a quote · header</span><span class="chip-t">Explore our services</span><span class="chip-t">See our projects</span><span class="chip-t">Send enquiry · form</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 08 APPLICATIONS ========== -->
+<section id="applications">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 08</span><h2>Applications</h2></div>
+    <p class="sec-intro">Where the brand appears now, and what each touchpoint still needs.</p>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Touchpoint</th><th>Status</th><th>Treatment</th></tr>
+      <tr><td>Website</td><td><span class="status st-live">Live</span></td><td>Master logo on an Ink header and footer, with alternating white and Steel 100 content sections. Accreditation badges appear on the homepage, About, Contact and the footer. The primary CTA is "Get a fixed-price quote" in Blue 700.</td></tr>
+      <tr><td>Statistics page</td><td><span class="status st-live">Live</span></td><td>An all-Ink layout in Barlow Condensed, Barlow and IBM Plex Mono, with copy-link stat IDs and inline citations. This is the template for any data-led content.</td></tr>
+      <tr><td>Contact form</td><td><span class="status st-live">Live</span></td><td>Uses the "Send enquiry" label and redirects to /thank-you/. Email is the only published contact channel for now.</td></tr>
+      <tr><td>Google Business Profile</td><td><span class="status st-pending">Pending</span></td><td>Monogram as the avatar and the serving-area graphic as the cover. A standalone Maidstone profile, not linked to any other listing.</td></tr>
+      <tr><td>Email signature</td><td><span class="status st-pending">Pending</span></td><td>Needs light-background logo artwork. Name, role and info@commercialfitout.co.uk set in system font, with the CHAS and SafeContractor line.</td></tr>
+      <tr><td>Quotes &amp; documents</td><td><span class="status st-pending">Pending</span></td><td>White page with the light logo and a Plex Mono project facts block (sector, location, sq ft, weeks). The fixed-price statement appears on every quote.</td></tr>
+      <tr><td>Case studies</td><td><span class="status st-interim">Interim</span></td><td>All three are flagged as "Example project". Replace each with a real project (photos, sq ft, duration, outcome), then remove the flag.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 09 RULES ========== -->
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 09</span><h2>Non-negotiables</h2></div>
+    <ul class="rules-list">
+      <li><div><b>Standalone brand.</b><p>No previous company names, cross-references, shared branding or shared profiles anywhere public. Experience is stated generically as "over 15 years' experience delivering commercial projects across London and the South East".</p></div></li>
+      <li><div><b>A delivery contractor, not a design house.</b><p>A2 builds agreed designs to specification for businesses, landlords, developers, main contractors, architects and designers. Never claim in-house design.</p></div></li>
+      <li><div><b>Accreditation is always visible.</b><p>CHAS and SafeContractor appear on the homepage, About, Contact and the footer, and in every proposal and signature.</p></div></li>
+      <li><div><b>UK English and accurate compliance language.</b><p>Name Building Regulations, fire safety requirements and CDM 2015 correctly. Use "fit out" as the default spelling. Every heading uses AP title case (see Sec 03).</p></div></li>
+      <li><div><b>Every claim needs evidence.</b><p>Back "on time, on budget" with a fixed-price quote, a real project duration or an accreditation. Example projects stay labelled until they're real.</p></div></li>
+      <li><div><b>No minimum project size.</b><p>Copy never implies a minimum value. A single-room refurbishment and a full turnkey fit out get the same treatment.</p></div></li>
+      <li><div><b>Write for people, not keywords.</b><p>No "near me" phrasing and no competitor brand names. Name the real coverage: London, Kent, Essex and the South East.</p></div></li>
+      <li><div><b>Accessible by default.</b><p>Use only the checked text pairs and keep the Ink and white focus ring. Never put white text on Blue 500. Orange is for emphasis only, never buttons or links. Respect reduced-motion settings.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 10 OPEN ========== -->
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">SEC 10</span><h2>Open Items</h2></div>
+    <p class="sec-intro">These gaps between the brand and what's live need a decision or an asset.</p>
+    <div class="g3">
+      <div class="panel"><h4>Light-Background Logo</h4><p>Only a chrome-on-black render exists, so the light version is a hand-made vector stand-in. Commission flat or one-colour artwork for documents, signatures and white sections.</p></div>
+      <div class="panel"><h4>Official Badge Artwork</h4><p>The CHAS and SafeContractor badges are text placeholders. Replace them with the issued logos, following each scheme's usage rules.</p></div>
+      <div class="panel"><h4>One Type System or Two</h4><p>The site uses system fonts and the statistics page uses Barlow. Decide whether Barlow Condensed becomes the site-wide heading face or stays for data content only.</p></div>
+      <div class="panel"><h4>Phone Number</h4><p>PHONE is blank in consts.ts, so phone links are hidden site-wide. Add a number to bring them back in the header, footer, contact page and schema.</p></div>
+      <div class="panel"><h4>Real Case Studies</h4><p>All three projects are examples. Real ones, with photos and figures, are the strongest evidence for the brand promise.</p></div>
+      <div class="panel"><h4>Heading Capitalisation Sweep</h4><p>About 210 headings are in sentence case today: around 86 in page templates, 123 in Markdown content and 9 CTA banner headings. Article and page titles in frontmatter also need converting to AP title case.</p></div>
+      <div class="panel"><h4>Orange Rollout</h4><p>Only the Office Fit Out page uses orange so far. Bring it to the other service pages and the homepage as each one is redesigned, following the rules in Sec 02.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>A2 Commercial Fit Out LTD<br>Maidstone, Kent · info@commercialfitout.co.uk<br>commercialfitout.co.uk</div>
+    <div>Brand Kit · Rev 2.1 · 28 Nov 2026<br>Supersedes Rev 2.0 (28 Nov 2026)</div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+</body></html>

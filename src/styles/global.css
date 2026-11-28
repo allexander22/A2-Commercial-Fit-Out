@@ -15,7 +15,11 @@
   --colour-blue-500: #2f7dd1;     /* brand accent */
   --colour-blue-400: #57a0ec;     /* accent, lighter for dark backgrounds */
   --colour-blue-700: #1c4f8a;
-  --colour-focus: #c2410c;        /* focus ring: >=3:1 non-text contrast on ink, white and steel-100 */
+  /* Orange: secondary EMPHASIS accent (Brand Kit Rev 2.1). Blue is the
+     action colour (buttons, links); orange highlights, it never acts.
+     Headline accents, eyebrows, step numbers, one highlighted card. */
+  --colour-orange-700: #c2410c;   /* on white ~5.2:1, on steel-100 ~4.8:1, white text on it ~5.2:1 */
+  --colour-orange-400: #fb923c;   /* on ink ~8.6:1 (orange-700 is only ~3.7:1 on ink) */
 
   /* Text-on-background pairs (checked for >=4.5:1) */
   --text-on-dark: #f4f5f7;        /* on var(--colour-ink) => ~15.5:1 */
@@ -109,10 +113,15 @@ a {
 
 img, svg { max-width: 100%; display: block; }
 
-/* Focus visibility (WCAG 2.2 AA) */
+/* Focus visibility (WCAG 2.2 AA): an Ink and white double ring. The white
+   box-shadow fills the 3px offset gap and the Ink outline sits outside it,
+   so one of the two rings always contrasts with whatever is behind it
+   (white, Steel 100, Ink, photos or the orange card). Orange is no longer
+   used for focus now that it's a decorative accent. */
 :focus-visible {
-  outline: 3px solid var(--colour-focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--colour-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--colour-white);
   border-radius: 2px;
 }
 

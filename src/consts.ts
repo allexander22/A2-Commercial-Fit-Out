@@ -7,6 +7,19 @@ export const SITE_URL = 'https://commercialfitout.co.uk';
 export const EMAIL = 'info@commercialfitout.co.uk';
 export const PHONE = '';
 
+// Form submissions are delivered by Web3Forms (https://web3forms.com) to the
+// inbox the access key is registered with (change it at app.web3forms.com).
+// The key is designed to sit in public HTML, so committing it is fine.
+// Used by ContactForm and QuoteForm.
+export const WEB3FORMS_ACCESS_KEY = '447a2db2-0976-4f34-a818-114ab481e704';
+
+// Spam protection: hCaptcha via Web3Forms' free built-in integration. This
+// is Web3Forms' shared free-plan site key, so there's no hCaptcha account
+// to set up. Web3Forms verifies the token server-side once "hCaptcha" is
+// selected as the captcha in the form's settings at app.web3forms.com.
+// (reCAPTCHA is a paid Web3Forms Pro feature, which is why it isn't used.)
+export const HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
+
 // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Leave blank to
 // disable GA entirely: no script, no CSP exceptions. When set, gtag.js
 // still only loads after the visitor accepts analytics cookies.
