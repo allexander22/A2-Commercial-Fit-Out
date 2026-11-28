@@ -1,89 +1,98 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceSchema from '../../components/schema/Service.astro';
-import FaqAccordion from '../../components/FaqAccordion.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { Picture } from 'astro:assets';
-import landlordRefurbImg from '../../assets/images/landlord-refurbishment.jpg';
+// Built to the Office Fit Out template via ServicePage.
+// Absorbs Cat A fit out and dilapidations works.
+import ServicePage from '../../components/ServicePage.astro';
+import heroImage from '../../assets/images/landlord-refurbishment.jpg';
+import processImage from '../../assets/images/hero.jpg';
 
 const faqs = [
   {
-    question: 'What\'s the Difference Between Cat A and Cat B Refurbishment?',
-    answer: 'Cat A refurbishment brings a space to a clean, functional shell standard, ready for a tenant to fit out. Cat B refers to the tenant\'s own fit out on top of that shell. A2 delivers Cat A refurbishment directly and can coordinate Cat B works where a landlord is supporting a tenant\'s fit out costs.',
+    question: 'What Is a Cat A Fit Out?',
+    answer: 'A Cat A fit out takes a shell to a basic, usable standard ready for a tenant: raised floors, suspended ceilings, lighting, HVAC and finished walls, with WCs and common parts in working order. It is the standard most landlords deliver before marketing a floor. Our <a href="/insights/cat-a-vs-cat-b-fit-out">Cat A vs. Cat B guide</a> covers the difference in detail.',
+  },
+  {
+    question: "What's the Difference Between Cat A and Cat B Refurbishment?",
+    answer: "Cat A refurbishment brings a space to a clean, functional standard, ready for a tenant to fit out. Cat B is the tenant's own fit out on top of that: partitions, meeting rooms, kitchens and finishes. We deliver Cat A directly and can deliver Cat B in the same programme where a landlord is contributing to a tenant's fit out.",
+  },
+  {
+    question: 'Do You Carry Out Dilapidations Works?',
+    answer: "Yes. At the end of a lease, the space usually has to be reinstated to the condition the lease sets out: partitions removed, ceilings and floors made good, services reinstated and the space redecorated. We price the agreed schedule of works as a fixed sum and programme it against the lease end date, whether we're working for the landlord or the outgoing tenant.",
   },
   {
     question: 'Can Refurbishment Work Take Place While Other Parts of the Building Are Occupied?',
-    answer: 'Yes. Out-of-hours and phased working are standard on multi-let refurbishment projects, so other tenants aren\'t disrupted while work takes place. We coordinate access, noise and timing carefully with building management, so the rest of the property continues operating normally throughout the entire refurbishment programme, from initial scoping through to final handover and sign-off.',
+    answer: "Yes. Out-of-hours and phased working are standard on multi-let refurbishment projects. We agree access, noise and timing with building management in advance, so other tenants aren't disrupted and the rest of the property keeps operating normally.",
   },
   {
     question: 'How Much Does a Landlord Refurbishment Cost?',
-    answer: 'Cost depends on the scope, the building\'s condition, and whether works cover common parts, Cat A space, or a full building. We provide a fixed-price quote once we understand the target standard and timeline, so the refurbishment budget can be built into your investment case with confidence from day one.',
+    answer: "Cost depends on the scope, the building's condition, and whether the works cover common parts, Cat A space or a full building. We provide a fixed-price quote once we understand the target standard and timeline, so the refurbishment budget can go into your investment case with confidence.",
   },
   {
     question: 'How Long Does Landlord Refurbishment Typically Take?',
-    answer: 'Timescales depend on scope and building size, but minimising void periods is central to how we plan every landlord project. We agree a fixed programme upfront and use phased or out-of-hours working wherever needed to get your space back on the market and earning rent as quickly as possible.',
+    answer: 'Timescales depend on scope and building size, but shortening the void period is central to how we plan every landlord project. We agree a programme upfront and use phased or out-of-hours working wherever needed to get the space back on the market and earning rent.',
   },
   {
-    question: 'Can Refurbishment Improve a Building\'s EPC Rating?',
-    answer: 'Yes, refurbishment is often the most practical point to upgrade lighting, controls and building fabric to meet current and upcoming EPC requirements. Improving a building\'s rating during refurbishment avoids a separate, disruptive project later and can materially strengthen its position with prospective tenants and investors.',
+    question: "Can Refurbishment Improve a Building's EPC Rating?",
+    answer: "Yes. Refurbishment is often the most practical point to upgrade lighting, controls and building fabric towards current and upcoming EPC requirements. Doing it during refurbishment avoids a separate, disruptive project later.",
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver landlord and Cat A refurbishment across London, Kent, Essex and the South East as standard, with further UK regions available on request. There's no minimum project size: a single vacant suite gets the same treatment as a full building.",
   },
 ];
 ---
-<BaseLayout
-  title="Landlord Refurbishment Contractor | Fixed-Price Cat A & Cat B"
-  description="Landlord refurbishment specialists delivering Cat A, Cat B and common-area refurbishment across London & the South East. Fixed price, in-house trades."
->
-  <div class="container">
-    <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Landlord Refurbishment' }]} />
-  </div>
-
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Landlord Refurbishment, Delivered to a Fixed Price and a Fixed Deadline</h1>
-      <p>A2 Commercial Fit Out delivers <strong>landlord refurbishment</strong> across London, Kent and Essex: repositioning vacant or ageing commercial space so it's ready to let, at a fixed price agreed up front. Every void period costs a landlord money, and every refurbishment that overruns costs more. Our fixed-price model and in-house trades exist to remove both risks.</p>
-      <p>We work on behalf of landlords, asset managers, managing agents and property investors, refurbishing common parts, reception areas, Cat A and Cat B space, and full buildings ahead of re-letting.</p>
-
-      <Picture src={landlordRefurbImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <h2>What's Included in Landlord Refurbishment</h2>
-      <ul>
-        <li><strong>Cat A refurbishment</strong> — bringing space back to a clean, lettable shell standard for incoming tenants.</li>
-        <li><strong>Cat B fit out coordination</strong> — supporting tenant fit out work where required as part of a lease agreement.</li>
-        <li><strong>Common parts and reception refurbishment</strong> — entrance areas, lifts, corridors and WCs.</li>
-        <li><strong>End-of-trip and amenity space</strong> — cycle storage, showers and changing facilities to meet modern tenant expectations.</li>
-        <li><strong>Dilapidations works</strong> — restoring space to the condition required at lease end.</li>
-        <li><strong>EPC and compliance improvements</strong> — upgrading lighting, controls and building fabric to meet current energy efficiency requirements.</li>
-      </ul>
-
-      <h2>Our Landlord Refurbishment Process</h2>
-      <ol>
-        <li><strong>Asset review.</strong> We assess the space, the lease position, and the target standard for re-letting.</li>
-        <li><strong>Fixed-price quote.</strong> A single agreed price for the refurbishment scope, so it can be planned into your investment case with certainty.</li>
-        <li><strong>Phased or out-of-hours delivery.</strong> Where parts of the building remain occupied by other tenants, work is scheduled to avoid disruption.</li>
-        <li><strong>In-house trades.</strong> Our own dry lining, ceilings, tiling and finishing teams deliver the work directly, keeping quality and programme under our control.</li>
-        <li><strong>Compliance and handover.</strong> Works are completed to Building Regulations, fire safety and CDM 2015 requirements, with the space ready for marketing or occupation on the agreed date.</li>
-      </ol>
-
-      <h2>Why Landlords Choose A2 for Refurbishment</h2>
-      <ul>
-        <li><strong>Fixed-price quotes</strong> protect the return on a refurbishment before it starts, with no cost creep to erode the numbers.</li>
-        <li><strong>In-house trades</strong> mean one accountable team delivering the work, not a subcontractor chain that's hard to manage remotely.</li>
-        <li><strong>Out-of-hours working</strong> keeps refurbishment moving around occupied tenants in multi-let buildings.</li>
-        <li><strong>Speed of delivery</strong> shortens void periods and gets space back on the market faster.</li>
-      </ul>
-
-      <FaqAccordion items={faqs} />
-
-      <p class="related-links">Related: <a href="/services/office-refurbishment">Office Refurbishment</a> · <a href="/services/office-fit-out">Office Fit Out</a></p>
-    </div>
-  </section>
-
-  <CtaBanner heading="Planning a Landlord Refurbishment?" body="Tell us about the asset and the target re-letting standard and we'll come back with a fixed-price quote." />
-
-  <ServiceSchema name="Landlord Refurbishment" description="Cat A, Cat B and common-area landlord refurbishment delivered to a fixed price by in-house trades across London, Kent, Essex and the South East." url="/services/landlord-refurbishment" />
-</BaseLayout>
-
-<style>
-  .related-links { font-size: var(--step--1); color: var(--text-on-light-muted); margin-top: var(--space-md); }
-</style>
+<ServicePage
+  title="Landlord & Cat A Refurbishment | Fixed-Price Contractor"
+  description="Landlord, Cat A and dilapidations refurbishment across London, Kent, Essex & the South East. Fixed-price quotes, in-house trades and shorter void periods."
+  name="Landlord & Cat A Refurbishment"
+  url="/services/landlord-refurbishment"
+  schemaDescription="Landlord refurbishment, Cat A fit out and dilapidations works delivered to a fixed price by in-house trades across London, Kent, Essex and the South East."
+  pill="Landlord & Cat A refurbishment · London & the South East"
+  heading={{ before: 'Lettable Space,', accent: 'Back on the Market', after: 'Sooner.' }}
+  lead="A2 Commercial Fit Out delivers landlord refurbishment, Cat A fit outs and dilapidations works across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and a programme built to shorten your void period."
+  heroImage={heroImage}
+  heroAlt="Office building reception with a backlit stone feature wall, glass security gates and a polished floor"
+  proof={[
+    { title: 'Fixed', body: 'Price agreed before work starts, ready for your investment case' },
+    { title: 'Cat A', body: 'Shell to a lettable standard for incoming tenants' },
+    { title: 'Out-of-Hours', body: 'Phased works around tenants in multi-let buildings' },
+    { title: 'CDM 2015', body: 'Compliant, signed-off delivery' },
+  ]}
+  included={{
+    title: 'Everything To Make Space Ready To Let.',
+    lead: 'We work for landlords, asset managers, managing agents and property investors, from a single vacant floor to a full building ahead of re-letting.',
+    items: [
+      { title: 'Cat A Fit Out and Refurbishment', body: 'Taking a shell or a tired floor to a clean, lettable Cat A standard: raised floors, suspended ceilings, lighting, HVAC coordination and finished walls, delivered by our own dry lining and ceiling teams.' },
+      { title: 'Dilapidations Works', body: "Reinstatement and making good at lease end, whether you're recovering a floor or handing one back." },
+      { title: 'Common Parts and Reception', body: 'Entrances, lift lobbies, corridors and WCs brought up to the standard of the space you are letting.' },
+      { title: 'EPC and Amenity Upgrades', body: 'Lighting and controls upgrades, plus cycle storage, showers and changing facilities.' },
+      { title: 'Cat B Fit Out on Request', body: 'Where a lease includes a tenant contribution, we deliver the Cat B fit out on top of the Cat A works in one programme.' },
+    ],
+  }}
+  process={{
+    title: 'Five Steps From Void to Ready To Let.',
+    body: 'Every week a floor sits empty costs rent. We agree the target standard and the letting date first, then build the programme backwards from that date.',
+    image: processImage,
+    imageAlt: 'Fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site',
+    steps: [
+      { title: 'Asset Review', body: 'We assess the space, the lease position and the standard needed for re-letting or lease-end reinstatement.' },
+      { title: 'Fixed-Price Quote', body: 'A single itemised price for the full scope, so it can be planned into your investment case with certainty.' },
+      { title: 'Phased or Out-of-Hours Programme', body: 'Where other tenants stay in the building, works are scheduled around them and agreed with building management.' },
+      { title: 'In-House Trades on Site', body: 'Our own dry lining, ceilings, tape & jointing and tiling teams deliver the work, keeping quality and programme under our control.' },
+      { title: 'Compliance and Handover', body: 'Works are completed to Building Regulations, fire safety and CDM 2015, with the space ready for marketing or occupation on the agreed date.' },
+    ],
+  }}
+  why={{
+    lead: 'Landlords and agents need a contractor they can leave on site. One fixed price protects the numbers in your investment case, our own tradespeople keep quality consistent, and out-of-hours working keeps existing tenants trading in multi-let buildings.',
+  }}
+  faqs={faqs}
+  quote={{
+    title: 'Ready To Quote Your Refurbishment?',
+    body: "Tell us about the asset, the target standard and your letting or lease-end date, and we'll come back with a clear, itemised fixed-price quote and a realistic programme. Covering London, Kent, Essex and the South East.",
+    projectTypes: ['Cat A fit out', 'Landlord refurbishment', 'Common parts refurbishment', 'Dilapidations works', 'Not sure yet'],
+    subject: 'New landlord and Cat A refurbishment quote request from commercialfitout.co.uk',
+  }}
+  related={[
+    { href: '/services/office-refurbishment', title: 'Office Refurbishment', body: 'Strip-out and refurbishment of existing offices, with out-of-hours working.' },
+    { href: '/services/office-fit-out', title: 'Office Fit Out', body: 'Cat A and Cat B office fit out delivered to a fixed price by our own tradespeople.' },
+  ]}
+/>

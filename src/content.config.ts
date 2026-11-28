@@ -1,18 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const sectors = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/sectors' }),
-  schema: z.object({
-    title: z.string(),
-    keyword: z.string(),
-    metaDescription: z.string(),
-    heroImage: z.string().optional(),
-    summary: z.string(),
-    order: z.number().default(0),
-  }),
-});
-
 const locations = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/locations' }),
   schema: z.object({
@@ -54,4 +42,4 @@ const insights = defineCollection({
   }),
 });
 
-export const collections = { sectors, locations, caseStudies, insights };
+export const collections = { locations, caseStudies, insights };

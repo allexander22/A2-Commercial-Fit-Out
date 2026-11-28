@@ -1,73 +1,94 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceSchema from '../../components/schema/Service.astro';
-import FaqAccordion from '../../components/FaqAccordion.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { Picture } from 'astro:assets';
-import retailFitOutImg from '../../assets/images/retail-fit-out.jpg';
+// Built to the Office Fit Out template via ServicePage.
+// Absorbs the former /sectors/shops page.
+import ServicePage from '../../components/ServicePage.astro';
+import heroImage from '../../assets/images/retail-fit-out.jpg';
+import processImage from '../../assets/images/hero.jpg';
 
 const faqs = [
   {
     question: 'Can You Deliver a Shop Fit Out Around a Fixed Opening Date?',
-    answer: 'Yes — protecting the opening date is usually the top priority on a retail programme, and we plan the build sequence and out-of-hours working specifically around it.',
+    answer: 'Yes. Protecting the opening date is usually the top priority on a retail programme, so we plan the build sequence and any out-of-hours working backwards from it, with contingency built in.',
   },
   {
     question: 'Do You Work Inside Occupied Shopping Centres?',
-    answer: 'Yes. We regularly work inside trading shopping centres, planning disruptive trades around centre-management booking systems and trading hours so neighbouring tenants aren\'t affected.',
+    answer: "Yes. We plan disruptive trades around centre-management booking systems, service-corridor access and trading hours, using out-of-hours and overnight working so neighbouring tenants aren't affected.",
   },
   {
     question: 'Do You Fit Out Multiple Retail Units As Part of a Rollout?',
-    answer: 'Yes, we work with retailers and operators on both single-unit fit outs and multi-site rollout programmes, applying the same fixed-price approach across every unit.',
+    answer: 'Yes. We work with retailers and operators on both single-unit fit outs and multi-site rollout programmes, applying the same fixed-price approach to every unit.',
   },
   {
     question: 'Is the Quote Fixed Even If the Opening Date Is Tight?',
-    answer: 'Yes — the price is agreed before mobilisation regardless of programme length, so a compressed timeline doesn\'t change your budget certainty.',
+    answer: "Yes. The price is agreed before mobilisation whatever the programme length, so a compressed timeline doesn't change your budget.",
+  },
+  {
+    question: 'Do You Work With Our Shopfitters and Signage Contractors?',
+    answer: 'Yes. We deliver the internal build and coordinate with your shopfitters, signage contractors and M&E specialists, so each package arrives on site in the right order.',
+  },
+  {
+    question: 'How Much Does a Shop Fit Out Cost?',
+    answer: 'Cost depends on unit size, specification and any centre-management working restrictions. We provide a fixed-price quote once we have your drawings or brief. Our <a href="/insights/commercial-fit-out-costs">commercial fit out costs guide</a> gives indicative cost bands for retail space.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver shop and retail fit outs across London, Kent, Essex and the South East as standard, with further UK regions available on request. There's no minimum project size: a single independent shop gets the same treatment as a rollout.",
   },
 ];
 ---
-<BaseLayout
-  title="Retail Fit Out Contractors | A2 Commercial Fit Out"
-  description="Retail and shop fit out contractors delivering fast, fixed-price fit outs across London, Kent and Essex, protecting opening dates and trading hours."
->
-  <div class="container">
-    <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Retail Fit Out' }]} />
-  </div>
-
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Retail Fit Out</h1>
-      <p>A2 Commercial Fit Out is a <strong>retail fit out company</strong> delivering shop and unit fit outs across London, Kent, Essex and the South East. As experienced <strong>retail fit out contractors</strong>, we understand that a fixed opening date is usually non-negotiable, and we build every programme to protect it.</p>
-
-      <Picture src={retailFitOutImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <h2>Shop Fitout That Protects Your Opening Date</h2>
-      <p>Retail launches are planned around a fixed date — stock deliveries, staff recruitment and marketing are all scheduled against it, which means a slipped fit out programme has consequences well beyond the building itself. We plan every retail programme backwards from your opening date, building in contingency and sequencing trades so the critical path is protected even if site conditions shift once work starts.</p>
-
-      <h2>What Our Retail Fit Out Service Includes</h2>
-      <ul>
-        <li>Shell-and-core to trading-ready unit fit out</li>
-        <li>Partitioning for back-of-house, stockroom and staff welfare areas</li>
-        <li>Washroom and staff facility fit out, including tiling</li>
-        <li>Ceiling, lighting grid and shopfront-adjacent internal works</li>
-        <li>Floor finishes to retailer specification</li>
-        <li>Coordination with shopfitters, signage contractors and M&E specialists</li>
-      </ul>
-
-      <h2>Working Inside Occupied Centres</h2>
-      <p>Many of our retail projects sit inside trading shopping centres or busy high streets, where neighbouring units continue trading throughout our works. We plan disruptive trades — demolition, floor preparation, ceiling replacement — around centre-management booking systems, service-corridor access windows and trading hours, using out-of-hours and overnight working to keep noise and disruption away from your neighbours.</p>
-
-      <h2>In-House Trades for Faster Turnaround</h2>
-      <p>Dry lining, suspended ceilings, tape & jointing and tiling are delivered by our own trades teams rather than subcontractors, which is one of the main reasons we can compress retail programmes without cutting corners on finish quality. Direct control over these packages means less time lost to subcontractor scheduling, and more capacity to run trades in parallel when a tight opening date demands it.</p>
-
-      <h2>Fixed Price, Every Time</h2>
-      <p>Every retail fit out is quoted at a fixed price agreed before mobilisation — whatever the programme length, size of unit, or number of locations involved. There's no minimum project value, so single independent units and multi-site rollout programmes both get the same fixed-price, in-house-trade delivery model, backed by our CHAS and SafeContractor accreditation and full Building Regulations and fire safety compliance.</p>
-
-      <FaqAccordion items={faqs} />
-    </div>
-  </section>
-
-  <CtaBanner heading="Working to a Fixed Opening Date?" body="Send us your unit details and target date and we'll come back with a fixed-price programme to hit it." />
-
-  <ServiceSchema name="Retail Fit Out" description="Shop and retail unit fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East." url="/services/retail-fit-out" />
-</BaseLayout>
+<ServicePage
+  title="Retail & Shop Fit Out Contractors | A2 Commercial Fit Out"
+  description="Retail and shop fit out contractors delivering fixed-price fit outs across London, Kent, Essex & the South East, planned around your opening date."
+  name="Retail & Shop Fit Out"
+  url="/services/retail-fit-out"
+  schemaDescription="Shop and retail unit fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East."
+  pill="Retail & shop fit out · London & the South East"
+  heading={{ before: 'Shop Fit Outs That', accent: 'Open on Time.' }}
+  lead="A2 Commercial Fit Out is a retail fit out contractor delivering shop and unit fit outs across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and a programme planned backwards from your opening date."
+  heroImage={heroImage}
+  heroAlt="Fitted clothing shop with a black display table, folded stock and garment rails"
+  proof={[
+    { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+    { title: 'Opening Date', body: 'Programme planned backwards from the day you trade' },
+    { title: 'Out-of-Hours', body: 'Noisy trades kept outside centre trading hours' },
+    { title: 'In-House', body: 'Dry lining, ceilings, tape & jointing and tiling teams' },
+  ]}
+  included={{
+    title: 'Everything From Shell to Trading-Ready Unit.',
+    lead: 'From a single independent shop to a rollout across several units, the scope and the fixed-price approach stay the same.',
+    items: [
+      { title: 'Shell to Trading-Ready Fit Out', body: "Partitions, suspended ceilings, lighting grids and floor finishes to the retailer's specification, built by our own dry lining, ceiling and tiling teams." },
+      { title: 'Back-of-House and Staff Areas', body: 'Stockrooms, staff welfare, offices and washrooms, partitioned and tiled to spec.' },
+      { title: 'Shopfront-Adjacent Works', body: 'Internal works around the shopfront, coordinated with your shopfitters and signage contractors.' },
+      { title: 'Fire Safety and Compliance', body: 'Building Regulations, fire safety and centre-management conditions met throughout.' },
+      { title: 'Multi-Unit Rollouts', body: 'One fixed-price approach applied unit by unit, so a rollout stays consistent from the first store to the last.' },
+    ],
+  }}
+  process={{
+    title: 'Five Steps to Opening Day.',
+    body: 'Stock deliveries, staff start dates and marketing are all booked against your opening date, so we treat it as fixed. Every programme is planned backwards from it.',
+    image: processImage,
+    imageAlt: 'Fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site',
+    steps: [
+      { title: 'Unit Survey and Brief', body: 'We review your drawings or brief, survey the unit and confirm the full scope and any centre-management conditions.' },
+      { title: 'Fixed-Price Quote', body: 'One clear, itemised price agreed before mobilisation, whatever the programme length.' },
+      { title: 'Programme Against Your Opening Date', body: 'Trades are sequenced backwards from the day you open, with contingency built into the critical path.' },
+      { title: 'Out-of-Hours Works in Live Centres', body: 'Demolition, floor preparation and ceiling work run outside trading hours, so neighbouring units keep trading.' },
+      { title: 'Snagging and Handover', body: 'A completed, compliant unit handed over in time for stock, staff and opening day.' },
+    ],
+  }}
+  why={{
+    lead: 'Retail programmes leave no room for slippage. Keeping dry lining, ceilings, tape & jointing and tiling in-house lets us run trades in parallel when a date is tight, and the price stays fixed whatever the programme.',
+  }}
+  faqs={faqs}
+  quote={{
+    title: 'Ready To Quote Your Shop Fit Out?',
+    body: "Send us your unit details and target opening date and we'll come back with a clear, itemised fixed-price quote and a programme to hit it. Covering London, Kent, Essex and the South East.",
+    projectTypes: ['Shop fit out', 'Retail unit refurbishment', 'Multi-unit rollout', 'Not sure yet'],
+    subject: 'New retail fit out quote request from commercialfitout.co.uk',
+  }}
+  related={[
+    { href: '/services/landlord-refurbishment', title: 'Landlord & Cat A Refurbishment', body: 'Cat A, common parts and dilapidations works that get space back on the market.' },
+    { href: '/services/industrial-fit-out', title: 'Industrial Fit Out', body: 'Warehouse offices, welfare and light-industrial units delivered to a fixed price.' },
+  ]}
+/>

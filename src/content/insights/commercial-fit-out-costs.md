@@ -51,7 +51,7 @@ These figures are an indicative guide only, based on typical UK commercial fit o
 
 ## Cost by Project Type
 
-Different project types tend to sit in different parts of these bands. [Office fit out](/services/office-fit-out) projects range widely depending on Cat A vs Cat B scope and specification. [Retail fit out](/services/retail-fit-out) costs are often driven by fast turnaround requirements and centre-management working restrictions. [Industrial fit out](/sectors/industrial) projects vary significantly with floorplate size and the proportion of office-to-warehouse space. See our [services](/services) and [sectors](/sectors) pages for detail on each project type.
+Different project types tend to sit in different parts of these bands. [Office fit out](/services/office-fit-out) projects range widely depending on Cat A vs Cat B scope and specification. [Retail fit out](/services/retail-fit-out) costs are often driven by fast turnaround requirements and centre-management working restrictions. [Industrial fit out](/services/industrial-fit-out) projects vary significantly with floorplate size and the proportion of office-to-warehouse space. See our [services](/services) page for detail on each project type.
 
 ## Why Fixed-Price Quoting Matters
 

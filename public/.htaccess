@@ -17,6 +17,16 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://commercialfitout.co.uk%{REQUEST_URI} [R=301,L,NE]
 
+# 1b. Retired /sectors section (services restructure, 28 Nov 2026): one 301 per
+#     old URL, with or without a trailing slash or .html, before the generic rules.
+RewriteRule ^sectors(\.html|/)?$ /services [R=301,L]
+RewriteRule ^sectors/industrial(\.html|/)?$ /services/industrial-fit-out [R=301,L]
+RewriteRule ^sectors/shops(\.html|/)?$ /services/retail-fit-out [R=301,L]
+RewriteRule ^sectors/turnkey(\.html|/)?$ /services#turnkey [R=301,L,NE]
+RewriteRule ^sectors/bespoke-joinery-fit-out(\.html|/)?$ /services#bespoke-joinery [R=301,L,NE]
+RewriteRule ^sectors/pubs-and-bars(\.html|/)?$ /services [R=301,L]
+RewriteRule ^sectors/.+$ /services [R=301,L]
+
 # 2. Strip trailing slashes: /about/ → /about (301).
 RewriteRule ^(.+)/+$ /$1 [R=301,L,NE]
 

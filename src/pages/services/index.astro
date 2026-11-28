@@ -1,47 +1,502 @@
 ---
+// Services hub. Same landing-page language as the Office Fit Out template
+// (centred hero, Ink proof band, orange eyebrows, Ink "why A2" cards,
+// centred FAQ). Absorbs the former /sectors/turnkey (#turnkey) and
+// /sectors/bespoke-joinery-fit-out (#bespoke-joinery) pages; the 301s
+// in public/.htaccess point at those anchors.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import UspGrid from '../../components/UspGrid.astro';
+import { Picture } from 'astro:assets';
 import officeFitOutImg from '../../assets/images/office-fit-out.jpg';
 import officeRefurbImg from '../../assets/images/office-refurbishment.jpg';
+import landlordRefurbImg from '../../assets/images/landlord-refurbishment.jpg';
 import retailFitOutImg from '../../assets/images/retail-fit-out.jpg';
 import healthcareFitOutImg from '../../assets/images/healthcare-fit-out.jpg';
-import landlordRefurbImg from '../../assets/images/landlord-refurbishment.jpg';
+import industrialImg from '../../assets/images/industrial-fit-out.jpg';
 import higherEducationImg from '../../assets/images/higher-education-fit-out.jpg';
+
+const featured = {
+  href: '/services/office-fit-out',
+  title: 'Office Fit Out',
+  body: 'Cat A and Cat B office fit outs, from a single suite to several floors, delivered to one fixed price by our own tradespeople with a project manager from strip-out to handover.',
+  image: officeFitOutImg,
+};
+
+const services = [
+  { href: '/services/office-refurbishment', title: 'Office Refurbishment', body: 'Strip-out and refurbishment of existing offices, planned around your working day.', image: officeRefurbImg },
+  { href: '/services/landlord-refurbishment', title: 'Landlord & Cat A Refurbishment', body: 'Cat A, common parts and dilapidations works that get space back on the market.', image: landlordRefurbImg },
+  { href: '/services/retail-fit-out', title: 'Retail & Shop Fit Out', body: 'Shop and retail unit fit outs programmed backwards from your opening date.', image: retailFitOutImg },
+  { href: '/services/healthcare-fit-out', title: 'Healthcare Fit Out', body: 'Clinical and non-clinical space delivered around live services.', image: healthcareFitOutImg },
+  { href: '/services/industrial-fit-out', title: 'Industrial Fit Out', body: 'Warehouse offices, welfare and light-industrial units under one roof.', image: industrialImg },
+  { href: '/services/higher-education-fit-out', title: 'Higher Education Fit Out', body: 'Teaching, study and student space delivered around your term dates.', image: higherEducationImg },
+];
+
+const proof = [
+  { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+  { title: 'In-House', body: 'Dry lining, ceilings, tape & jointing and tiling teams' },
+  { title: 'Out-of-Hours', body: 'Evening, weekend and phased working' },
+  { title: '15+ Years', body: "Over 15 years' experience, CHAS and SafeContractor accredited" },
+];
+
+const turnkeyScope = [
+  'Pre-start programme planning against the approved design',
+  'Full internal build-out: partitions, ceilings, M&E coordination and finishes',
+  'Compliance sign-off: Building Regulations, fire safety and CDM 2015 principal contractor duties where appointed',
+  'Snagging, commissioning and handover documentation',
+  'One fixed-price contract covering the full scope',
+];
+
+const bespokeScope = [
+  'Feature ceilings, bulkheads and lighting coves',
+  'Bespoke partition and screen installations',
+  'Specialist tiling for washrooms, wet areas and feature walls',
+  'Reception and back-of-house joinery, coordinated alongside our trade teams',
+  'Single feature installations within a wider scheme',
+];
+
+// USP copy is word for word from the Brand Kit (Sec 07, Key Messages).
+const reasons = [
+  { title: 'Fixed-Price Quotes', body: 'Cost certainty from day one: the price you agree is the price you pay, with no hidden variations.' },
+  { title: 'In-House Trades', body: 'Dry lining, suspended ceilings, tape & jointing and tiling delivered by our own tradespeople, not subcontractors, for direct control of quality and programme.' },
+  { title: 'Out-of-Hours Working', body: 'Evening and weekend delivery so your operations, staff or tenants keep running throughout the works.' },
+  { title: 'Speed of Delivery', body: 'Fast turnaround from survey to handover, without compromising on quality or Building Regulations compliance.' },
+];
+
+const faqs = [
+  {
+    question: 'What Is a Turnkey Fit Out?',
+    answer: 'A turnkey fit out means you hand over an approved design and get a finished, handover-ready space back, with one contractor responsible for everything in between. We coordinate every trade package to deliver it, under one fixed-price contract.',
+  },
+  {
+    question: 'Do You Deliver Bespoke Joinery and Feature Work?',
+    answer: 'Yes. We build feature ceilings, bespoke partitions and screens, specialist tiling and reception joinery to your drawings and material schedules, either as part of a wider fit out or as a single installation, quoted at a fixed price.',
+  },
+  {
+    question: 'Do You Offer Design Services?',
+    answer: "No. A2 is a delivery contractor: we build to a design you already have, whether it's your own, your architect's or a designer's, and work closely with your design team so what's drawn is exactly what gets built.",
+  },
+  {
+    question: 'Is There a Minimum Project Size?',
+    answer: 'No. A single room gets the same fixed-price quote, the same in-house trades and the same accountable team as a multi-floor fit out.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver fit outs and refurbishments across London, Kent, Essex and the South East as standard, with further UK regions available on request.",
+  },
+];
 ---
 <BaseLayout
   title="Fit Out Company & Contractor | A2 Commercial Fit Out"
-  description="Commercial fit out services from A2 Commercial Fit Out: office, refurbishment, retail, healthcare, landlord and education fit out. Fixed-price, in-house trades, South East coverage."
+  description="Office, refurbishment, Cat A, retail, healthcare, industrial and education fit out, plus turnkey and bespoke joinery. Fixed-price, in-house trades."
 >
-  <div class="container">
+  <div class="container topbar">
     <Breadcrumbs items={[{ label: 'Services' }]} />
   </div>
 
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Commercial Fit Out Services</h1>
-      <p>A2 Commercial Fit Out is a <strong>fit out company</strong> and <strong>fit out contractor</strong> delivering complete commercial interiors across London, Kent, Essex and the South East. Every service below is delivered by our own in-house trades to a fixed price, whatever the scale of the project.</p>
-
-      <div class="grid grid--4 services-grid">
-        <ServiceCard href="/services/office-fit-out" title="Office Fit Out" description="Cat A, Cat B and turnkey office fit out delivered to a fixed price." image={officeFitOutImg} imageAlt="" />
-        <ServiceCard href="/services/office-refurbishment" title="Office Refurbishment" description="Refurbishment of existing office space with minimal disruption to your team." image={officeRefurbImg} imageAlt="" />
-        <ServiceCard href="/services/retail-fit-out" title="Retail Fit Out" description="Shop and retail unit fit out delivered fast, to protect your opening date." image={retailFitOutImg} imageAlt="" />
-        <ServiceCard href="/services/healthcare-fit-out" title="Healthcare Fit Out" description="Compliant healthcare and clinical fit out delivered by trusted trades." image={healthcareFitOutImg} imageAlt="" />
-        <ServiceCard href="/services/landlord-refurbishment" title="Landlord Refurbishment" description="Cat A, Cat B and common-area refurbishment ahead of re-letting." image={landlordRefurbImg} imageAlt="" />
-        <ServiceCard href="/services/higher-education-fit-out" title="Higher Education Fit Out" description="Education fit out and refurbishment delivered around term dates." image={higherEducationImg} imageAlt="" />
+  <!-- Hero -->
+  <section class="hub-hero">
+    <div class="container hub-hero-inner">
+      <p class="pill">Commercial fit out services · London &amp; the South East</p>
+      <h1 class="hub-hero-title">Every Fit Out, <span class="accent">One Fixed Price.</span></h1>
+      <p class="hub-hero-lead">A2 Commercial Fit Out is a fit out company and fit out contractor delivering commercial interiors across London, Kent, Essex and the South East. Whatever the building, you get a fixed-price quote before work starts and our own tradespeople on site.</p>
+      <div class="hub-hero-actions">
+        <a class="btn btn--primary" href="/contact">Get a fixed-price quote</a>
+        <a class="btn btn--outline-light" href="#services">Explore our services</a>
       </div>
+    </div>
+  </section>
 
-      <h2>Delivered by Our Own In-House Trades</h2>
-      <p>Dry lining, suspended ceilings, tape & jointing and tiling all sit in-house at A2 Commercial Fit Out, which means the packages most likely to cause delay on a typical commercial fit out programme stay under our direct control rather than a subcontractor's. Combined with a fixed-price quote agreed before mobilisation, that gives clients genuine cost and programme certainty across every service we offer.</p>
+  <!-- Proof band -->
+  <section class="proof bg-ink" aria-label="At a glance">
+    <div class="container">
+      <ul class="proof-grid">
+        {proof.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.body}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-      <UspGrid />
+  <!-- Services -->
+  <section id="services" class="section bg-steel anchor">
+    <div class="container">
+      <p class="eyebrow">Our services</p>
+      <h2 class="section-title">Seven Services, One Way of Working.</h2>
+      <p class="section-lead">Each service is delivered on the same model: a fixed-price quote, our own dry lining, ceilings, tape &amp; jointing and tiling teams, and out-of-hours working where your building stays in use.</p>
 
-      <h2>Sectors and Specialisms</h2>
-      <p>Beyond our core services, we also deliver fit outs for specific sectors including industrial units, pubs and bars, turnkey projects, bespoke joinery and retail shops. Visit our <a href="/sectors">sectors page</a> for detail on each.</p>
+      <a class="svc-card svc-card--featured" href={featured.href}>
+        <Picture src={featured.image} alt="" widths={[480, 800, 1100]} sizes="(min-width: 56rem) 40rem, 94vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" class="svc-img" />
+        <span class="svc-body">
+          <span class="svc-title">{featured.title}</span>
+          <span class="svc-text">{featured.body}</span>
+          <span class="svc-more">View Office Fit Out <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <div class="svc-grid">
+        {services.map((item) => (
+          <a class="svc-card" href={item.href}>
+            <Picture src={item.image} alt="" widths={[400, 700]} sizes="(min-width: 62rem) 22rem, (min-width: 40rem) 46vw, 94vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" class="svc-img" />
+            <span class="svc-body">
+              <span class="svc-title">{item.title}</span>
+              <span class="svc-text">{item.body}</span>
+              <span class="svc-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Turnkey and bespoke joinery -->
+  <section class="section bg-white">
+    <div class="container">
+      <p class="eyebrow">How we deliver</p>
+      <h2 class="section-title">Turnkey or Package by Package.</h2>
+      <p class="section-lead">Any of the services above can be delivered turnkey, under one contract, or as individual packages within a wider scheme.</p>
+      <div class="delivery">
+        <article id="turnkey" class="delivery-card anchor">
+          <h3>Turnkey Fit Out: One Contract, One Fixed Price.</h3>
+          <p>Hand us an approved design pack and you get a finished, handover-ready space back, with a single point of responsibility in between. We're a fit out contractor, not a design house: we build to your design, your specification and your Building Regulations approvals, and coordinate every trade package needed to get there.</p>
+          <ul class="checklist">
+            {turnkeyScope.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <article id="bespoke-joinery" class="delivery-card anchor">
+          <h3>Bespoke Joinery and Feature Installations.</h3>
+          <p>Some specifications are the whole point: reception joinery, feature walls, tailored storage and non-standard finishes. We build exactly to your drawings and material schedules and don't redesign on the fly, which matters most on bespoke work, where small deviations are expensive to unpick.</p>
+          <ul class="checklist">
+            {bespokeScope.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why A2 -->
+  <section class="section bg-ink">
+    <div class="container">
+      <p class="eyebrow eyebrow--dark">Why A2</p>
+      <h2 class="section-title">One Accountable Team. No Surprises.</h2>
+      <p class="section-lead section-lead--dark">Dry lining, suspended ceilings, tape &amp; jointing and tiling sit in-house, so the packages most likely to delay a fit out stay under our direct control, and the price is fixed before we mobilise.</p>
+      <div class="reasons">
+        {reasons.map((item) => (
+          <article class="reason-card">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section bg-steel anchor">
+    <div class="container faq-wrap">
+      <FaqAccordion items={faqs} />
     </div>
   </section>
 
   <CtaBanner />
 </BaseLayout>
+
+<style>
+  /* Orange = emphasis, blue = action (Brand Kit Rev 2.1, Sec 02). */
+  section, .topbar {
+    --orange: var(--colour-orange-700);
+    --orange-on-dark: var(--colour-orange-400);
+  }
+  .anchor { scroll-margin-top: 5.5rem; }
+  .topbar { border-bottom: 1px solid var(--colour-steel-200); }
+
+  .eyebrow {
+    color: var(--orange);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+  .eyebrow--dark { color: var(--orange-on-dark); }
+  .section-title {
+    font-size: var(--step-4);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+  .section-lead {
+    color: var(--text-on-light-muted);
+    max-width: 44rem;
+    margin-bottom: var(--space-lg);
+  }
+  .section-lead--dark { color: var(--text-on-dark-muted); }
+
+  /* ---------- Hero ---------- */
+  .hub-hero { padding-block: var(--space-xl); }
+  .hub-hero-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pill {
+    display: inline-block;
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 999px;
+    padding: 0.3em 0.9em;
+    font-size: var(--step--1);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+  .hub-hero-title {
+    font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+    margin-bottom: var(--space-md);
+  }
+  .accent { color: var(--orange); }
+  .hub-hero-lead {
+    font-size: var(--step-1);
+    color: var(--text-on-light-muted);
+    max-width: 42rem;
+    margin-bottom: var(--space-lg);
+  }
+  .hub-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+
+  /* ---------- Proof band ---------- */
+  .proof { padding-block: var(--space-lg) var(--space-xl); }
+  .proof-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+  .proof-grid li {
+    border-top: 1px solid var(--colour-ink-border);
+    padding-top: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+  .proof-grid strong {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .proof-grid span {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+  }
+
+  /* ---------- Service cards ---------- */
+  .svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--colour-white);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 16px;
+    overflow: hidden;
+    color: var(--text-on-light);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(11, 13, 16, 0.04), 0 8px 24px -12px rgba(11, 13, 16, 0.12);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .svc-card:hover {
+    border-color: var(--colour-steel-400);
+    box-shadow: 0 8px 24px -12px rgba(11, 13, 16, 0.18);
+  }
+  .svc-card :global(.svc-img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .svc-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-md) 3.5rem var(--space-md) var(--space-md);
+  }
+  .svc-title {
+    font-weight: 700;
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--link-on-light);
+  }
+  .svc-card:hover .svc-title { text-decoration: underline; text-underline-offset: 0.15em; }
+  .svc-text {
+    font-size: var(--step--1);
+    color: var(--text-on-light-muted);
+  }
+  .svc-arrow {
+    position: absolute;
+    right: var(--space-md);
+    bottom: var(--space-md);
+    font-size: 1.25rem;
+    color: var(--link-on-light);
+    transition: transform var(--transition-fast);
+  }
+  .svc-card:hover .svc-arrow { transform: translateX(4px); }
+
+  .svc-card--featured { margin-bottom: var(--space-sm); }
+  .svc-card--featured .svc-body { padding-right: var(--space-md); }
+  .svc-card--featured .svc-title {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .svc-card--featured .svc-text { font-size: var(--step-0); max-width: 34rem; }
+  .svc-more {
+    margin-top: var(--space-xs);
+    font-weight: 600;
+    color: var(--link-on-light);
+  }
+  @media (min-width: 56rem) {
+    .svc-card--featured {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: center;
+    }
+    .svc-card--featured :global(.svc-img) { height: 100%; aspect-ratio: 16 / 9; }
+    .svc-card--featured .svc-body { padding: var(--space-lg); }
+  }
+
+  .svc-grid {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40rem) {
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 62rem) {
+    .svc-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ---------- Turnkey and bespoke ---------- */
+  .delivery {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+  .delivery-card {
+    border: 1px solid var(--colour-steel-200);
+    border-radius: 16px;
+    padding: var(--space-lg) var(--space-md);
+  }
+  @media (min-width: 30rem) {
+    .delivery-card { padding: var(--space-lg); }
+  }
+  .delivery-card h3 {
+    font-size: var(--step-2);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: var(--space-sm);
+  }
+  .delivery-card p { color: var(--text-on-light-muted); }
+  .checklist {
+    list-style: none;
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 2rem;
+    font-size: var(--step--1);
+  }
+  /* Neutral tick: ten of these sit on one screen, so they stay out of
+     orange (Brand Kit: one or two orange touches per screen). */
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+  }
+  .checklist li::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.35rem;
+    width: 0.35rem;
+    height: 0.65rem;
+    border-right: 2px solid var(--text-on-light);
+    border-bottom: 2px solid var(--text-on-light);
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Why A2 ---------- */
+  .reasons {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .reason-card {
+    background: var(--colour-ink-raised);
+    border: 1px solid var(--colour-ink-border);
+    border-radius: 16px;
+    padding: var(--space-lg) var(--space-md);
+  }
+  .reason-card h3 {
+    font-size: var(--step-2);
+    hyphens: manual;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+  }
+  .reason-card p {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+    margin: 0;
+  }
+
+  /* ---------- FAQ (restyles the shared accordion on this page only) ---------- */
+  .faq-wrap { max-width: 46rem; }
+  .faq-wrap :global(.faq > h2) {
+    text-align: center;
+    font-size: var(--step-4);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-lg);
+  }
+  .faq-wrap :global(.faq-item) {
+    border-bottom-color: #d5d9df;
+    padding-block: var(--space-sm);
+  }
+  .faq-wrap :global(.faq-item > summary) { font-size: var(--step-0); }
+  .faq-wrap :global(.faq-item > summary::after) {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--transition-fast);
+    margin-right: 0.25rem;
+  }
+  .faq-wrap :global(.faq-item[open] > summary::after) {
+    content: '';
+    transform: translateY(25%) rotate(-135deg);
+  }
+</style>

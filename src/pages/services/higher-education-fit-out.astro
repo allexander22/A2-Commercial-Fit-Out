@@ -1,90 +1,89 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceSchema from '../../components/schema/Service.astro';
-import FaqAccordion from '../../components/FaqAccordion.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { Picture } from 'astro:assets';
-import higherEducationImg from '../../assets/images/higher-education-fit-out.jpg';
+// Built to the Office Fit Out template via ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import heroImage from '../../assets/images/higher-education-fit-out.jpg';
+import processImage from '../../assets/images/hero.jpg';
 
 const faqs = [
   {
-    question: 'Can You Complete a Full Refurbishment Within a Summer Shutdown Period?',
-    answer: 'Scope permitting, yes. We plan the programme against your shutdown dates from the outset and will tell you upfront if a project needs to be phased across more than one break to hit the standard required. Being upfront about what\'s achievable protects both your budget and your term-start deadline.',
+    question: 'Can You Complete a Full Refurbishment Within a Summer Shutdown?',
+    answer: "Scope permitting, yes. We plan the programme against your shutdown dates from the outset and tell you upfront if a project needs to be phased across more than one break. Being clear about what's achievable protects both your budget and your term-start deadline.",
   },
   {
     question: 'Do You Work in Buildings That Stay Occupied During Term Time?',
-    answer: 'Yes, using out-of-hours and phased working to keep disruption to students and staff to a minimum. We schedule the noisiest and most disruptive works for evenings, weekends and holiday periods wherever possible, so teaching, research and campus life can continue running normally around the project.',
+    answer: 'Yes, using out-of-hours and phased working to keep disruption to students and staff to a minimum. The noisiest works are scheduled for evenings, weekends and holiday periods wherever possible, so teaching and research carry on around the project.',
   },
   {
     question: 'How Much Does an Education Fit Out or Refurbishment Cost?',
-    answer: 'Cost depends on the scope and the space type, whether that\'s teaching space, communal areas, student accommodation or offices. We provide a fixed-price quote once the scope and timeline are confirmed, so your estates budget is fixed well ahead of the academic year and any shutdown-period works.',
+    answer: "Cost depends on the scope and the type of space, whether that's teaching space, communal areas, student accommodation or offices. We provide a fixed-price quote once the scope and timeline are confirmed, so your estates budget is fixed well ahead of the shutdown.",
   },
   {
-    question: 'Do You Deliver Both Fit Out and Refurbishment Projects for Education Clients?',
-    answer: 'Yes, from fitting out new teaching space to refurbishing existing lecture theatres, libraries, student accommodation and communal areas. Our in-house trades handle both types of project under the same fixed-price model, so estates teams can combine fit out and refurbishment work within a single shutdown-period programme if needed.',
+    question: 'Do You Deliver Both Fit Out and Refurbishment for Education Clients?',
+    answer: 'Yes, from fitting out new teaching space to refurbishing existing lecture theatres, libraries, student accommodation and communal areas. Both sit under the same fixed-price model, so estates teams can combine them in a single shutdown programme.',
   },
   {
-    question: 'When Should We Start Planning an Education Fit Out Project?',
-    answer: 'Given the fixed nature of term dates and the seasonal spike in demand every September, we\'d recommend confirming scope and booking a fixed price several months ahead of your target shutdown window. Early planning gives us time to programme trades properly and protects your project from contractor availability.',
+    question: 'When Should We Start Planning an Education Fit Out?',
+    answer: 'Term dates are fixed and demand peaks ahead of September, so we recommend confirming scope and agreeing a fixed price several months before your target shutdown window. Early planning gives us time to programme trades properly.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver education fit outs across London, Kent, Essex and the South East as standard, with further UK regions available on request. There's no minimum project size: a single seminar room gets the same treatment as a full building.",
   },
 ];
 ---
-<BaseLayout
-  title="Education Fit Out & Refurbishment Contractor | Higher Education"
+<ServicePage
+  title="Education Fit Out & Refurbishment | Higher Education"
   description="Education fit out and refurbishment delivered around term dates. Fixed-price quotes, in-house trades, out-of-hours working across the South East."
->
-  <div class="container">
-    <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Higher Education Fit Out' }]} />
-  </div>
-
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Education Fit Out and Refurbishment, Built Around Your Term Dates</h1>
-      <p>A2 Commercial Fit Out delivers <strong>education fit out</strong> and <strong>education refurbishment</strong> for universities, colleges and further education institutions across London, Kent and Essex. Education projects run on a deadline that doesn't move: term starts on the date it starts, whatever the building work. Our fixed-price quotes and in-house trades exist to hit that date without the budget or the programme slipping.</p>
-      <p>We work with estates and facilities teams to deliver teaching space, lecture theatres, libraries, student union and social areas, student accommodation fit out, and administrative offices, scheduling intensive works into summer and holiday shutdown periods or working out-of-hours where buildings must stay in use during term time.</p>
-
-      <Picture src={higherEducationImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <h2>What's Included in Education Fit Out and Refurbishment</h2>
-      <ul>
-        <li><strong>Teaching space and lecture theatres</strong> — refurbishment and fit out of learning environments.</li>
-        <li><strong>Libraries and study space</strong> — reconfiguration and refresh of communal learning areas.</li>
-        <li><strong>Student union and social space</strong> — fit out of communal and amenity areas.</li>
-        <li><strong>Student accommodation fit out</strong> — communal and reception areas within halls of residence.</li>
-        <li><strong>Administrative and estates offices</strong> — fit out of staff and back-of-house areas.</li>
-        <li><strong>Shutdown-period scheduling</strong> — programme compressed into summer and holiday windows where required.</li>
-      </ul>
-
-      <h2>Our Approach to Education Sector Projects</h2>
-      <p>Demand for education fit out and education refurbishment consistently spikes in September, in line with the start of the academic year, so shutdown-period planning starts early:</p>
-      <ol>
-        <li><strong>Scope and calendar review.</strong> We map the required works against your academic calendar to identify shutdown windows and any term-time constraints.</li>
-        <li><strong>Fixed-price quote.</strong> A single, agreed price for the full scope, so budgets are set before the works begin.</li>
-        <li><strong>Compressed or out-of-hours programme.</strong> Where the full scope can't fit into a shutdown window, we schedule out-of-hours or phased work to keep buildings usable during term time.</li>
-        <li><strong>In-house trades.</strong> Our own delivery team carries out the works directly, giving us the control needed to hit a fixed academic deadline.</li>
-        <li><strong>Handover before term starts.</strong> Completed space signed off and ready for staff and students on the agreed date.</li>
-      </ol>
-
-      <h2>Why Education Estates Teams Choose A2</h2>
-      <ul>
-        <li><strong>Fixed-price quotes</strong> protect budgets that are usually set well in advance of the academic year.</li>
-        <li><strong>In-house trades</strong> give direct control over programme, essential when the deadline is a term start date, not a target.</li>
-        <li><strong>Out-of-hours and shutdown-period working</strong> get intensive works done without disrupting teaching.</li>
-        <li><strong>Speed of delivery</strong> maximises what can be achieved within a fixed shutdown window.</li>
-      </ul>
-
-      <FaqAccordion items={faqs} />
-
-      <p class="related-links">Related: <a href="/services/office-fit-out">Office Fit Out</a> · <a href="/services/landlord-refurbishment">Landlord Refurbishment</a></p>
-    </div>
-  </section>
-
-  <CtaBanner heading="Planning an Education Fit Out or Refurbishment?" body="Tell us your shutdown dates and scope and we'll come back with a fixed-price quote built around your academic calendar." />
-
-  <ServiceSchema name="Higher Education Fit Out" description="Education fit out and refurbishment delivered to a fixed price by in-house trades across London, Kent, Essex and the South East, built around term dates." url="/services/higher-education-fit-out" />
-</BaseLayout>
-
-<style>
-  .related-links { font-size: var(--step--1); color: var(--text-on-light-muted); margin-top: var(--space-md); }
-</style>
+  name="Higher Education Fit Out"
+  url="/services/higher-education-fit-out"
+  schemaDescription="Education fit out and refurbishment delivered to a fixed price by in-house trades across London, Kent, Essex and the South East, built around term dates."
+  pill="Higher education fit out · London & the South East"
+  heading={{ before: 'Education Fit Outs,', accent: 'Ready for Term.' }}
+  lead="A2 Commercial Fit Out delivers education fit out and refurbishment for universities, colleges and further education institutions across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and a programme built around your academic calendar."
+  heroImage={heroImage}
+  heroAlt="Tiered university lecture theatre with blue seating, writing desks and a suspended ceiling"
+  proof={[
+    { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+    { title: 'Term Dates', body: 'Programme set against your shutdown windows' },
+    { title: 'Out-of-Hours', body: 'Evening, weekend and holiday working in term time' },
+    { title: 'CDM 2015', body: 'Compliant, signed-off delivery' },
+  ]}
+  included={{
+    title: 'Teaching, Study and Student Space, Built for Term.',
+    lead: 'We work with estates and facilities teams across every kind of campus space, combining fit out and refurbishment in one shutdown programme where needed.',
+    items: [
+      { title: 'Teaching Space and Lecture Theatres', body: 'Fit out and refurbishment of learning environments: partitions, suspended ceilings, lighting coordination and finishes, by our own dry lining and ceiling teams.' },
+      { title: 'Libraries and Study Space', body: 'Reconfiguration and refresh of communal learning areas.' },
+      { title: 'Student Union and Social Space', body: 'Fit out of communal and amenity areas.' },
+      { title: 'Student Accommodation', body: 'Communal, reception and shared areas within halls of residence.' },
+      { title: 'Shutdown-Period Scheduling', body: 'Intensive works compressed into summer and holiday windows, with out-of-hours working when buildings stay in use.' },
+    ],
+  }}
+  process={{
+    title: 'Five Steps, Built Around Your Academic Calendar.',
+    body: 'Term starts on the date it starts, whatever the building work. We map the works against your calendar early and tell you upfront if a project needs more than one shutdown window.',
+    image: processImage,
+    imageAlt: 'Fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site',
+    steps: [
+      { title: 'Scope and Calendar Review', body: 'We map the works against your academic calendar to find shutdown windows and any term-time constraints.' },
+      { title: 'Fixed-Price Quote', body: 'One clear, itemised price for the full scope, so budgets are set before the works begin.' },
+      { title: 'Shutdown or Out-of-Hours Programme', body: "Where the scope can't fit one shutdown, out-of-hours or phased work keeps buildings usable during term." },
+      { title: 'In-House Trades on Site', body: 'Our own tradespeople carry out the works directly, giving us the control needed to hit a fixed academic deadline.' },
+      { title: 'Handover Before Term Starts', body: 'Completed space signed off against Building Regulations, fire safety and CDM 2015, ready for staff and students on the agreed date.' },
+    ],
+  }}
+  why={{
+    lead: 'Estates budgets are set well ahead of the academic year, and the deadline is a term start, not a target. A fixed price protects the budget, and our own tradespeople give us the control to hit the date.',
+  }}
+  faqs={faqs}
+  quote={{
+    title: 'Ready To Quote Your Education Fit Out?',
+    body: "Tell us your shutdown dates and scope and we'll come back with a clear, itemised fixed-price quote and a programme built around your academic calendar. Covering London, Kent, Essex and the South East.",
+    projectTypes: ['Teaching space or lecture theatre', 'Library or study space', 'Student accommodation', 'Offices and admin space', 'Not sure yet'],
+    subject: 'New education fit out quote request from commercialfitout.co.uk',
+  }}
+  related={[
+    { href: '/services/office-refurbishment', title: 'Office Refurbishment', body: 'Strip-out and refurbishment of existing space, with out-of-hours working.' },
+    { href: '/services/healthcare-fit-out', title: 'Healthcare Fit Out', body: 'Clinical and non-clinical space delivered around live services.' },
+  ]}
+/>

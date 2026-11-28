@@ -38,7 +38,6 @@ export const SOCIAL = {
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/sectors', label: 'Sectors' },
   { href: '/projects', label: 'Projects' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },

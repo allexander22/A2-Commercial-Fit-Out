@@ -7,7 +7,7 @@ Marketing website for **A2 Commercial Fit Out LTD**. It is a static Astro site, 
 - Framework: [Astro](https://astro.build) v5, `output: 'static'`, `trailingSlash: 'never'`, `build.format: 'file'` (see [URLs: no trailing slashes](#urls-no-trailing-slashes))
 - Styling: hand-written global CSS tokens (`src/styles/global.css`) plus Astro scoped `<style>` per component, with no CSS framework
 - Fonts: self-hosted Barlow, Barlow Condensed and IBM Plex Mono (`public/fonts/*.woff2`)
-- Content: Astro Content Collections (Markdown + zod schemas) for sectors, case studies and insights articles
+- Content: Astro Content Collections (Markdown + zod schemas) for case studies and insights articles
 - Images: real photography through `astro:assets` + Sharp, with AVIF/WebP generated at build time
 - Hosting: [Krystal](https://krystal.io) web hosting (LiteSpeed). GitHub Actions builds the site and uploads it over FTPS on every push to `main` (see [Hosting & deployment](#hosting--deployment))
 
@@ -30,12 +30,12 @@ Marketing website for **A2 Commercial Fit Out LTD**. It is a static Astro site, 
 ### Site map (live)
 
 - **Core:** `/`, `/about`, `/contact`, `/commercial-fit-out-statistics`, `/privacy-policy`, `/modern-slavery-statement`
-- **Services** (`/services`): `office-fit-out`, `office-refurbishment`, `retail-fit-out`, `healthcare-fit-out`, `landlord-refurbishment`, `higher-education-fit-out`
-- **Sectors** (`/sectors`): `industrial`, `pubs-and-bars`, `shops`, `turnkey`, `bespoke-joinery-fit-out`
+- **Services** (`/services`): hub plus `office-fit-out`, `office-refurbishment`, `landlord-refurbishment`, `retail-fit-out`, `healthcare-fit-out`, `industrial-fit-out`, `higher-education-fit-out`. The hub covers turnkey (`/services#turnkey`) and bespoke joinery (`/services#bespoke-joinery`).
+- **Sectors**: removed on 28 Nov 2026. Every old `/sectors` URL 301s to its service page or the hub (see `public/.htaccess`, rule 1b). Pub & Bar Fit Out was dropped and redirects to `/services`.
 - **Projects** (`/projects`): `maidstone-office-fit-out`, `london-retail-unit-fit-out`, `essex-industrial-unit-office-fit-out` (all example placeholders)
 - **Insights** (`/insights`): `cat-a-vs-cat-b-fit-out`, `commercial-fit-out-costs`, `calculating-office-refurbishment-costs-uk`, `managing-commercial-fit-out-projects-fixed-budget`, `benefits-of-out-of-hours-office-refurbishment`, `healthcare-fit-out-compliance-requirements`
 
-Header nav: Home · Services · Sectors · Projects · Insights · About · Contact, plus a "Get a quote" button. Navigation is defined in `src/consts.ts`.
+Header nav: Home · Services · Projects · Insights · About · Contact, plus a "Get a quote" button. Navigation is defined in `src/consts.ts`.
 
 ## Prerequisites
 
@@ -61,7 +61,6 @@ src/
 ├─ consts.ts               # site name, email, PHONE, nav + service links (edit here first)
 ├─ content.config.ts       # Content Collections schemas
 ├─ content/
-│  ├─ sectors/             # 5 sector pages
 │  ├─ caseStudies/         # 3 example/placeholder project pages
 │  ├─ insights/            # 6 articles
 │  └─ locations/           # 4 location pages (content kept, routes disabled)
@@ -75,7 +74,7 @@ src/
 ├─ assets/brand/           # logo artwork
 ├─ assets/images/          # site photography
 └─ pages/                  # routes: services/*.astro are hand-written pages;
-                           #   sectors/, projects/, insights/ are generated from collections
+                           #   projects/, insights/ are generated from collections
 public/                    # .htaccess (server rules), robots.txt, favicon, og-image, fonts, hero video
 docs/IMPLEMENTATION_PLAN.md# original build plan and keyword mapping (historical reference)
 ```
@@ -97,13 +96,9 @@ Every push to `main` rebuilds the site and uploads it to Krystal automatically, 
 
 Create `src/content/insights/<slug>.md` with `title`, `metaDescription`, `publishDate` (YYYY-MM-DD), `summary` and `order`, plus the optional `metaTitle`, `readTime` and `faqs` (a list of `question`/`answer` pairs, rendered as an FAQ section). Route: `/insights/<slug>/`.
 
-### Add a sector page
-
-Create `src/content/sectors/<slug>.md` (`title`, `keyword`, `metaDescription`, `summary`, `order`, optional `heroImage`). It appears on `/sectors/` automatically.
-
 ### Service pages
 
-The six service pages are individual `.astro` files in `src/pages/services/`. To add one, create a new file there, add it to `SERVICE_LINKS` in `src/consts.ts` (which feeds the footer and the 404 page), and add a card for it on `src/pages/services/index.astro`.
+Office Fit Out (`office-fit-out.astro`) is the design template and is locked: don't change its layout, CSS or copy, or any shared component in a way that changes how it renders. Every other service page is a thin data file that renders `src/components/ServicePage.astro`, which copies that template's markup, CSS and script. Its "What's included" grid expects exactly five items. To add a service, create a new page that renders `ServicePage`, add it to `SERVICE_LINKS` in `src/consts.ts` (which feeds the footer and the 404 page), and add a card for it on `src/pages/services/index.astro`.
 
 ### Images
 

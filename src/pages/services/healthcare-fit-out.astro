@@ -1,92 +1,89 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceSchema from '../../components/schema/Service.astro';
-import FaqAccordion from '../../components/FaqAccordion.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { Picture } from 'astro:assets';
-import healthcareFitOutImg from '../../assets/images/healthcare-fit-out.jpg';
+// Built to the Office Fit Out template via ServicePage.
+import ServicePage from '../../components/ServicePage.astro';
+import heroImage from '../../assets/images/healthcare-fit-out.jpg';
+import processImage from '../../assets/images/hero.jpg';
 
 const faqs = [
   {
-    question: 'What\'s the Difference Between a Hospital Fit Out and a Hospital Refurbishment?',
+    question: "What's the Difference Between a Hospital Fit Out and a Hospital Refurbishment?",
     answer: 'A hospital fit out typically fits out a new or empty clinical space for the first time, while a hospital refurbishment updates or reconfigures existing clinical or non-clinical areas. A2 delivers both under the same fixed-price, in-house model, so infection control and compliance standards stay consistent throughout.',
   },
   {
-    question: 'What\'s Different About a Hospital or Healthcare Fit Out Compared to a Standard Commercial Fit Out?',
-    answer: 'Healthcare fit out requires additional attention to infection control, containment during works, and specification of finishes suited to clinical environments, on top of standard Building Regulations and fire safety compliance. Our in-house trades are experienced in maintaining strict hygiene and containment standards throughout every phase of the project.',
+    question: "What's Different About a Healthcare Fit Out Compared to a Standard Commercial Fit Out?",
+    answer: 'Healthcare fit out needs extra attention to infection control, containment during works and finishes suited to clinical environments, on top of standard Building Regulations and fire safety compliance. Our guide to <a href="/insights/healthcare-fit-out-compliance-requirements">healthcare fit out compliance requirements</a> covers the detail.',
   },
   {
-    question: 'Can You Carry Out Fit Out or Refurbishment Work in a Hospital or Clinic That\'s Still Operating?',
-    answer: 'Yes. Phased and out-of-hours working are standard practice for healthcare projects, allowing clinical services to continue running around the works. We agree containment measures, access routes and working hours with your estates team in advance, so patient care is never compromised while the fit out or refurbishment is underway.',
+    question: "Can You Work in a Hospital or Clinic That's Still Operating?",
+    answer: 'Yes. Phased and out-of-hours working are standard on healthcare projects, so clinical services keep running around the works. We agree containment measures, access routes and working hours with your estates team in advance.',
   },
   {
-    question: 'How Much Does a Hospital or Healthcare Fit Out Cost?',
-    answer: 'Cost depends on whether the space is clinical or non-clinical, the level of infection control required, and the existing condition of the space. We provide a fixed-price quote once the scope and compliance requirements are confirmed, so your budget is set before any containment or clinical works begin on site.',
+    question: 'How Much Does a Healthcare Fit Out Cost?',
+    answer: 'Cost depends on whether the space is clinical or non-clinical, the level of infection control required and the condition of the existing space. We provide a fixed-price quote once the scope and compliance requirements are confirmed, so your budget is set before any work begins.',
   },
   {
     question: 'Do You Fit Out and Refurbish Both Clinical and Non-Clinical Space?',
-    answer: 'Yes, from consulting and treatment rooms through to reception, administrative and staff areas. Whatever the mix of clinical and non-clinical space in your project, our in-house trades deliver every part of it to the same fixed price, compliance standard and infection control specification, without switching contractors between areas.',
+    answer: 'Yes, from consulting and treatment rooms to reception, administrative and staff areas. Our own tradespeople deliver every part to the same fixed price, compliance standard and infection control specification, without switching contractors between areas.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver healthcare fit outs across London, Kent, Essex and the South East as standard, with further UK regions available on request. There's no minimum project size: a single consulting room gets the same treatment as a full department.",
   },
 ];
 ---
-<BaseLayout
+<ServicePage
   title="Healthcare Fit Out Contractor | A2 Commercial Fit Out"
   description="Healthcare fit out contractor delivering compliant clinical and healthcare environments across London, Kent and Essex. Fixed-price, in-house trades."
->
-  <div class="container">
-    <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Healthcare Fit Out' }]} />
-  </div>
-
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Healthcare Fit Out, Delivered to Clinical Standards and a Fixed Price</h1>
-      <p>A2 Commercial Fit Out delivers <strong>hospital fit out</strong> and <strong>hospital refurbishment</strong> for healthcare providers across London, Kent and Essex. Healthcare fit out comes with tighter compliance requirements and less tolerance for disruption than a standard commercial project, which is exactly why our fixed-price, in-house delivery model matters here.</p>
-      <p>We work with healthcare providers, estates teams and main contractors to deliver clinical and non-clinical space, from consulting rooms and wards to reception and administrative areas, without compromising infection control or patient safety during works.</p>
-
-      <Picture src={healthcareFitOutImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <h2>What's Included in Hospital and Healthcare Fit Out</h2>
-      <ul>
-        <li><strong>Clinical space fit out</strong> — consulting rooms, treatment rooms and ward areas built to the required finishes and infection control standards.</li>
-        <li><strong>Hospital and healthcare refurbishment</strong> — updating existing clinical and non-clinical space, from redecoration and flooring through to full reconfiguration.</li>
-        <li><strong>Non-clinical space</strong> — reception, administration, staff and waiting areas.</li>
-        <li><strong>Infection control compliance</strong> — specification of finishes, sealants and containment measures appropriate to healthcare environments.</li>
-        <li><strong>Phased and out-of-hours delivery</strong> — works scheduled to keep clinical areas operational throughout.</li>
-        <li><strong>Compliance</strong> — delivered in line with Building Regulations, fire safety requirements and CDM 2015, alongside the infection control and estates standards specific to healthcare settings.</li>
-      </ul>
-
-      <h2>Our Approach to Hospital and Healthcare Fit Out</h2>
-      <ol>
-        <li><strong>Scope and compliance review.</strong> We confirm the clinical and infection control requirements for the space before pricing the works.</li>
-        <li><strong>Fixed-price quote.</strong> A clear, agreed price covering the full compliant scope.</li>
-        <li><strong>Phased or out-of-hours programme.</strong> Works are scheduled to avoid disruption to live clinical services wherever possible.</li>
-        <li><strong>In-house trades.</strong> Our own delivery team carries out the work under direct supervision, rather than through a subcontractor chain, keeping quality and containment consistent throughout.</li>
-        <li><strong>Sign-off and handover.</strong> Completed space is signed off against Building Regulations, fire safety and infection control requirements before handover.</li>
-      </ol>
-
-      <h2>Why Healthcare Providers Choose A2</h2>
-      <ul>
-        <li><strong>Fixed-price quotes</strong> bring cost certainty to projects that often carry additional compliance overhead.</li>
-        <li><strong>In-house trades</strong> mean tighter control over containment, cleanliness and quality on sensitive sites.</li>
-        <li><strong>Out-of-hours working</strong> keeps clinical services running while work takes place.</li>
-        <li><strong>Speed of delivery</strong> reduces the time clinical or patient-facing space is out of action.</li>
-      </ul>
-
-      <h2>Compliance and Accreditation</h2>
-      <p>Every hospital and healthcare fit out is delivered in line with current Building Regulations and fire safety requirements, with CDM 2015 duties managed appropriately for the project. We hold CHAS and SafeContractor accreditation, giving healthcare clients and their compliance teams confidence in our health and safety management systems before work begins.</p>
-
-      <FaqAccordion items={faqs} />
-
-      <p class="related-links">Related: <a href="/services/office-fit-out">Office Fit Out</a> · <a href="/services/office-refurbishment">Office Refurbishment</a></p>
-    </div>
-  </section>
-
-  <CtaBanner heading="Planning a Hospital or Healthcare Fit Out?" body="Share your specification and we'll come back with a fixed-price quote built around your clinical operation." />
-
-  <ServiceSchema name="Healthcare Fit Out" description="Compliant hospital and healthcare fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East." url="/services/healthcare-fit-out" />
-</BaseLayout>
-
-<style>
-  .related-links { font-size: var(--step--1); color: var(--text-on-light-muted); margin-top: var(--space-md); }
-</style>
+  name="Healthcare Fit Out"
+  url="/services/healthcare-fit-out"
+  schemaDescription="Compliant hospital and healthcare fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East."
+  pill="Healthcare fit out · London & the South East"
+  heading={{ before: 'Healthcare Fit Outs That', accent: 'Keep Clinics Running.' }}
+  lead="A2 Commercial Fit Out delivers hospital and healthcare fit out and refurbishment across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and containment agreed with your estates team, so patient care carries on around the works."
+  heroImage={heroImage}
+  heroAlt="Fitted dental treatment room with an overhead examination light and instrument unit"
+  proof={[
+    { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+    { title: 'Containment', body: 'Infection control agreed before work starts' },
+    { title: 'Out-of-Hours', body: 'Phased works around live clinical services' },
+    { title: 'CDM 2015', body: 'Compliant, signed-off delivery' },
+  ]}
+  included={{
+    title: 'Clinical and Non-Clinical Space, Built to Spec.',
+    lead: 'We work with healthcare providers, estates teams and main contractors, from a single consulting room to a full department.',
+    items: [
+      { title: 'Clinical Space Fit Out', body: 'Consulting rooms, treatment rooms and ward areas built to the finishes and infection control standards the space needs, by our own dry lining, ceiling and tiling teams.' },
+      { title: 'Hospital and Clinic Refurbishment', body: 'Updating existing space, from redecoration and flooring to full reconfiguration.' },
+      { title: 'Non-Clinical Space', body: 'Reception, waiting, administration and staff areas.' },
+      { title: 'Infection Control and Containment', body: 'Finishes, sealants and containment measures suited to healthcare environments.' },
+      { title: 'Compliance and Sign-Off', body: 'Building Regulations, fire safety and CDM 2015, alongside the estates standards specific to healthcare settings.' },
+    ],
+  }}
+  process={{
+    title: 'Five Steps, Planned Around Patient Care.',
+    body: "Healthcare projects carry tighter compliance requirements and less tolerance for disruption than a standard fit out. We confirm the clinical and infection control requirements before we price, so the scope doesn't shift once we're on site.",
+    image: processImage,
+    imageAlt: 'Fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site',
+    steps: [
+      { title: 'Scope and Compliance Review', body: 'We confirm the clinical and infection control requirements for the space before pricing the works.' },
+      { title: 'Fixed-Price Quote', body: 'One clear, itemised price covering the full compliant scope, agreed before work starts.' },
+      { title: 'Phased or Out-of-Hours Programme', body: 'Works are scheduled around live clinical services, with containment and access routes agreed with your estates team.' },
+      { title: 'In-House Trades on Site', body: 'Our own tradespeople carry out the work under direct supervision, keeping quality and containment consistent throughout.' },
+      { title: 'Sign-Off and Handover', body: 'Completed space is signed off against Building Regulations, fire safety and infection control requirements before handover.' },
+    ],
+  }}
+  why={{
+    lead: 'Sensitive sites need a contractor in direct control of who is on site and how they work. Our own tradespeople keep containment, cleanliness and quality consistent, and a fixed price brings certainty to projects that carry extra compliance cost.',
+  }}
+  faqs={faqs}
+  quote={{
+    title: 'Ready To Quote Your Healthcare Fit Out?',
+    body: "Share your specification and we'll come back with a clear, itemised fixed-price quote and a programme built around your clinical operation. Covering London, Kent, Essex and the South East.",
+    projectTypes: ['Clinical space fit out', 'Healthcare refurbishment', 'Non-clinical space', 'Not sure yet'],
+    subject: 'New healthcare fit out quote request from commercialfitout.co.uk',
+  }}
+  related={[
+    { href: '/services/office-refurbishment', title: 'Office Refurbishment', body: 'Strip-out and refurbishment of existing space, with out-of-hours working.' },
+    { href: '/services/higher-education-fit-out', title: 'Higher Education Fit Out', body: 'Teaching, study and student space delivered around your term dates.' },
+  ]}
+/>

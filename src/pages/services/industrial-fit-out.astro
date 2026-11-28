@@ -1,0 +1,90 @@
+---
+// Built to the Office Fit Out template via ServicePage.
+// Moved from /sectors/industrial (301 in public/.htaccess).
+import ServicePage from '../../components/ServicePage.astro';
+import heroImage from '../../assets/images/industrial-fit-out.jpg';
+import processImage from '../../assets/images/hero.jpg';
+
+const faqs = [
+  {
+    question: 'What Does an Industrial Fit Out Include?',
+    answer: 'Typically the office, welfare and separation works inside an industrial shell: mezzanine or ground-floor offices, canteens, changing rooms and WCs, partitioning and compartmentation, and fire-rated separation between warehouse and office zones. We confirm the exact scope after reviewing your drawings or brief.',
+  },
+  {
+    question: 'Can You Work While the Unit Stays Operational?',
+    answer: 'Yes. Industrial fit outs often run alongside live logistics or production, so we plan phased access with site management from day one and use out-of-hours and weekend working where needed. Because the trades are our own, we can change working hours without renegotiating subcontractor terms.',
+  },
+  {
+    question: 'Do You Fit Out Mezzanine Offices?',
+    answer: 'Yes. We fit out mezzanine offices and welfare areas: partitions, ceilings, lighting coordination, finishes and WCs. Where a new mezzanine floor structure is needed, we coordinate it with a specialist installer within the same fixed-price scope.',
+  },
+  {
+    question: 'How Do You Handle Fire Separation Between Warehouse and Office Areas?',
+    answer: 'Fire-rated partitions, ceilings and compartmentation are built by our own dry lining and ceiling teams to the fire strategy for the building, and signed off in line with current Building Regulations and fire safety requirements.',
+  },
+  {
+    question: 'How Much Does an Industrial Fit Out Cost?',
+    answer: 'Cost varies with floorplate size, specification and the proportion of office to warehouse space. We provide a fixed-price quote after reviewing your brief or drawings. Our <a href="/insights/commercial-fit-out-costs">commercial fit out costs guide</a> gives indicative cost bands.',
+  },
+  {
+    question: 'Which Areas Do You Cover?',
+    answer: "We're based in Maidstone, Kent, and deliver industrial fit outs across London, Kent, Essex and the South East as standard, with further UK regions available on request. There's no minimum project size: a single office pod gets the same treatment as a full unit conversion.",
+  },
+];
+---
+<ServicePage
+  title="Industrial Fit Out Contractors | Fixed-Price Unit Fit Outs"
+  description="Industrial fit out contractors delivering warehouse offices, welfare and light-industrial units across London, Kent, Essex & the South East. Fixed price."
+  name="Industrial Fit Out"
+  url="/services/industrial-fit-out"
+  schemaDescription="Warehouse, workshop and light-industrial fit out delivered to a fixed price by in-house trades across London, Kent, Essex and the South East."
+  pill="Industrial fit out · London & the South East"
+  heading={{ before: 'Industrial Fit Outs,', accent: 'Operational on Day One.' }}
+  lead="A2 Commercial Fit Out is an industrial fit out contractor delivering warehouse offices, welfare facilities and light-industrial units across London, Kent and Essex. One fixed-price quote, our own tradespeople on site and a programme that keeps your operation moving."
+  heroImage={heroImage}
+  heroAlt="Warehouse pallet racking with orange beams beneath tall industrial windows"
+  proof={[
+    { title: 'Fixed', body: 'Itemised fixed-price quote before work starts' },
+    { title: 'Mixed-Use', body: 'Office, welfare and warehouse space under one roof' },
+    { title: 'Out-of-Hours', body: 'Phased works around live logistics and production' },
+    { title: 'In-House', body: 'Dry lining, ceilings, tape & jointing and tiling teams' },
+  ]}
+  included={{
+    title: 'Office, Welfare and Warehouse Space Under One Roof.',
+    lead: 'From a mezzanine office pod to a full warehouse-to-workspace conversion, every scope is quoted at a fixed price before work starts.',
+    items: [
+      { title: 'Mezzanine Offices and Welfare', body: 'Office pods, canteens, changing rooms and WCs, on a mezzanine or at ground level, built by our own dry lining, ceiling and tiling teams.' },
+      { title: 'Partitioning and Compartmentation', body: 'Light-industrial units divided into the zones your operation needs.' },
+      { title: 'Workshop-to-Office Conversions', body: 'Existing industrial shells converted into usable workspace.' },
+      { title: 'Fire-Rated Separation', body: 'Separation between industrial and office zones, compliant with current Building Regulations.' },
+      { title: 'Phased Delivery', body: 'Out-of-hours and phased working where a unit needs to stay partly operational throughout.' },
+    ],
+  }}
+  process={{
+    title: 'Five Steps From Empty Unit to Operational.',
+    body: 'Industrial clients usually need the building working on a fixed date. Large floorplates let our in-house trades run areas in parallel instead of queuing behind subcontractor availability, a common cause of slippage on industrial programmes.',
+    image: processImage,
+    imageAlt: 'Fit out in progress with glazed partitions, an exposed ceiling and a stepladder on site',
+    steps: [
+      { title: 'Site Survey and Brief', body: 'We review your drawings or brief, survey the unit and confirm the full scope, including fire separation requirements.' },
+      { title: 'Fixed-Price Quote', body: 'One clear, itemised price for the full scope, not just the headline build, agreed before work starts.' },
+      { title: 'Phased Programme Around Your Operation', body: 'Access, deliveries and working hours are planned with site management so the rest of the unit keeps running.' },
+      { title: 'In-House Trades on Site', body: 'Our own dry lining, ceilings, tape & jointing and tiling teams deliver the build, running areas in parallel where the floorplate allows.' },
+      { title: 'Compliance and Handover', body: 'Works signed off against Building Regulations, fire safety and CDM 2015, ready for use on the date we quoted.' },
+    ],
+  }}
+  why={{
+    lead: 'Industrial fit outs often run alongside live logistics or production. We plan phased access with site management from day one, and because the trades are our own, we can change working hours without renegotiating subcontractor terms.',
+  }}
+  faqs={faqs}
+  quote={{
+    title: 'Ready To Quote Your Industrial Fit Out?',
+    body: "Send us your drawings or brief and we'll come back with a clear, itemised fixed-price quote and a realistic programme. Covering London, Kent, Essex and the South East.",
+    projectTypes: ['Warehouse or mezzanine office', 'Welfare facilities', 'Workshop-to-office conversion', 'Light-industrial unit fit out', 'Not sure yet'],
+    subject: 'New industrial fit out quote request from commercialfitout.co.uk',
+  }}
+  related={[
+    { href: '/services/office-fit-out', title: 'Office Fit Out', body: 'Cat A and Cat B office fit out delivered to a fixed price by our own tradespeople.' },
+    { href: '/services/landlord-refurbishment', title: 'Landlord & Cat A Refurbishment', body: 'Cat A, common parts and dilapidations works that get space back on the market.' },
+  ]}
+/>
