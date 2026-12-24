@@ -6,6 +6,18 @@ publishDate: 2026-07-14
 summary: "Six practical benefits of scheduling office refurbishment work outside business hours, from minimising disruption to compressing project timelines."
 order: 5
 readTime: "10 min read"
+category: "Project delivery"
+bottomLine:
+  heading: "Keep Trading While the Work Gets Done."
+  body: "Evening, weekend and phased working keep your office running and can shorten the programme, all priced upfront."
+keyTakeaways:
+  - "Evening, weekend and phased working keep your office running throughout the refurbishment."
+  - "Adding evenings and weekends can bring a six-week programme down to around four weeks."
+  - "Agree out-of-hours working at quote stage so it's included in the fixed price."
+related:
+  - "/insights/managing-commercial-fit-out-projects-fixed-budget"
+  - "/insights/healthcare-fit-out-compliance-requirements"
+  - "/services/office-refurbishment"
 faqs:
   - question: "Does Out of Hours Working Cost More Than a Standard Daytime Refurbishment?"
     answer: "There may be a modest premium for unsociable hours, typically reflecting overtime rates for trades. However, faster completion and reduced business disruption often offset this premium. Many businesses find the total cost comparable when productivity losses and extended timelines are factored in."
@@ -126,11 +138,3 @@ A2 Commercial Fit Out provides fixed-price quotations inclusive of out of hours 
 A2 Commercial Fit Out delivers office refurbishments with flexible out of hours scheduling, in-house trades, and fixed-price quotations. With over 15 years' experience delivering commercial projects across London and the South East, we understand how to manage evening, weekend, and phased refurbishment programmes across occupied commercial buildings.
 
 Our approach focuses on practical project delivery. We bring designs to life through skilled tradespeople, efficient programming, and clear communication throughout. Whether you're refurbishing a single floor or transforming an entire building, we can tailor working hours to suit your operational requirements.
-
-[Request a fixed-price quotation](/contact) for your office refurbishment project.
-
-## Related Reading
-
-- [Office refurbishment services](/services/office-refurbishment)
-- [Managing commercial fit out projects on a fixed budget](/insights/managing-commercial-fit-out-projects-fixed-budget)
-- [Healthcare facility fit out compliance](/insights/healthcare-fit-out-compliance-requirements)

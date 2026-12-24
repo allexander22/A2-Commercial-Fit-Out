@@ -38,6 +38,17 @@ const insights = defineCollection({
     summary: z.string(),
     readTime: z.string().optional(),
     order: z.number().default(0),
+    // Article template (pages/insights/[slug].astro). `category` is the
+    // orange eyebrow above the H1 and on "Continue Reading" cards.
+    category: z.string(),
+    // "The Bottom Line" card beside the H1. Heading uses AP title case.
+    bottomLine: z.object({ heading: z.string(), body: z.string() }).optional(),
+    // "Key Takeaways" box after the intro paragraphs (2–4 short points).
+    keyTakeaways: z.array(z.string()).optional(),
+    // "Continue Reading" cards: /insights/<slug> or a /services/... path
+    // from SERVICE_LINKS. No trailing slashes. The build fails on an
+    // unknown path.
+    related: z.array(z.string()).optional(),
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
   }),
 });

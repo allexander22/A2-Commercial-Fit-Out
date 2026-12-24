@@ -1,49 +1,488 @@
 ---
+// Insight article template. Layout follows the approved article mock-up:
+// hero (eyebrow, H1, lead, byline, "The Bottom Line" card), a sticky
+// "In This Article" contents rail with a quote card, the article body with a
+// "Key Takeaways" box, a closing Ink CTA card, "Continue Reading" cards and
+// open FAQs.
+//
+// Brand Kit Rev 2.1: blue = action (every button and link), orange = emphasis
+// only, at most two touches per screen. Here: the hero eyebrow, the Bottom
+// Line eyebrow, the Key Takeaways keyline and one accent phrase on Ink.
+// Card eyebrows and the contents label stay muted so orange stays rare.
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
+import KeyTakeaways from '../../components/KeyTakeaways.astro';
+import { SERVICE_LINKS, SITE_NAME, SITE_URL } from '../../consts';
 
 export async function getStaticPaths() {
   const insights = await getCollection('insights');
   return insights.map((article) => ({
     params: { slug: article.id },
-    props: { article },
+    props: { article, allInsights: insights },
   }));
 }
 
-const { article } = Astro.props;
-const { Content } = await render(article);
+const { article, allInsights } = Astro.props;
+const { Content, headings } = await render(article);
+const data = article.data;
 
-const dateLabel = article.data.publishDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateLabel = data.publishDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const isoDate = data.publishDate.toISOString().slice(0, 10);
+
+// Contents rail: every H2 in the article body.
+const toc = headings.filter((h) => h.depth === 2);
+
+// "Key Takeaways" goes between the intro paragraphs and the first H2, so the
+// rendered Markdown is split there. Markdown images are post-processed by
+// <Content />, so an article containing one falls back to the box above the
+// body rather than risk a broken image.
+const html = article.rendered?.html ?? '';
+const firstH2 = html.indexOf('<h2');
+const canSplit = Boolean(data.keyTakeaways?.length) && firstH2 > 0 && !html.includes('__ASTRO_IMAGE_');
+const introHtml = canSplit ? html.slice(0, firstH2) : '';
+const bodyHtml = canSplit ? html.slice(firstH2) : '';
+
+// "Continue Reading" cards. Each `related` path must be an insight or a
+// service page; anything else fails the build rather than shipping a dead
+// card. With no `related` list, fall back to up to two articles in the same
+// category.
+type RelatedCard = { href: string; title: string; eyebrow: string };
+const related: RelatedCard[] = data.related
+  ? data.related.map((href) => {
+      const slug = href.match(/^\/insights\/([^/]+)$/)?.[1];
+      if (slug) {
+        const match = allInsights.find((a) => a.id === slug);
+        if (!match) throw new Error(`[insights/${article.id}] related: no article at ${href}`);
+        return { href, title: match.data.title, eyebrow: match.data.category };
+      }
+      const service = SERVICE_LINKS.find((s) => s.href === href);
+      if (service) return { href, title: service.label, eyebrow: 'Service' };
+      throw new Error(`[insights/${article.id}] related: ${href} is not an insight or a service page`);
+    })
+  : allInsights
+      .filter((a) => a.id !== article.id && a.data.category === data.category)
+      .sort((a, b) => a.data.order - b.data.order)
+      .slice(0, 2)
+      .map((a) => ({ href: `/insights/${a.id}`, title: a.data.title, eyebrow: a.data.category }));
+
+const pageUrl = new URL(`/insights/${article.id}`, SITE_URL).toString();
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.metaDescription,
+  datePublished: isoDate,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  articleSection: data.category,
+  inLanguage: 'en-GB',
+  author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: new URL('/brand/a2-monogram.png', SITE_URL).toString() },
+  },
+};
 ---
 <BaseLayout
-  title={`${article.data.metaTitle ?? article.data.title} | A2 Commercial Fit Out`}
-  description={article.data.metaDescription}
+  title={`${data.metaTitle ?? data.title} | A2 Commercial Fit Out`}
+  description={data.metaDescription}
   type="article"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+
   <div class="container">
-    <Breadcrumbs items={[{ label: 'Insights', href: '/insights' }, { label: article.data.title }]} />
+    <Breadcrumbs items={[{ label: 'Insights', href: '/insights' }, { label: data.title }]} />
   </div>
 
-  <article class="section--tight bg-white">
-    <div class="container prose">
-      <p class="article-date">Published {dateLabel}</p>
-      <h1>{article.data.title}</h1>
-      <Content />
-      {article.data.faqs && <FaqAccordion items={article.data.faqs} />}
+  <article class="article">
+    <header class="container article-hero">
+      <div class="article-hero-main">
+        <p class="eyebrow">{data.category}</p>
+        <h1>{data.title}</h1>
+        <p class="article-lead">{data.summary}</p>
+        <div class="byline">
+          <img src="/brand/a2-monogram.png" alt="" width="44" height="44" class="byline-mark" />
+          <div>
+            <p class="byline-name">By {SITE_NAME}</p>
+            <p class="byline-meta">
+              Published <time datetime={isoDate}>{dateLabel}</time>{data.readTime && <> · {data.readTime}</>}
+            </p>
+          </div>
+        </div>
+      </div>
+      {data.bottomLine && (
+        <aside class="bottom-line" aria-labelledby="bottom-line-heading">
+          <p class="eyebrow">The bottom line</p>
+          <h2 id="bottom-line-heading" class="bottom-line-heading">{data.bottomLine.heading}</h2>
+          <p class="bottom-line-body">{data.bottomLine.body}</p>
+        </aside>
+      )}
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-rail">
+        {toc.length > 1 && (
+          <nav class="toc" aria-labelledby="toc-heading">
+            <p id="toc-heading" class="toc-label">In this article</p>
+            <ol>
+              {toc.map((h) => (
+                <li><a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div class="rail-cta">
+          <p class="rail-cta-heading">A Clear Price. A Confident Start.</p>
+          <p>Tell us about your space and we'll come back with a fixed-price quote.</p>
+          <a class="btn btn--primary" href="/contact">Get a fixed-price quote</a>
+        </div>
+      </aside>
+
+      <div class="article-main">
+        <div class="article-content" data-article-content>
+          {canSplit ? (
+            <>
+              <Fragment set:html={introHtml} />
+              <KeyTakeaways items={data.keyTakeaways ?? []} />
+              <Fragment set:html={bodyHtml} />
+            </>
+          ) : (
+            <>
+              {data.keyTakeaways?.length ? <KeyTakeaways items={data.keyTakeaways ?? []} /> : null}
+              <Content />
+            </>
+          )}
+        </div>
+
+        <section class="end-cta bg-ink" aria-labelledby="end-cta-heading">
+          <h2 id="end-cta-heading">Your Next Fit Out, <span class="accent-dark">Without the Surprises.</span></h2>
+          <p>Fixed-price quotes, our own tradespeople and out-of-hours working where you need it. Covering London, Kent, Essex and the South East.</p>
+          <a class="btn btn--primary" href="/contact">Get a fixed-price quote</a>
+        </section>
+
+        {related.length > 0 && (
+          <section class="continue" aria-labelledby="continue-heading">
+            <h2 id="continue-heading">Continue Reading</h2>
+            <ul class="continue-list">
+              {related.map((card) => (
+                <li>
+                  <a class="continue-card" href={card.href}>
+                    <span class="continue-eyebrow">{card.eyebrow}</span>
+                    <span class="continue-title">{card.title}</span>
+                    <span class="continue-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {data.faqs && (
+          <section class="article-faq">
+            <FaqAccordion items={data.faqs} variant="open" />
+          </section>
+        )}
+      </div>
     </div>
   </article>
-
-  <CtaBanner />
 </BaseLayout>
 
+<script>
+  // Highlight the contents link for the section being read. Progressive
+  // enhancement only: the rail works as plain anchor links without it.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((a) => {
+    links.set(a.dataset.tocLink!, a);
+  });
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-article-content] h2[id]')].filter((h) => links.has(h.id));
+
+  if (sections.length) {
+    let active = '';
+    let queued = false;
+    const update = () => {
+      queued = false;
+      // Active = the last H2 whose top has passed the upper third of the viewport.
+      const line = window.innerHeight * 0.33;
+      let current = sections[0].id;
+      for (const h of sections) {
+        if (h.getBoundingClientRect().top <= line) current = h.id;
+      }
+      if (current === active) return;
+      active = current;
+      links.forEach((a, key) => {
+        if (key === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const queue = () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+  }
+</script>
+
 <style>
-  .article-date {
+  /* ---------- Shared accents ---------- */
+  .eyebrow {
+    color: var(--colour-orange-700);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+  .accent-dark { color: var(--colour-orange-400); }
+
+  /* ---------- Hero ---------- */
+  .article-hero {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-md) var(--space-xl);
+    border-bottom: 1px solid var(--colour-steel-200);
+  }
+  @media (min-width: 60rem) {
+    .article-hero {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      align-items: start;
+      gap: var(--space-xl);
+    }
+  }
+  .article-hero h1 {
+    font-size: var(--step-5);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    margin-bottom: var(--space-md);
+  }
+  .article-lead {
+    font-size: var(--step-1);
+    color: var(--text-on-light-muted);
+    max-width: 38rem;
+    margin-bottom: var(--space-md);
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .byline-mark {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+  .byline p { margin: 0; line-height: 1.4; }
+  .byline-name { font-weight: 600; font-size: var(--step--1); }
+  .byline-meta { color: var(--text-on-light-muted); font-size: var(--step--1); }
+
+  .bottom-line {
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+  }
+  .bottom-line-heading {
+    font-size: var(--step-1);
+    line-height: 1.25;
+    margin-bottom: var(--space-xs);
+  }
+  .bottom-line-body {
     color: var(--text-on-light-muted);
     font-size: var(--step--1);
+    margin: 0;
+  }
+
+  /* ---------- Two-column body ---------- */
+  .article-layout {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  @media (min-width: 60rem) {
+    .article-layout {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .article-rail {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+      max-height: calc(100vh - 8rem);
+      overflow-y: auto;
+    }
+  }
+  .article-main {
+    min-width: 0;
+    max-width: 46rem;
+  }
+
+  /* Contents rail */
+  .toc-label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-on-light-muted);
+    margin-bottom: var(--space-xs);
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--colour-steel-200);
+  }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block;
+    padding: var(--space-3xs) 0 var(--space-3xs) var(--space-sm);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--text-on-light-muted);
+    text-decoration: none;
+  }
+  .toc a:hover { color: var(--link-on-light); text-decoration: underline; }
+  .toc a[aria-current='true'] {
+    color: var(--link-on-light);
+    border-left-color: var(--colour-blue-700);
+    font-weight: 600;
+  }
+
+  .rail-cta {
+    margin-top: var(--space-lg);
+    background: var(--colour-ink);
+    color: var(--text-on-dark);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+  }
+  .rail-cta-heading {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.25;
     margin-bottom: var(--space-2xs);
   }
-  .prose :global(table) { font-size: var(--step--1); }
+  .rail-cta p:not(.rail-cta-heading) {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+  }
+  .rail-cta .btn {
+    width: 100%;
+    justify-content: center;
+    font-size: var(--step--1);
+    padding-inline: 0.75em;
+    white-space: nowrap;
+  }
+  /* On small screens the contents list sits above the article; the closing
+     CTA card does the selling, so the rail card is dropped. */
+  @media (max-width: 59.99rem) {
+    .toc {
+      background: var(--colour-steel-100);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .rail-cta { display: none; }
+  }
+
+  /* ---------- Article body ---------- */
+  .article-content :global(h2:not(.takeaways-heading)) {
+    font-size: var(--step-3);
+    letter-spacing: -0.01em;
+    margin-top: var(--space-xl);
+    scroll-margin-top: 6rem;
+  }
+  .article-content :global(h3) {
+    font-size: var(--step-1);
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-2xs);
+    scroll-margin-top: 6rem;
+  }
+  .article-content > :global(:first-child) { margin-top: 0; }
+  .article-content :global(p),
+  .article-content :global(li) {
+    color: var(--text-on-light);
+  }
+  .article-content :global(li) { margin-bottom: var(--space-3xs); }
+  .article-content :global(table) { font-size: var(--step--1); }
+  .article-content :global(em) { color: var(--text-on-light-muted); }
+
+  /* ---------- Closing CTA card ---------- */
+  .end-cta {
+    margin-top: var(--space-xl);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+  }
+  .end-cta h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-xs);
+  }
+  .end-cta p { color: var(--text-on-dark-muted); margin-bottom: var(--space-md); }
+  /* .bg-ink a sets link-on-dark; buttons keep white text on Blue 700. */
+  .end-cta .btn--primary { color: var(--colour-white); }
+
+  /* ---------- Continue Reading ---------- */
+  .continue {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--colour-steel-200);
+  }
+  .continue h2 { font-size: var(--step-2); }
+  .continue-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .continue-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-sm);
+    align-items: center;
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-decoration: none;
+    color: var(--text-on-light);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+  .continue-card:hover { border-color: var(--colour-blue-700); background: var(--colour-white); }
+  .continue-eyebrow {
+    grid-column: 1;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-on-light-muted);
+  }
+  .continue-title {
+    grid-column: 1;
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .continue-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--link-on-light);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  /* ---------- FAQs ---------- */
+  .article-faq { margin-top: var(--space-xl); }
+  .article-faq :global(h2) { font-size: var(--step-3); }
+  .article-faq :global(.faq-open-item h3) {
+    font-size: var(--step-1);
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-2xs);
+  }
+  .article-faq :global(.faq-open-item p) { color: var(--text-on-light); }
 </style>

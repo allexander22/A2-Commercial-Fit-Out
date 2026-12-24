@@ -6,6 +6,18 @@ publishDate: 2026-06-30
 summary: "A step-by-step guide to calculating an office refurbishment budget, covering specification tiers, cost drivers and what sits outside the main contract."
 order: 3
 readTime: "9 min read"
+category: "Cost planning"
+bottomLine:
+  heading: "A Budget Is More Than a Rate per Square Foot."
+  body: "Start with net internal area and a specification tier, then add contingency, fees, furniture and IT before you commit."
+keyTakeaways:
+  - "Base the calculation on net internal area (NIA), not gross internal area."
+  - "Allow 5–10% contingency for newer buildings and 10–15% for older premises."
+  - "Furniture, IT, AV and professional fees usually sit outside the main contract."
+related:
+  - "/insights/commercial-fit-out-costs"
+  - "/insights/managing-commercial-fit-out-projects-fixed-budget"
+  - "/services/office-refurbishment"
 faqs:
   - question: "Can Office Refurbishment Costs Be Claimed As Capital Allowances?"
     answer: "Some refurbishment works qualify for capital allowances, particularly plant and machinery elements such as electrical systems and HVAC. The rules are complex, so it's worth consulting your accountant for project-specific advice."
@@ -183,9 +195,3 @@ Check what's included, what's excluded, and whether contingency is built in or q
 Calculating office refurbishment costs accurately requires clear specifications, realistic contingencies, and a contractor who delivers what they quote.
 
 A2 Commercial Fit Out provides fixed-price quotations, in-house trades, and flexible out-of-hours working to deliver your project on time and on budget. [Request a fixed-price quotation](/contact) to start planning your refurbishment.
-
-## Related Reading
-
-- [Commercial fit out costs: 2026 guide](/insights/commercial-fit-out-costs)
-- [Office refurbishment services](/services/office-refurbishment)
-- [Managing commercial fit out projects on a fixed budget](/insights/managing-commercial-fit-out-projects-fixed-budget)

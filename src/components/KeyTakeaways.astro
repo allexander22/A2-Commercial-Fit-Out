@@ -1,0 +1,35 @@
+---
+// "Key Takeaways" box for insight articles. Steel 100 panel with an
+// Orange 700 keyline: the keyline is decoration only (Brand Kit Rev 2.1,
+// orange = emphasis), all text uses the checked light-ground pairs.
+interface Props {
+  items: string[];
+  heading?: string;
+}
+const { items, heading = 'Key Takeaways' } = Astro.props;
+---
+<aside class="takeaways" aria-labelledby="takeaways-heading">
+  <h2 id="takeaways-heading" class="takeaways-heading">{heading}</h2>
+  <ul>
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+</aside>
+
+<style>
+  .takeaways {
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-left: 4px solid var(--colour-orange-700);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    margin: var(--space-lg) 0;
+  }
+  .takeaways-heading {
+    font-size: var(--step-1);
+    margin: 0 0 var(--space-xs);
+    scroll-margin-top: 6rem;
+  }
+  .takeaways ul { margin: 0; }
+  .takeaways li { margin-bottom: var(--space-3xs); }
+  .takeaways li:last-child { margin-bottom: 0; }
+</style>

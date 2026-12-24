@@ -6,6 +6,17 @@ publishDate: 2026-07-21
 summary: "A guide to UK healthcare facility fit out compliance, covering Building Regulations, HTM/HBN standards, CQC requirements, infection control and fire safety."
 order: 6
 readTime: "11 min read"
+category: "Compliance"
+bottomLine:
+  heading: "Compliance Sets the Scope From Day One."
+  body: "Building Regulations, HTMs, HBNs and CQC standards shape layouts, finishes and ventilation. Plan for them before the price is agreed."
+keyTakeaways:
+  - "Building Regulations Parts B, L and M, HTMs, HBNs and CQC standards all apply."
+  - "Ventilation, fire stopping and non-compliant finishes are common reasons projects fail inspection."
+  - "Involve your fit out contractor early so compliance items are priced in the fixed-price quote."
+related:
+  - "/insights/benefits-of-out-of-hours-office-refurbishment"
+  - "/services/healthcare-fit-out"
 faqs:
   - question: "What Are the Seven Elements of Healthcare Compliance?"
     answer: "The seven elements typically refer to organisational compliance programmes covering policies, training, auditing, and reporting rather than building compliance. For fit out projects, the relevant framework includes Building Regulations, HTMs, HBNs, CQC standards, fire safety, accessibility, and CDM duties."
@@ -177,10 +188,3 @@ Healthcare fit outs often take place while services continue operating. Contract
 A2 Commercial Fit Out delivers healthcare fit out projects with fixed-price quotations, in-house trades, and the flexibility to work around your operational needs. We focus on expert project delivery, bringing designs to life through skilled tradespeople and efficient project management.
 
 With experience in clinical environments and a commitment to working out of hours where required, we help healthcare providers achieve compliant, functional spaces without unnecessary disruption.
-
-[Request a fixed-price quotation for your healthcare fit out project.](/contact)
-
-## Related Reading
-
-- [Healthcare fit out services](/services/healthcare-fit-out)
-- [Benefits of out of hours working for office renovations](/insights/benefits-of-out-of-hours-office-refurbishment)

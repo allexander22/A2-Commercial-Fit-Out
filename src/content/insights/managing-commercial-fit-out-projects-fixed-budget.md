@@ -6,6 +6,18 @@ publishDate: 2026-07-07
 summary: "Why commercial fit out projects overrun, how fixed-price quoting reduces risk, and where to value engineer a budget without cutting quality."
 order: 4
 readTime: "12 min read"
+category: "Cost planning"
+bottomLine:
+  heading: "Cost Certainty Starts Before Work Begins."
+  body: "Clear scope. Thorough surveys. Fixed-price quotes. No unwelcome surprises."
+keyTakeaways:
+  - "Lock down your scope and survey the site before agreeing a price."
+  - "Separate hard costs, soft costs and a realistic contingency."
+  - "Use fixed-price quotes and approve every variation in writing."
+related:
+  - "/insights/calculating-office-refurbishment-costs-uk"
+  - "/insights/commercial-fit-out-costs"
+  - "/services/office-fit-out"
 faqs:
   - question: "What Is the 70/20/10 Rule in Budgeting?"
     answer: "The 70/20/10 rule is a general budgeting framework that allocates 70% to essentials, 20% to priorities, and 10% to savings or contingency. In fit out terms, you might apply this as 70% hard costs, 20% soft costs, and 10% contingency — though actual proportions vary by project."
@@ -201,11 +213,3 @@ Past performance isn't a guarantee, but it's the closest thing you'll get to one
 ## Deliver Your Next Fit Out on Time and on Budget With A2 Commercial Fit Out
 
 A2 Commercial Fit Out delivers office, retail, and healthcare fit outs with fixed-price quotations, in-house trades, and flexible out-of-hours working. We focus on expert project delivery — bringing designs to life efficiently and without surprises.
-
-**[Request a fixed-price quotation](/contact)** and discover how we can help you manage your commercial fit out on a fixed budget.
-
-## Related Reading
-
-- [Calculating office refurbishment costs for UK businesses](/insights/calculating-office-refurbishment-costs-uk)
-- [Commercial fit out costs: 2026 guide](/insights/commercial-fit-out-costs)
-- [Office fit out services](/services/office-fit-out)

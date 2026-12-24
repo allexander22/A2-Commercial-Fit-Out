@@ -1,6 +1,8 @@
 ---
 // Native <details>/<summary> accordion (no JS) + matching FAQPage JSON-LD
 // generated from the same `items` array so visible copy and schema can't drift.
+// variant="open" renders every answer visible (question as an H3), as used
+// by the insight article template.
 interface FaqItem {
   question: string;
   answer: string;
@@ -8,8 +10,9 @@ interface FaqItem {
 interface Props {
   items: FaqItem[];
   heading?: string;
+  variant?: 'accordion' | 'open';
 }
-const { items, heading = 'Frequently Asked Questions' } = Astro.props;
+const { items, heading = 'Frequently Asked Questions', variant = 'accordion' } = Astro.props;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -24,13 +27,20 @@ const jsonLd = {
   })),
 };
 ---
-<div class="faq">
+<div class:list={['faq', variant === 'open' && 'faq--open']}>
   <h2>{heading}</h2>
-  {items.map((item) => (
-    <details class="faq-item">
-      <summary>{item.question}</summary>
-      <p set:html={item.answer} />
-    </details>
-  ))}
+  {variant === 'open'
+    ? items.map((item) => (
+        <div class="faq-open-item">
+          <h3>{item.question}</h3>
+          <p set:html={item.answer} />
+        </div>
+      ))
+    : items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p set:html={item.answer} />
+        </details>
+      ))}
 </div>
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

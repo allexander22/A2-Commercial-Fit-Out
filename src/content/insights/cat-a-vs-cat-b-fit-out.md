@@ -6,6 +6,19 @@ publishDate: 2026-06-02
 summary: "A clear explanation of Cat A and Cat B fit out categories, who delivers each stage, and how they fit together on an office project."
 order: 1
 readTime: "4 min read"
+category: "Fit out guides"
+bottomLine:
+  heading: "Know What You're Taking On Before You Budget."
+  body: "Cat A is the landlord's base build. Cat B makes the space yours. Confirm the handover condition in writing first."
+keyTakeaways:
+  - "Cat A takes a floor from bare shell to a usable but generic condition."
+  - "Cat B is the occupier's layer: partitions, finishes, kitchens, AV and furniture."
+  - "Confirm the handover condition in writing before you set a fit out budget."
+related:
+  - "/insights/commercial-fit-out-costs"
+  - "/insights/managing-commercial-fit-out-projects-fixed-budget"
+  - "/services/office-fit-out"
+  - "/services/office-refurbishment"
 ---
 
 If you're leasing or fitting out a commercial office for the first time, "Cat A" and "Cat B" are two terms you'll hear constantly — and they matter, because they define exactly what condition a space is in when you take it on, and what work still needs to happen before it's usable.
@@ -31,7 +44,7 @@ Category B ("Cat B") fit out is where the space becomes specific to the occupyin
 - Additional ceiling and lighting work tailored to the new layout
 - Branded reception and signage
 - Kitchen, breakout and collaboration spaces
-- IT and AV infrastructure fit-out
+- IT and AV infrastructure fit out
 - Flooring finishes specific to zones (carpet tile, LVT, etc.)
 - Furniture, fixtures and equipment
 
@@ -46,10 +59,3 @@ Understanding which category you're inheriting from a landlord — and which you
 A2 Commercial Fit Out works predominantly on Cat B (and combined Cat A plus Cat B) delivery — building to an agreed design and specification, whether that's produced by your architect, designer, or agreed directly with us from a brief. We're a delivery contractor, not a design house: we take a finished specification and build it to programme, on a fixed price, using our own in-house dry lining, suspended ceiling, tape & jointing and tiling trades rather than a chain of subcontractors.
 
 If you're moving into a new lease and unsure which category of work applies to your space, or you need a fixed-price Cat B quote once your Cat A handover is confirmed, get in touch and we'll talk through the scope.
-
-## Related Reading
-
-- [Office fit out services](/services/office-fit-out)
-- [Office refurbishment](/services/office-refurbishment)
-- [Commercial fit out cost guide](/insights/commercial-fit-out-costs)
-- [Managing commercial fit out projects on a fixed budget](/insights/managing-commercial-fit-out-projects-fixed-budget)

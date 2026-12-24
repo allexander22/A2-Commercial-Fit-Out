@@ -6,6 +6,18 @@ publishDate: 2026-06-16
 summary: "Indicative 2026 cost bands per m² and per sq ft for commercial fit out projects, and a plain-English breakdown of what actually drives the number."
 order: 2
 readTime: "5 min read"
+category: "Cost planning"
+bottomLine:
+  heading: "Cost Bands Plan the Budget. A Quote Fixes It."
+  body: "Use the 2026 bands for early planning, then get a fixed-price quote based on a survey of your actual space."
+keyTakeaways:
+  - "Specification, building condition and working conditions drive most of the cost."
+  - "Indicative 2026 bands run from £450–£750/m² for basic specification to £1,100–£1,800/m² for high-spec, excluding VAT."
+  - "Treat the bands as a planning tool. Only a fixed-price quote gives you a firm figure."
+related:
+  - "/insights/cat-a-vs-cat-b-fit-out"
+  - "/insights/calculating-office-refurbishment-costs-uk"
+  - "/services/office-fit-out"
 faqs:
   - question: "How Much Does a Commercial Fit Out Cost per Square Metre?"
     answer: "As an indicative 2026 guide, basic specification fit outs typically run £450–£750/m², mid-range £750–£1,100/m², and high-spec £1,100–£1,800/m². These are planning figures only — every project is quoted at a fixed price based on your actual specification and site conditions."
@@ -60,9 +72,3 @@ Square-foot cost guides are useful for early budgeting, but they can't account f
 ## Getting an Accurate Figure for Your Project
 
 The only way to get a genuinely accurate cost is a fixed-price quote based on your actual specification, building condition and programme — the bands above are a planning tool, not a substitute for that. [Get in touch](/contact) with your specification, approximate floor area and location, and we'll arrange a survey and provide a fixed-price quote — with no obligation and no minimum project value.
-
-## Related Reading
-
-- [Cat A vs Cat B fit out: what's the difference?](/insights/cat-a-vs-cat-b-fit-out)
-- [Office fit out services](/services/office-fit-out)
-- [Calculating office refurbishment costs for UK businesses](/insights/calculating-office-refurbishment-costs-uk)
