@@ -1,171 +1,139 @@
-# commercialfitout.co.uk
+# A2 Commercial Fit Out
 
-Marketing website for **A2 Commercial Fit Out LTD**. It is a static Astro site, hosted on Krystal and **live at <https://commercialfitout.co.uk>**.
+**Commercial fit out, delivered on a fixed price.**
 
-## Overview
+[![A2 Commercial Fit Out](public/og-image.jpg)](https://commercialfitout.co.uk)
 
-- Framework: [Astro](https://astro.build) v5, `output: 'static'`, `trailingSlash: 'never'`, `build.format: 'file'` (see [URLs: no trailing slashes](#urls-no-trailing-slashes))
-- Styling: hand-written global CSS tokens (`src/styles/global.css`) plus Astro scoped `<style>` per component, with no CSS framework
-- Fonts: self-hosted Barlow, Barlow Condensed and IBM Plex Mono (`public/fonts/*.woff2`)
-- Content: Astro Content Collections (Markdown + zod schemas) for case studies and insights articles
-- Images: real photography through `astro:assets` + Sharp, with AVIF/WebP generated at build time
-- Hosting: [Krystal](https://krystal.io) web hosting (LiteSpeed). GitHub Actions builds the site and uploads it over FTPS on every push to `main` (see [Hosting & deployment](#hosting--deployment))
+**[Visit commercialfitout.co.uk →](https://commercialfitout.co.uk)** · [Get a fixed-price quote](https://commercialfitout.co.uk/contact)
 
-## Current state of the live site
+A2 Commercial Fit Out is a Maidstone-based fit out contractor. We deliver offices, retail units, healthcare spaces and more across London, Kent, Essex and the South East. Give us the brief and the drawings, and we build to spec, on budget and on time.
 
-| Area | Status |
+This repository holds the source code for our website.
+
+## Why Clients Choose A2
+
+- **Fixed-price quotes.** Cost certainty from day one: the price you agree is the price you pay, with no hidden variations.
+- **In-house trades.** Dry lining, suspended ceilings, tape & jointing and tiling are delivered by our own tradespeople, not subcontractors, so we keep direct control of quality and programme.
+- **Out-of-hours working.** Evening and weekend delivery keeps your operations, staff or tenants running throughout the works.
+- **Speed of delivery.** Fast turnaround from survey to handover, without compromising on quality or Building Regulations compliance.
+
+Over 15 years' experience · CHAS Accredited · SafeContractor Approved · Building Regulations, fire safety and CDM 2015 compliant · No minimum project value
+
+## What We Do
+
+| Service | |
 |---|---|
-| Domain / HTTPS | Live on the apex domain over HTTPS. `http://` and `www.` both 301-redirect to `https://commercialfitout.co.uk/`. |
-| Pages | 30 URLs in `/sitemap-index.xml` (listed below). |
-| Logo | Real supplied artwork (`src/assets/brand/logo-mark-transparent.png`) in the header and footer. |
-| Photography | Real photos on all service, hub and article pages. The homepage hero is a looping background video (`public/A2 Commercial Fit Out Intro.mp4`, poster `hero.jpg`). |
-| Case studies | **Placeholders.** All 3 carry the "Example project" label (`placeholder: true`). |
-| Contact form | Live on `/contact` and the homepage, plus a quote form on `/services/office-fit-out`. Submissions go through Web3Forms to the inbox registered with the access key, with hCaptcha spam protection (see [Contact form](#contact-form)). |
-| Phone number | **Not set.** `PHONE` is empty in `src/consts.ts`, so phone links are hidden site-wide. |
-| Location pages | **Disabled.** `/locations` returns 404 (see [Location pages](#location-pages-disabled)). |
-| Cookie banner | Live (necessary / analytics choice, stored in `localStorage`). |
-| Analytics | **None installed yet.** The cookie banner exposes `window.a2CookieConsent.hasAnalyticsConsent()` so that any future script can check consent first. |
-| Accreditations | CHAS / SafeContractor shown on the homepage, about, contact and footer. |
+| [Office Fit Out](https://commercialfitout.co.uk/services/office-fit-out) | Cat A, Cat B and turnkey office fit out, delivered to a fixed price |
+| [Office Refurbishment](https://commercialfitout.co.uk/services/office-refurbishment) | Refurbishment of existing office space with minimal disruption to your team |
+| [Landlord Refurbishment](https://commercialfitout.co.uk/services/landlord-refurbishment) | Landlord, Cat A and dilapidations works that shorten void periods |
+| [Retail Fit Out](https://commercialfitout.co.uk/services/retail-fit-out) | Shop and retail unit fit out, delivered fast to protect your opening date |
+| [Healthcare Fit Out](https://commercialfitout.co.uk/services/healthcare-fit-out) | Compliant healthcare and clinical fit out, including hospital settings |
+| [Industrial Fit Out](https://commercialfitout.co.uk/services/industrial-fit-out) | Warehouse offices, welfare and light-industrial units |
+| [Higher Education Fit Out](https://commercialfitout.co.uk/services/higher-education-fit-out) | Education fit out and refurbishment, built around term dates |
 
-### Site map (live)
+We're a fit out contractor, not a design house. We build agreed designs for businesses, landlords, developers, main contractors, architects and designers.
 
-- **Core:** `/`, `/about`, `/contact`, `/commercial-fit-out-statistics`, `/privacy-policy`, `/modern-slavery-statement`
-- **Services** (`/services`): hub plus `office-fit-out`, `office-refurbishment`, `landlord-refurbishment`, `retail-fit-out`, `healthcare-fit-out`, `industrial-fit-out`, `higher-education-fit-out`. The hub covers turnkey (`/services#turnkey`) and bespoke joinery (`/services#bespoke-joinery`).
-- **Sectors**: removed on 28 Nov 2026. Every old `/sectors` URL 301s to its service page or the hub (see `public/.htaccess`, rule 1b). Pub & Bar Fit Out was dropped and redirects to `/services`.
-- **Projects** (`/projects`): `maidstone-office-fit-out`, `london-retail-unit-fit-out`, `essex-industrial-unit-office-fit-out` (all example placeholders)
-- **Insights** (`/insights`): `cat-a-vs-cat-b-fit-out`, `commercial-fit-out-costs`, `calculating-office-refurbishment-costs-uk`, `managing-commercial-fit-out-projects-fixed-budget`, `benefits-of-out-of-hours-office-refurbishment`, `healthcare-fit-out-compliance-requirements`
+Read our guides on fit out costs, Cat A vs. Cat B and project planning in [Insights](https://commercialfitout.co.uk/insights), or see the latest [commercial fit out statistics](https://commercialfitout.co.uk/commercial-fit-out-statistics).
 
-Header nav: Home · Services · Projects · Insights · About · Contact, plus a "Get a quote" button. Navigation is defined in `src/consts.ts`.
+---
 
-## Prerequisites
+## About This Website
 
-- Node.js 22.x (LTS). The deploy workflow pins the same version.
-- npm
+A fast, static site built with [Astro](https://astro.build) and hosted on [Krystal](https://krystal.io). Every push to `main` builds the site and deploys it automatically.
 
-## Commands
+- **Framework:** Astro v5, `output: 'static'`, `trailingSlash: 'never'`, `build.format: 'file'`
+- **Styling:** hand-written CSS design tokens (`src/styles/global.css`) plus scoped component styles, with no CSS framework
+- **Fonts:** self-hosted Barlow, Barlow Condensed and IBM Plex Mono
+- **Content:** Markdown Content Collections with zod schemas for projects and insights articles
+- **Images:** real photography through `astro:assets` and Sharp, with AVIF/WebP generated at build time
+- **Forms:** Web3Forms with hCaptcha spam protection
+- **Privacy:** a cookie banner, with Google Analytics 4 loaded only after a visitor consents
+- **Security:** a strict self-only Content-Security-Policy, with no inline scripts or styles
+
+### Site Map
+
+- **Core:** `/`, `/about`, `/contact`, `/press`, `/commercial-fit-out-statistics`, `/privacy-policy`, `/modern-slavery-statement`
+- **Services:** `/services` hub plus the seven service pages above
+- **Projects:** `/projects`, with three pages labelled "Example project" until real case studies replace them
+- **Insights:** `/insights`, with six articles
+
+## Getting Started
+
+Requires Node.js 22.x (the deploy workflow uses the same version) and npm.
 
 | Command | Action |
 |---|---|
 | `npm install` | Install dependencies |
-| `npm run dev` | Start local dev server |
-| `npm run build` | Build the production site to `dist/`, then fail if any internal URL ends in `/` (`scripts/check-trailing-slashes.mjs`) |
+| `npm run dev` | Start the local dev server |
+| `npm run build` | Build to `dist/`, then fail if any internal URL ends in `/` |
 | `npm run preview` | Preview the production build locally |
 
-On Windows, if `node`/`npm` aren't on your PATH, prefix commands with:
-`$env:Path = "$env:LOCALAPPDATA\Programs\nodejs;$env:Path"; `
-
-## Project structure
+## Project Structure
 
 ```
 src/
-├─ consts.ts               # site name, email, PHONE, nav + service links (edit here first)
+├─ consts.ts               # site name, email, analytics ID, nav and service links (edit here first)
 ├─ content.config.ts       # Content Collections schemas
 ├─ content/
-│  ├─ caseStudies/         # 3 example/placeholder project pages
-│  ├─ insights/            # 6 articles
-│  └─ locations/           # 4 location pages (content kept, routes disabled)
-├─ _disabled/locations/    # location page routes, moved out of src/pages/ so they don't build
-├─ layouts/BaseLayout.astro# <head>, CSP meta tag, header/footer, cookie banner
-├─ components/             # Header, Footer, Logo, Seo, Hero, cards, ContactForm, CookieConsent,
-│                          #   FaqAccordion, AccreditationBadges, UspGrid, schema/* (JSON-LD)
-├─ styles/global.css       # design tokens (colour, type scale, spacing) + base styles
-├─ scripts/                # nav.js (mobile nav), hero-video.js (reduced-motion pause),
-│                          #   cookie-consent.js
-├─ assets/brand/           # logo artwork
-├─ assets/images/          # site photography
-└─ pages/                  # routes: services/*.astro are hand-written pages;
-                           #   projects/, insights/ are generated from collections
-public/                    # .htaccess (server rules), robots.txt, favicon, og-image, fonts, hero video
-docs/IMPLEMENTATION_PLAN.md# original build plan and keyword mapping (historical reference)
+│  ├─ caseStudies/         # project pages
+│  ├─ insights/            # articles
+│  └─ locations/           # location pages (content kept, routes disabled)
+├─ layouts/BaseLayout.astro# <head>, CSP, header/footer, cookie banner
+├─ components/             # Header, Footer, Hero, cards, forms, FAQ, schema (JSON-LD) and more
+├─ styles/global.css       # design tokens and base styles
+├─ scripts/                # mobile nav, hero video, cookie consent, analytics, captcha guard
+├─ assets/                 # logo artwork and site photography
+└─ pages/                  # routes
+public/                    # .htaccess, robots.txt, favicon, og-image, fonts, hero video
 ```
 
-## Editing content
+## Editing Content
 
-Every push to `main` rebuilds the site and uploads it to Krystal automatically, usually within a few minutes. Run `npm run build` locally first to catch errors.
+Run `npm run build` locally before pushing to catch errors. The live site updates a few minutes after a push to `main`.
 
-### Replace an example case study with a real one
+### Projects
 
-1. Edit (or create) `src/content/caseStudies/<slug>.md`. The frontmatter must match the schema in `src/content.config.ts`: `title`, `metaDescription`, `sector`, `location`, `sqFt`, `durationWeeks`, `outcome`, `placeholder`, `order`, and optionally `metaTitle`.
-2. Write the body in Markdown. It becomes the page content below the facts panel.
-3. Set `placeholder: false` once the project is real and verified. This removes the "Example project" flag from the card and the page.
-4. The route `/projects/<slug>/` is generated automatically.
+Each project is a Markdown file in `src/content/caseStudies/<slug>.md`. Its frontmatter must match the schema in `src/content.config.ts`. To publish a real project, replace the example figures with verified ones and set `placeholder: false`, which removes the "Example project" label.
 
-> The current example pages contain illustrative figures and outcomes. Replace or remove them before relying on them as real claims.
+### Insights Articles
 
-### Add an insights article
+Create `src/content/insights/<slug>.md` with `title`, `metaDescription`, `publishDate` (YYYY-MM-DD), `summary` and `order`. `metaTitle`, `readTime` and `faqs` (a list of `question`/`answer` pairs) are optional.
 
-Create `src/content/insights/<slug>.md` with `title`, `metaDescription`, `publishDate` (YYYY-MM-DD), `summary` and `order`, plus the optional `metaTitle`, `readTime` and `faqs` (a list of `question`/`answer` pairs, rendered as an FAQ section). Route: `/insights/<slug>/`.
+### Service Pages
 
-### Service pages
-
-Office Fit Out (`office-fit-out.astro`) is the design template and is locked: don't change its layout, CSS or copy, or any shared component in a way that changes how it renders. Every other service page is a thin data file that renders `src/components/ServicePage.astro`, which copies that template's markup, CSS and script. Its "What's included" grid expects exactly five items. To add a service, create a new page that renders `ServicePage`, add it to `SERVICE_LINKS` in `src/consts.ts` (which feeds the footer and the 404 page), and add a card for it on `src/pages/services/index.astro`.
+`src/pages/services/office-fit-out.astro` is the design template and is locked. Every other service page is a small data file that renders `src/components/ServicePage.astro`, whose "What's Included" grid expects exactly five items. To add a service, create a page that renders `ServicePage`, add it to `SERVICE_LINKS` in `src/consts.ts` and add a card to `src/pages/services/index.astro`.
 
 ### Images
 
-Put photography in `src/assets/images/` and import it statically in the page (`<Image>`/`<Picture>` need a static import, not a runtime path). Use 16:9 for heroes and 3:2 elsewhere. `scripts/generate-placeholders.mjs` is a leftover from the build phase. Don't re-run it, because it would overwrite the real photos.
+Put photography in `src/assets/images/` and import it statically. Use 16:9 for heroes and 3:2 elsewhere. Don't run `scripts/generate-placeholders.mjs`, because it overwrites the real photos.
 
-### Contact form
+### Brand Rules
 
-There are two forms: `src/components/ContactForm.astro` (used on `/contact` and the homepage) and `src/components/QuoteForm.astro` (the landing-page quote form on `/services/office-fit-out`: full name, work email, phone, project type and project details). Both post to [Web3Forms](https://web3forms.com), which emails each enquiry to the address the access key was registered with.
+All copy follows the A2 Brand Kit (`A2 Brand Kit.md`): AP title case for headings, "fit out" (not "fit-out"), UK English, and blue for actions with orange for emphasis only.
 
-- **Access key:** `WEB3FORMS_ACCESS_KEY` in `src/consts.ts`, shared by both forms (as is `HCAPTCHA_SITE_KEY`). It's meant to be public, so committing it is fine. If it's ever reset to a `YOUR_…` placeholder, the form automatically shows a "please email us" note instead.
-- **Change the recipient inbox, subject line or other settings:** sign in at <https://app.web3forms.com> with the registered email.
-- **Spam protection:** hCaptcha, through Web3Forms' free integration, using Web3Forms' shared free-plan site key (`HCAPTCHA_SITE_KEY`). There's no hCaptcha account involved. Web3Forms only checks the hCaptcha answer if **hCaptcha** is selected as the captcha in the form's settings at app.web3forms.com, so keep that setting on. (reCAPTCHA and Turnstile are paid Web3Forms Pro features, which is why they aren't used.)
-- **After sending:** a hidden `redirect` field sends visitors to `/thank-you/` (kept out of the sitemap and search results) instead of Web3Forms' own success page. A shared script (`src/scripts/captcha-guard.ts`) stops either form from submitting until the hCaptcha box is ticked, and shows a message instead.
-- The CSP in `BaseLayout.astro` allows `hcaptcha.com` / `*.hcaptcha.com`, and lets the form post to `api.web3forms.com` and follow redirects to `web3forms.com`. The privacy policy names Web3Forms and hCaptcha. Update both if the form provider changes.
+## URLs: No Trailing Slashes
 
-### Location pages (disabled)
-
-The London, Kent, Essex and Maidstone pages were taken off the site. Their content is still in `src/content/locations/` and their routes are in `src/_disabled/locations/`. To bring them back:
-
-1. Move `src/_disabled/locations/` back to `src/pages/locations/`.
-2. Restore `LOCATION_LINKS` in `src/consts.ts` (see git history) and wherever it was linked from (header, footer, homepage).
-3. Rebuild. The pages will reappear in the sitemap automatically.
-
-## Outstanding setup
-
-### Phone number
-
-Set `PHONE` in `src/consts.ts` (e.g. `'01622 000000'`). It then appears automatically in the header, footer, contact page and LocalBusiness schema.
-
-### Google Analytics 4
-
-Set `GA_MEASUREMENT_ID` in `src/consts.ts` (e.g. `'G-XXXXXXXXXX'`, from GA4 → Admin → Data streams) and rebuild. This adds the Google hosts to the CSP and a `<meta name="a2-ga-measurement-id">` tag that `src/scripts/analytics.js` reads. gtag.js is loaded only after the visitor accepts analytics cookies in the banner (on this or a previous visit). With the ID blank, nothing GA-related is emitted.
-
-### Also pending (outside this repo)
-
-- Google Business Profile (Maidstone) and Google Search Console sitemap submission
-- Light-background logo artwork (`Logo.astro`'s `variant="light"` is currently a hand-made vector stand-in)
-- Statistics page sources were last checked on 31 July 2026. Re-check them periodically.
-
-## URLs: no trailing slashes
-
-**Rule for every page, existing and new: URLs never end in a slash.** Write `/services/office-fit-out`, never `/services/office-fit-out/`. The homepage `/` is the only exception. This applies to every link: `href`s in `.astro` files, links in Markdown content, `NAV_LINKS`/`SERVICE_LINKS` in `src/consts.ts`, `Breadcrumbs` items, `ServiceSchema` `url` props and `canonicalPath`.
+**Page URLs never end in a slash.** The homepage `/` is the only exception. Write `/services/office-fit-out`, never `/services/office-fit-out/`. This applies to every `href`, Markdown link, `src/consts.ts` nav list, `Breadcrumbs` item, `ServiceSchema` URL and `canonicalPath`.
 
 How it's enforced:
 
-- `astro.config.mjs` sets `trailingSlash: 'never'`, so the dev server 404s on slash URLs and the sitemap is generated without them.
-- `build.format: 'file'` emits `about.html` rather than `about/index.html`. That stops the server redirecting `/about` to `/about/` (it does that for directories).
+- `astro.config.mjs` sets `trailingSlash: 'never'` and `build.format: 'file'`, which emits `about.html` rather than `about/index.html`.
 - `public/.htaccess` serves `/about` from `about.html` and 301-redirects `/about/` and `/about.html` to `/about`.
-- `Seo.astro` normalises canonical and `og:url` values, so they never end in `/` or `.html`.
-- `npm run build` runs `scripts/check-trailing-slashes.mjs`, which fails the build (and so the deploy) if any internal link, JSON-LD URL or sitemap entry in `dist/` ends in `/`.
+- `Seo.astro` normalises canonical and `og:url` values.
+- `npm run build` runs `scripts/check-trailing-slashes.mjs`, which fails the build (and so the deploy) if any internal URL in `dist/` ends in `/`.
 
-## Hosting & deployment
+## Hosting & Deployment
 
-The live site is hosted on **Krystal**: `commercialfitout.co.uk` resolves to Krystal's LiteSpeed server. GitHub Pages is not used. Server rules live in `public/.htaccess`, which is deployed with the site: the `http://` → `https://` and `www.` → apex redirects, the custom 404 page, and the no-trailing-slash rules. Edit that file, not the copy on the server, because each deploy overwrites it.
+The site is hosted on Krystal (LiteSpeed). The **Deploy to Krystal** workflow (`.github/workflows/deploy.yml`) runs on every push to `main`: it builds the site on Node 22 and uploads `dist/` over FTPS. A green tick in the **Actions** tab means the change is live. You can also run it by hand from **Actions → Deploy to Krystal → Run workflow**.
 
-### How a change goes live
+- **Server rules** (HTTPS and `www.` redirects, the 404 page and the URL rules) live in `public/.htaccess`. Edit that file, not the copy on the server, because each deploy overwrites it.
+- **Uploads are incremental.** The action tracks its files in `.ftp-deploy-sync-state.json` on the server. Don't delete it, or the next deploy re-uploads everything.
+- **FTP login** is stored in repository secrets: `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. If the password changes in Krystal, update the secret too.
 
-1. Merge a pull request into `main` (or push to `main`).
-2. The **Deploy to Krystal** workflow (`.github/workflows/deploy.yml`) runs `npm ci` and `npm run build` on Node 22, then uploads `dist/` to the website folder over FTPS with [FTP-Deploy-Action](https://github.com/SamKirkland/FTP-Deploy-Action).
-3. Progress shows in the repo's **Actions** tab. A green tick means the change is live. You can also re-run the deploy by hand with **Actions → Deploy to Krystal → Run workflow**.
+### Contact Forms
 
-The upload is incremental. The action records what it uploaded in `.ftp-deploy-sync-state.json` in the website folder, and only ever updates or deletes those files. Anything else there (files Krystal created) is left alone. `.htaccess` is part of the build, so it is uploaded too. Don't delete that state file. If it's removed, the next deploy re-uploads everything, which is harmless but slower.
+`ContactForm.astro` (contact page and homepage) and `QuoteForm.astro` (Office Fit Out page) post to Web3Forms, which emails each enquiry to the registered inbox. The access key in `src/consts.ts` is public by design. Manage the recipient and settings at [app.web3forms.com](https://app.web3forms.com), and keep hCaptcha selected as the captcha there. After sending, visitors go to `/thank-you`. If the form provider changes, update the CSP in `BaseLayout.astro` and the privacy policy.
 
-### Deploy settings
+---
 
-The FTP login is stored as repository secrets under **Settings → Secrets and variables → Actions**: `FTP_SERVER` (hostname, with no `ftp://`), `FTP_USERNAME` and `FTP_PASSWORD`. The workflow uploads to the FTP account's starting folder (`server-dir: ./`), so the FTP account must open directly in the website folder (e.g. a Krystal FTP account whose directory is `public_html`). If the FTP password changes in Krystal, update `FTP_PASSWORD` here too, or deploys will fail.
-
-### Security headers
-
-The Content-Security-Policy and Referrer-Policy are delivered as `<meta>` tags in `BaseLayout.astro`, so they don't depend on server configuration. The CSP is self-only, except for hCaptcha (script/style/frame/connect), Web3Forms (form-action) and, when `GA_MEASUREMENT_ID` is set, Google Analytics (script/img/connect). Because Krystal runs LiteSpeed, real response headers (`frame-ancestors`/`X-Frame-Options`, HSTS) could be added later through `public/.htaccess`.
+**A2 Commercial Fit Out LTD** · Maidstone, Kent · [commercialfitout.co.uk](https://commercialfitout.co.uk) · [info@commercialfitout.co.uk](mailto:info@commercialfitout.co.uk)
