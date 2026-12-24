@@ -1,47 +1,228 @@
 ---
+// Insights hub: intro copy, then every guide in one card grid with a sticky
+// Ink CTA banner on the right. Card styling matches the article template
+// (pages/insights/[slug].astro).
+//
+// Brand Kit Rev 2.1: blue = action (buttons, links), orange = emphasis only.
+// Orange touches: the hero eyebrow, one headline accent and one accent phrase
+// on the Ink banner. Card eyebrows stay muted.
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { Picture } from 'astro:assets';
-import insightsHubImg from '../../assets/images/insights-hub.jpg';
-import { getCollection } from 'astro:content';
+import { SITE_NAME, SITE_URL } from '../../consts';
 
-const insights = (await getCollection('insights')).sort((a, b) => a.data.order - b.data.order);
+// Newest first.
+const insights = (await getCollection('insights')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+
+const formatDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Fit Out Insights and Guides',
+  url: new URL('/insights', SITE_URL).toString(),
+  inLanguage: 'en-GB',
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: insights.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(`/insights/${a.id}`, SITE_URL).toString(),
+      name: a.data.title,
+    })),
+  },
+};
 ---
 <BaseLayout
   title="Fit Out Insights & Guides | A2 Commercial Fit Out"
-  description="Practical guides on commercial fit out costs, Cat A vs Cat B fit out and more from A2 Commercial Fit Out, covering London, Kent and Essex."
+  description="Practical guides on commercial fit out costs, Cat A vs. Cat B fit out, compliance and out-of-hours working from A2 Commercial Fit Out, covering London, Kent and Essex."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(collectionJsonLd)} />
+
   <div class="container">
     <Breadcrumbs items={[{ label: 'Insights' }]} />
   </div>
 
-  <section class="section--tight bg-white">
-    <div class="container">
-      <h1>Insights</h1>
-      <p>Practical guides on commercial fit out topics, written to help you plan a project before you request a quote.</p>
+  <header class="container hub-hero">
+    <p class="eyebrow">Insights</p>
+    <h1>Fit Out Guides To Plan, Price and Deliver Your Project</h1>
+    <div class="hub-intro">
+      <p class="hub-lead">Practical guides on commercial fit out costs, compliance and delivery, written to help you plan a project before you request a quote.</p>    </div>
+  </header>
 
-      <Picture src={insightsHubImg} alt="" width={1200} height={800} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 50vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
-
-      <div class="grid grid--2 insights-list">
-        {insights.map((article) => (
-          <a class="card insight-card" href={`/insights/${article.id}`}>
-            <h2>{article.data.title}</h2>
-            <p>{article.data.summary}</p>
-            <span class="insight-link">Read more →</span>
-          </a>
+  <div class="container hub-layout">
+    <section class="hub-main" aria-labelledby="all-guides-heading">
+      <h2 id="all-guides-heading" class="visually-hidden">All Guides</h2>
+      <ul class="guide-grid">
+        {insights.map((a) => (
+          <li>
+            <a class="guide-card" href={`/insights/${a.id}`}>
+              <span class="guide-eyebrow">{a.data.category}{a.data.readTime && ` · ${a.data.readTime}`}</span>
+              <span class="guide-title">{a.data.title}</span>
+              <span class="guide-summary">{a.data.summary}</span>
+              <span class="guide-foot">
+                <time datetime={isoDate(a.data.publishDate)}>{formatDate(a.data.publishDate)}</time>
+                <span class="guide-link">Read the guide <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
+      </ul>
+    </section>
 
-  <CtaBanner />
+    <aside class="hub-cta bg-ink" aria-labelledby="hub-cta-heading">
+      <h2 id="hub-cta-heading">Ready To Price Your Fit Out, <span class="accent-dark">Without the Surprises?</span></h2>
+      <p>Guides help you plan. A fixed-price quote, based on a survey of your space, gives you the number.</p>
+      <ul class="hub-cta-points">
+        <li>Fixed-price quotes</li>
+        <li>Our own tradespeople</li>
+        <li>Out-of-hours working</li>
+        <li>London, Kent, Essex and the South East</li>
+      </ul>
+      <a class="btn btn--primary" href="/contact">Get a fixed-price quote</a>
+    </aside>
+  </div>
 </BaseLayout>
 
 <style>
-  .insights-list { margin-top: var(--space-lg); }
-  .insight-card { text-decoration: none; color: inherit; }
-  .insight-card h2 { font-size: var(--step-1); }
-  .insight-card p { color: var(--text-on-light-muted); }
-  .insight-link { font-weight: 600; color: var(--link-on-light); font-size: var(--step--1); }
+  .eyebrow {
+    color: var(--colour-orange-700);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+  .accent { color: var(--colour-orange-700); }
+  .accent-dark { color: var(--colour-orange-400); }
+
+  /* ---------- Intro ---------- */
+  .hub-hero {
+    padding-block: var(--space-md) var(--space-xl);
+    border-bottom: 1px solid var(--colour-steel-200);
+  }
+  .hub-hero h1 {
+    font-size: var(--step-5);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    margin-bottom: var(--space-md);
+  }
+  .hub-intro { max-width: 44rem; }
+  .hub-intro p { color: var(--text-on-light-muted); }
+  .hub-intro p:last-child { margin-bottom: 0; }
+  .hub-intro .hub-lead {
+    font-size: var(--step-1);
+    color: var(--text-on-light);
+  }
+
+  /* ---------- Grid + CTA banner ---------- */
+  .hub-layout {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  @media (min-width: 60rem) {
+    .hub-layout {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hub-cta {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  .hub-main { min-width: 0; }
+
+  .guide-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .guide-grid li { display: flex; }
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    width: 100%;
+    background: var(--colour-steel-100);
+    border: 1px solid var(--colour-steel-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-decoration: none;
+    color: var(--text-on-light);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+  .guide-card:hover { border-color: var(--colour-blue-700); background: var(--colour-white); }
+  .guide-eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-on-light-muted);
+  }
+  .guide-title {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .guide-summary {
+    color: var(--text-on-light-muted);
+    font-size: var(--step--1);
+  }
+  .guide-foot {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--colour-steel-200);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs);
+    font-size: var(--step--1);
+    color: var(--text-on-light-muted);
+  }
+  .guide-link {
+    color: var(--link-on-light);
+    font-weight: 600;
+  }
+  .guide-card:hover .guide-link { text-decoration: underline; text-underline-offset: 0.15em; }
+
+  /* ---------- CTA banner ---------- */
+  .hub-cta {
+    border-radius: var(--radius-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+  .hub-cta h2 {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+  }
+  .hub-cta p {
+    color: var(--text-on-dark-muted);
+    font-size: var(--step--1);
+  }
+  .hub-cta-points {
+    list-style: none;
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    font-size: var(--step--1);
+  }
+  .hub-cta-points li {
+    padding: var(--space-2xs) 0;
+    border-top: 1px solid var(--colour-ink-border);
+  }
+  .hub-cta-points li:last-child { border-bottom: 1px solid var(--colour-ink-border); }
+  .hub-cta .btn {
+    width: 100%;
+    justify-content: center;
+    color: var(--colour-white);
+  }
 </style>

@@ -2,7 +2,10 @@
 import Logo from './Logo.astro';
 import { NAV_LINKS, EMAIL, PHONE } from '../consts';
 
-const currentPath = Astro.url.pathname;
+// build.format 'file' renders hub pages as e.g. /insights.html, so normalise
+// the same way Seo.astro does before matching nav links.
+const currentPath =
+  Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/+$/, '$1') || '/';
 function isActive(href: string) {
   if (href === '/') return currentPath === '/';
   return currentPath === href || currentPath.startsWith(`${href}/`);
