@@ -46,7 +46,7 @@ interface Props {
   /** Reasons default to the Brand Kit USPs (Sec 07), word for word. */
   why: { lead: string; reasons?: Card[] };
   faqs: { question: string; answer: string }[];
-  quote: { title: string; body: string; projectTypes: string[]; subject: string };
+  quote: { title: string; body: string; subject: string };
   related: { href: string; title: string; body: string }[];
 }
 
@@ -267,7 +267,7 @@ const trailPath = 'M6 18 C 50 8, 96 14, 112 46 C 126 74, 96 92, 84 70 C 70 46, 1
         </div>
       </div>
       <div class="quote-form">
-        <QuoteForm projectTypes={quote.projectTypes} subject={quote.subject} />
+        <QuoteForm subject={quote.subject} />
       </div>
     </div>
   </section>

@@ -10,7 +10,7 @@ export const PHONE = '';
 // Form submissions are delivered by Web3Forms (https://web3forms.com) to the
 // inbox the access key is registered with (change it at app.web3forms.com).
 // The key is designed to sit in public HTML, so committing it is fine.
-// Used by ContactForm and QuoteForm.
+// Used by QuoteForm.
 export const WEB3FORMS_ACCESS_KEY = '447a2db2-0976-4f34-a818-114ab481e704';
 
 // Spam protection: hCaptcha via Web3Forms' free built-in integration. This

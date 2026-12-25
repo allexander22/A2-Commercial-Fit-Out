@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AccreditationBadges from '../components/AccreditationBadges.astro';
-import ContactForm from '../components/ContactForm.astro';
+import QuoteForm from '../components/QuoteForm.astro';
 import { EMAIL, PHONE, ADDRESS_LOCALITY, ADDRESS_REGION } from '../consts';
 ---
 <BaseLayout
@@ -37,7 +37,7 @@ import { EMAIL, PHONE, ADDRESS_LOCALITY, ADDRESS_REGION } from '../consts';
         <AccreditationBadges />
       </div>
 
-      <ContactForm />
+      <QuoteForm subject="New project enquiry from commercialfitout.co.uk" />
     </div>
   </section>
 </BaseLayout>

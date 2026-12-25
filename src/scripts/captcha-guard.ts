@@ -1,4 +1,4 @@
-// Shared by ContactForm and QuoteForm. Stops a form posting to Web3Forms
+// Used by QuoteForm. Stops a form posting to Web3Forms
 // without an hCaptcha answer, which would otherwise land the visitor on a
 // bare Web3Forms error page.
 document.querySelectorAll<HTMLFormElement>('.js-contact-form').forEach((form) => {

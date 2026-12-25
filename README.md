@@ -132,7 +132,7 @@ The site is hosted on Krystal (LiteSpeed). The **Deploy to Krystal** workflow (`
 
 ### Contact Forms
 
-`ContactForm.astro` (contact page and homepage) and `QuoteForm.astro` (Office Fit Out page) post to Web3Forms, which emails each enquiry to the registered inbox. The access key in `src/consts.ts` is public by design. Manage the recipient and settings at [app.web3forms.com](https://app.web3forms.com), and keep hCaptcha selected as the captcha there. After sending, visitors go to `/thank-you`. If the form provider changes, update the CSP in `BaseLayout.astro` and the privacy policy.
+`QuoteForm.astro` (homepage, contact page and every service page) posts to Web3Forms, which emails each enquiry to the registered inbox. The access key in `src/consts.ts` is public by design. Manage the recipient and settings at [app.web3forms.com](https://app.web3forms.com), and keep hCaptcha selected as the captcha there. After sending, visitors go to `/thank-you`. If the form provider changes, update the CSP in `BaseLayout.astro` and the privacy policy.
 
 ---
 

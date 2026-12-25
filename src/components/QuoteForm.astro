@@ -1,12 +1,10 @@
 ---
-// Landing-page quote form (first used on /services/office-fit-out). Same
-// delivery as ContactForm: Web3Forms emails each submission to the inbox
-// the access key is registered with, with hCaptcha spam protection.
+// The site's one enquiry form, used on the homepage, /contact and every
+// service page. Web3Forms emails each submission to the inbox the access
+// key is registered with, with hCaptcha spam protection.
 import { EMAIL, SITE_URL, WEB3FORMS_ACCESS_KEY, HCAPTCHA_SITE_KEY } from '../consts';
 
 interface Props {
-  /** Options for the required "Project type" dropdown. */
-  projectTypes: string[];
   /** Email subject line, so quote requests are easy to spot in the inbox. */
   subject?: string;
   /** Page the request came from, included in the email. */
@@ -14,7 +12,6 @@ interface Props {
   submitLabel?: string;
 }
 const {
-  projectTypes,
   subject = 'New quote request from commercialfitout.co.uk',
   source = Astro.url.pathname,
   submitLabel = 'Request my quote',
@@ -44,14 +41,6 @@ const formReady = !WEB3FORMS_ACCESS_KEY.startsWith('YOUR_');
     <div class="qf-row">
       <label for="qf-phone">Phone</label>
       <input id="qf-phone" name="phone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
-    </div>
-
-    <div class="qf-row">
-      <label for="qf-type">Project type <span class="qf-req" aria-hidden="true">*</span></label>
-      <select id="qf-type" name="project_type" required>
-        <option value="" disabled selected>Select project type</option>
-        {projectTypes.map((type) => <option value={type}>{type}</option>)}
-      </select>
     </div>
 
     <div class="qf-row">
@@ -103,7 +92,6 @@ const formReady = !WEB3FORMS_ACCESS_KEY.startsWith('YOUR_');
   .qf-req { color: var(--colour-orange-700); }
 
   .qf-row input,
-  .qf-row select,
   .qf-row textarea {
     font: inherit;
     font-size: 0.95rem;
@@ -116,23 +104,10 @@ const formReady = !WEB3FORMS_ACCESS_KEY.startsWith('YOUR_');
     transition: border-color var(--transition-fast);
   }
   .qf-row input:hover,
-  .qf-row select:hover,
   .qf-row textarea:hover { border-color: var(--colour-steel-400); }
   /* Placeholder: Steel 600 keeps ~6:1 on white, so the example text is legible. */
   .qf-row ::placeholder { color: var(--colour-steel-600); opacity: 1; }
   .qf-row textarea { resize: vertical; min-height: 6.5rem; }
-
-  .qf-row select {
-    appearance: none;
-    padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314171c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.95rem center;
-    cursor: pointer;
-  }
-  /* Show the unselected prompt in placeholder grey, like the inputs. */
-  .qf-row select:invalid { color: var(--colour-steel-600); }
-  .qf-row select option { color: var(--text-on-light); }
 
   .qf-captcha { margin-bottom: var(--space-sm); }
   .captcha-error {
